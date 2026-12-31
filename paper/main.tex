@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=16pt]{geometry}
+\IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}\pdfgentounicode=1}{}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{pine}{RGB}{10,89,84}
+\usepackage[colorlinks,allcolors=pine,pdftitle={A proof of the generalized Hall--Paige conjecture},pdfauthor={Jeffery Kline}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{pine}A proof of the generalized Hall--Paige conjecture}
+\fancyhead[R]{\small Draft for version 1.0.0}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A proof of the generalized Hall--Paige conjecture\par}
+\vspace{10pt}
+{\large Jeffery Kline\par}
+\vspace{4pt}
+{\small December 31, 2026\\[3pt]Draft for version 1.0.0\par}
+\end{center}
+\vspace{6pt}
+\begin{abstract}
+Label the corners of a triangle with elements of a finite group $G$. Each pair of corners then has a quotient, one label times the inverse of the other. Given $v$ points, can a collection of labelled triangles on them give every pair of points every element of $G$ exactly $t$ times? For three points and $t=1$ this is the problem of Hall and Paige, posed in 1955 and settled by Wilcox, Evans and Bray. For four or more points, Abel, Combe, Price and Palmer conjectured in 2009 that simple counting and parity conditions decide the answer. We prove their conjecture for every finite group. For example, five points with $t=1$ are possible exactly when three divides the order of $G$.
+
+This is the third in a series of papers that proves the generalized Hall--Paige theorem. The first treated all sufficiently large groups, and the second every group without a sporadic composition factor. Here we treat the $26$ sporadic simple groups, up to the Monster, and every group that has one of them as a composition factor. Many of the finite steps are checked by computer.
+\end{abstract}
+
+\section{Introduction}
+Take five points. Their ten pairs cannot be split into triangles, because three does not divide ten. Now give each corner of a triangle a label from a finite group $G$ of order $n$, and ask that every pair of points see every element of $G$ exactly once as the quotient of its two labels. There are $10n$ quotients to supply and each triangle supplies three, so three must divide $n$. This paper completes the proof that nothing else is needed, for any finite group.
+
+In general, let $v$ and $t$ be positive integers. A \emph{labelled triple} is a set of three of the $v$ points together with an element $g_i$ of $G$ at each of its points $i$. It gives the ordered pair $(i,j)$ the quotient $g_ig_j^{-1}$. A \emph{design} on $v$ points over $G$ of multiplicity $t$ is a collection of labelled triples, repetitions allowed, that gives every ordered pair of distinct points every element of $G$ exactly $t$ times. These are the generalized Bhaskar Rao designs of block size three.
+
+\begin{theorem}[Generalized Hall--Paige theorem]\label{all:main}
+Let $G$ be a finite group of order $n$, and let $v\ge4$ and $t\ge1$ be integers. A design on $v$ points over $G$ of multiplicity $t$ exists if and only if
+\begin{enumerate}
+\item $nt$ is even or $v$ is odd,
+\item $3$ divides $nt$ or $v\not\equiv2\pmod3$, and
+\item if $n\equiv2\pmod4$, then $t$ is even or $v\equiv0,1\pmod4$.
+\end{enumerate}
+\end{theorem}
+
+So whether a design exists depends on $G$ only through its order. With $t=1$, designs exist on four points exactly when $n$ is even, on five when three divides $n$, on six when four divides $n$, and on eight when six divides $n$.
+
+\subsection*{The conjecture and the series}
+On three points with $t=1$ a design is a complete mapping of $G$: a permutation $f$ of $G$ for which $x\mapsto x^{-1}f(x)$ is also a permutation. Hall and Paige \cite{hp} proved that a complete mapping can exist only if the Sylow $2$-subgroups of $G$ are trivial or noncyclic, and conjectured the converse. Wilcox \cite{wilcox} reduced the conjecture to the $26$ sporadic groups and the Tits group. Evans \cite{evansadm} and Bray completed the proof; the last case is recorded in \cite{bray}.
+
+For four or more points, Abel, Combe, Price and Palmer \cite{abel} conjectured that the necessary conditions are sufficient. Abel, Combe, Nelson and Palmer described this as a generalization of the Hall--Paige conjecture \cite[Conjecture 7]{twogroups} and later gave it that name \cite[Conjecture 13]{odd}. We use the formulation of Nelson \cite[Theorem 10 and Definition 12]{nelson}, which covers every multiplicity. The conjecture was known for abelian groups \cite{ge}, for groups of odd order \cite{odd}, for supersolvable groups and solvable groups of order prime to three \cite{supersolvable}, for groups of order $2^a3^b$ \cite{twothree}, and for some nonsolvable groups, among them $A_5$ and $S_5$ \cite{nelson}.
+
+This is the third in a series of papers that proves the theorem. The first \cite{large} proved it for all sufficiently large groups by a probabilistic method, without an explicit bound. The second \cite{P2} proved it for every finite group without a sporadic composition factor, by an induction over the simple groups. That left the groups with a sporadic composition factor, and at most finitely many possible failures among them. The present paper removes these. It uses the theorem and the reductions of \cite{P2}. It does not use \cite{large}.
+
+\subsection*{How the proof goes}
+It is not enough to treat the $26$ sporadic groups themselves. A sporadic group can occur in $G$ many times, next to any other factors, and $G$ can permute the copies and act on each by outer automorphisms. The reduction in \cite{P2} controls this. We add the sporadic groups to the list of permitted composition factors one at a time. When $S$ is added, a counterexample of least order leaves two tasks:
+\begin{itemize}
+\item designs with $t=1$ on four and six points over $S$ itself, and
+\item designs with $t=1$ on five and eight points over each group $G$ with a perfect normal subgroup $L$ whose centre is a cyclic $2$-group, whose central quotient is a product of one, two, four or five copies of $S$, and whose index is prime to three and even, or one.
+\end{itemize}
+Section~\ref{all:assembly} states this and proves the general lemmas that carry a construction from one copy of $S$ to such a group $G$.
+
+For each $S$ we choose a subgroup $H$ whose composition factors are already permitted. Labels in $H$ are handled by induction. The other elements of $S$ fall into double cosets of a smaller group. When three double cosets contain $x$, $y$ and $xy$, a matching argument of Wilcox \cite{wilcox} often lists all their elements in such triples, and a design over a small auxiliary group says which double cosets go on which triangle. For the smaller sporadic groups we give explicit tables of double cosets, and programs check them. For the largest groups such tables would be too long. For the Baby Monster and the Monster we use the action on a class of involutions instead, and published counts for this action supply the triples. There double cosets of very different sizes must also be combined, which needs a new template in which two of the three edges of a triangle play a special part.
+
+The proof depends on the classification of finite simple groups \cite{cfsg}, on the Hall--Paige theorem, on the earlier results quoted in \cite{P2}, and on published data about the sporadic groups, chiefly from the ATLAS \cite{atlas,atlasrep}. The data are cited where they are used.
+
+\input{assembly}
+\input{first14}
+\input{next12}
+
+\section{The end of the proof}\label{all:end}
+
+\begin{proof}[Proof of Theorem~\ref{all:main}]
+The three conditions are necessary for every finite group \cite[Section 2]{P2}. For sufficiency start with the class of finite groups that have no sporadic composition factor. The conjecture holds for them by \cite[Theorem~1]{P2}. Add the sporadic groups to the list of permitted composition factors in the order of Sections~\ref{all:first} and~\ref{all:twelve}. At each step the propositions there supply the four constructions that Lemma~\ref{all:add} asks for, under the assumption that the conjecture holds for the class already reached. So the conjecture holds for the enlarged class. After $26$ steps every sporadic group is permitted. By the classification of finite simple groups \cite{cfsg} no other simple group remains, and the class contains every finite group.
+\end{proof}
+
+\section*{Role of AI}
+AI assisted the derivations, the computer verification, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
+
+\begin{thebibliography}{99}
+\bibitem{hp} M. Hall and L. J. Paige. Complete mappings of finite groups. \textit{Pacific Journal of Mathematics} \textbf{5} (1955), 541--549.
+\bibitem{wilcox} S. Wilcox. Reduction of the Hall--Paige conjecture to sporadic simple groups. \textit{Journal of Algebra} \textbf{321} (2009), 1407--1428.
+\bibitem{evansadm} A. B. Evans. The admissibility of sporadic simple groups. \textit{Journal of Algebra} \textbf{321} (2009), 105--116.
+\bibitem{bray} J. N. Bray, Q. Cai, P. J. Cameron, P. Spiga and H. Zhang. The Hall--Paige conjecture, and synchronization for affine and diagonal groups. \textit{Journal of Algebra} \textbf{545} (2020), 27--42.
+\bibitem{abel} R. J. R. Abel, D. Combe, G. Price and W. D. Palmer,
+\emph{Existence of generalized Bhaskar Rao designs with block size 3},
+\href{https://doi.org/10.1016/j.disc.2008.12.003}{Discrete Mathematics \textbf{309} (2009), 4069--4078}.
+\bibitem{twogroups} R. J. R. Abel, D. Combe, A. M. Nelson and W. D. Palmer,
+\emph{GBRDs with block size three over 2-groups, semi-dihedral groups and nilpotent groups},
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v18i1p32}{Electronic Journal of Combinatorics \textbf{18} (2011), P32}.
+\bibitem{odd} R. J. R. Abel, D. Combe, A. M. Nelson and W. D. Palmer,
+\emph{GBRDs with block size 3 over odd order groups and groups of orders divisible by 2 but not 4},
+\href{https://ajc.maths.uq.edu.au/pdf/52/ajc_v52_p123.pdf}{Australasian Journal of Combinatorics \textbf{52} (2012), 123--132}.
+\bibitem{ge} G. Ge, M. Greig, J. Seberry and R. Seberry,
+\emph{Generalized Bhaskar Rao designs with block size 3 over finite abelian groups},
+\href{https://doi.org/10.1007/s00373-007-0728-x}{Graphs and Combinatorics \textbf{23} (2007), 271--290}.
+\bibitem{supersolvable} R. J. R. Abel, D. Combe, A. M. Nelson and W. D. Palmer,
+\emph{GBRDs over supersolvable groups and solvable groups of order prime to 3},
+\href{https://doi.org/10.1007/s10623-012-9646-x}{Designs, Codes and Cryptography \textbf{69} (2013), 189--201}.
+\bibitem{twothree} R. J. R. Abel, D. Combe, A. M. Nelson and W. D. Palmer,
+\emph{Block designs signed over groups of order $2^n3^m$},
+\href{https://doi.org/10.1016/j.disc.2017.07.023}{Discrete Mathematics \textbf{340} (2017), 2925--2940}.
+\bibitem{nelson} A. M. Nelson, \emph{Induction theorems for generalized Bhaskar Rao designs},
+\href{https://doi.org/10.1016/j.disc.2018.11.003}{Discrete Mathematics \textbf{342} (2019), 697--714}.
+Numbering follows the \href{https://secure.maths.usyd.edu.au/u/pubs/publist/preprints/2018/nelson-10.pdf}{2018 preprint}.
+\bibitem{large} J. Kline, \emph{The generalized Hall--Paige conjecture and Bhaskar Rao designs over large finite groups},
+version 1.1.0, \href{https://doi.org/10.5281/zenodo.25770756}{Zenodo, 2026}.
+\bibitem{P2} J. Kline, \emph{The generalized Hall--Paige conjecture for groups without sporadic composition factors},
+version 1.1.0, \href{https://doi.org/10.5281/zenodo.25794205}{Zenodo, 2026}.
+\bibitem{cfsg} M. Aschbacher, R. Lyons, S. D. Smith and R. Solomon, \emph{The Classification of Finite Simple Groups: Groups of Characteristic 2 Type}, Mathematical Surveys and Monographs \textbf{172}, American Mathematical Society, 2011.
+\bibitem{atlas} J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker and R. A. Wilson, \emph{Atlas of Finite Groups}, Oxford University Press, 1985.
+\bibitem{atlasrep} R. A. Wilson, P. Walsh, J. Tripp, I. Suleiman, R. A. Parker, S. P. Norton, S. Nickerson, S. Linton, J. Bray and R. Abbott, \emph{Atlas of Group Representations}, version 3, \url{https://brauer.maths.qmul.ac.uk/Atlas/v3/}.
+\bibitem{orbital} I. H\"ohler, \emph{Collapsed adjacency matrices}, database, RWTH Aachen, \url{https://www.math.rwth-aachen.de/~Ines.Hoehler/}.
+\end{thebibliography}
+\end{document}

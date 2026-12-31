@@ -1,0 +1,463 @@
+\section{The first fourteen additions}\label{all:first}
+For a group name $S$ write $\mathcal R(S)$ for the assertion
+that $F_5(G),F_8(G)$ hold for every finite $G$ satisfying the
+normal-section hypotheses of Lemma~\ref{all:add} with that $S$.
+In each proposition we assume the conjecture for the class with
+nonsporadic factors and the preceding additions. In a proposition
+covering several groups the additions are made in the order printed.
+The ATLAS data used below are the order, multiplier and outer group
+in the respective group entries of \cite{atlas}, and the indicated
+representation and subgroup programs of \cite{atlasrep}. Numbers
+in the program names are part of the locators.
+
+\subsection{Reading the finite certificates}
+We write $V$ for a shift group, usually with inside group
+$H=N_S(V)$. A $V$-cell is $VxV$. Its size divided by $\abs V$
+is $r=[V:V\cap xVx^{-1}]$. A colour table on a set of cells
+means equal colour classes and, for every two input colours,
+a list of cell triples with the product colour. A table of halves
+instead supplies all eight triples of two equally numerous classes.
+In either case a certificate specifies a second cell and a middle
+shift $u\in V$ for each first cell, and the verifier ranks $xuy$
+for their representatives $x,y$. It checks the colours and both
+remaining projections. Thus $(xu,y,xuy)$ supplies a seed. The
+two uses of each pair in the tetrahedron or two pentagons can
+be assigned opposite halves independently. Here and below the
+six-point construction has ten faces.
+
+For an extension of outer order two use actual automorphisms of
+the specified grades. When $l$ normalizes $V$ and represents the
+outer grade, write the labels $xl^a,yl^b$. After removing the final
+grade representative, the second factor in the inner product test is
+$y$, $lyl^{-1}$, or $lyl$, according as $a=0$, $(a,b)=(1,0)$, or
+$(a,b)=(1,1)$. An inserted $V$ shift is arbitrary. When $l^2=1$
+the last two tests coincide.
+
+Here are the enumeration conventions for the larger models.
+A transversal chain consists of actual words fixing all preceding
+base points and with distinct images of the next one. Its lengths
+multiply to a lower bound on the order, hence reaching the ATLAS
+order proves completeness. Sampled words supply witnesses only.
+For a left coset $Vg$ at a base point $b$, split the current
+orbit into orbits of the remaining left subgroup $U$. If
+$gb=ua$, $u\in U$, and $tb=a$ for the chosen representative $a$,
+continue with $t^{-1}u^{-1}g$ and $t^{-1}U_a t$ in the stabilizer
+of $b$. These intervals have lengths the stabilizer order divided
+by $\abs{U_a}$. Right multiplication by $V$ groups the resulting
+ordinals into double cosets. The tests require disjointness and
+the full mass. The right-action convention in straight-line
+programs reverses the factor order when using functions on the left.
+
+For a nonfree cell we often use the $V$-conjugacy classes of
+$V\cap xVx^{-1}$ and $V\cap x^{-1}Vx$ as target and source
+objects. If both objects lie in one $H$-orbit, choose transporters
+$h_i$ from its reference object. Moving a reference cell $X$ to
+$h_i X h_j^{-1}$ gives a bijection on cells with endpoints $i,j$,
+since $H$ normalizes $V$. At matched indices the middle transport
+cancels. We verify exhaustion by these rectangular families.
+An outer representative preserving the family can be adjusted
+on the left by $H$ to fix the reference object, separately for
+each family. For an unrestricted list with no formal objects we
+use a Latin square to vary the three indices, so that each ordered
+pair occurs once.
+
+\begin{lemma}\label{all:divide}
+Let $p=2$ or $3$. Suppose a physical pair and specified cell
+occurs $p$ times, throughout a collection of seeded triangles
+with equal cell sizes on the three edges of each row. At each
+row vertex use a finite shift group, of equal orders in the row,
+with fixed coordinates for a given pair, cell and endpoint.
+At each incidence assume at least two independent homomorphisms
+to $\F_p$ kill the projection of the cell stabilizer. Assume at a
+row vertex the two incident projections have the same image modulo
+commutators and $p$th powers. If the common kernels of the two
+independent readings chosen below admit complete mappings, or
+the residual cells are free, the occurrences can be divided into
+disjoint parts exhausting every cell. The chosen readings are
+intrinsic on edge labels, so distinct occurrences are separated
+by their sums and distinct configurations in one occurrence by
+the endpoint readings.
+\end{lemma}
+\begin{proof}
+Fix a reference $x$ per cell, using coordinates $u x v^{-1}$.
+At each pair, cell and end choose one allowed projective direction
+of homomorphism, requiring distinct directions at each row vertex.
+There are at least $p+1$ choices and at most $p$ earlier constraints.
+Both chosen forms at a vertex kill both projections by hypothesis.
+Readings on edge labels are therefore intrinsic, changing by
+constants on passing to seed coordinates.
+
+Assign the $p$ sums of endpoint readings once each to the occurrences.
+On a row choose one reading per edge freely and solve for its partner.
+Each vertex has two independent readings. The four readings at the
+ends of any edge recover all three free choices by the sum equations.
+For each configuration the residual groups have index $p^2$,
+and the full original stabilizer lies in their product. The three
+residual cells thus have equal sizes, each reduced by $p^4$.
+Local matching or a Latin square fills them. The $p^3$ disjoint
+configurations account for the required fraction $1/p$.
+\end{proof}
+
+\subsection{The two smallest models and two outer actions}
+\begin{proposition}\label{all:small}
+For $S=M_{11},M_{12},M_{22}$ in turn, $F_4(S),F_6(S)$
+and $\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+We include the data for $J_1,J_2$ used below. The actions in
+\cite{atlasrep} are respectively the degree $11,24,22,266,100$
+actions of $M_{11},M_{12}.2,M_{22}.2,J_1,J_2.2$, generator set
+1, version B0. The program \texttt{iso} verifies generator-equivariant
+bijections on all elements for the separate $M_{11},J_1$ models.
+The program \texttt{verify} checks the following simple-group
+half tables, with $D=N_S(V)$ and all exterior cells free.
+\[
+\begin{array}{c|rrr}
+ S&\abs V&\abs D&\#\text{ cells}\\\hline
+ M_{11}&9&144&96\\
+ M_{12}&3&108&10548\\
+ M_{22}&5&20&17740\\
+ J_1&5&60&7020\\
+ J_2&5&600&24168
+\end{array}
+\]
+Each $D$ has order below $7920$ and divisible by four.
+Thus the inside and the eight masks give both simple inputs.
+For $M_{11}$ the same 96 cells have a $C_6$ table, with no
+outer action or surviving centre. Lemma~\ref{all:arrows} applies
+with one exterior object.
+
+For $M_{12}$ use the inside centralizer of an involution $t$
+in both grades, with 192 elements per grade. The subgroup $V$
+of order eight contains $t$. For $M_{22}$ use $\abs V=16$,
+$\abs H=5760$ and an outer involution normalizing $V$.
+In each grade there are respectively 1482 and 1710 free exterior
+cells. The program \texttt{checkoct} verifies the inside groups,
+grades, $C_6$ tables and shifts in the two models. In the former
+it checks the four ordered grade pairs directly, without requiring
+the outer representative to normalize $V$. In the latter it checks
+the two distinct product rules. Each outside position contributes
+six to the order formula, and the inside groups have admitted
+factors and order divisible by six. At a common exterior coordinate
+a fixed involution in $V$ preserves the two outgoing fibres. Apply
+Lemmas~\ref{all:arrows} and~\ref{all:shift}.
+\end{proof}
+
+\subsection{The two larger Mathieu actions}
+\begin{proposition}\label{all:mathieu}
+For $S=M_{23},M_{24}$ in turn, $F_4(S),F_6(S)$ and
+$\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+In the natural actions of \cite{atlasrep}, generator set 1,
+let $O$ be the fixed set of the selected involution moving sixteen
+letters. Its orbit has length $253,759$ respectively. The set
+stabilizer $H$ has order $40320,322560$ and its pointwise kernel
+$V$ is elementary abelian of order 16, regular off $O$.
+These are verified by \texttt{checkmath} using orbit transports
+and Schreier generators. The quotient orders $2520,20160$ permit
+no sporadic factor. An intersection outside $H$ is trivial since
+any nonidentity element of $V$ has fixed set $O$.
+
+The ordered images of $O$ identify $xV$. Normalize the first image
+outside $O$ by left translation to get a unique key. The verifier
+checks $39690,955080$ exterior cells and nine additive trit lists
+in each case from \texttt{thirds}. Combining the $(i,i)$ lists
+covers all cells because doubling permutes trits. Apply
+Lemma~\ref{all:divide} at two with free cells and four-dimensional
+vertex groups. The same division on the $(0,0)$ list gives the
+zero-part four-point job. Both groups have trivial multiplier and
+outer group. The trit construction after Lemma~\ref{all:four}
+handles odd template order at eight. All other residual orders
+are admissible directly.
+\end{proof}
+
+\subsection{The first two Janko groups}
+\begin{proposition}\label{all:j1}
+For $S=J_1$, $F_4(S),F_6(S)$ and $\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+Use the simple inputs of the table above. The order-19 subgroup
+has normalizer of order 114 and 486 free exterior cells.
+The $C_6$ table in \texttt{J1-19-6.cert} is checked by
+\texttt{verify}. Both inside and exterior positions supply six,
+and the multiplier and outer group are trivial.
+\end{proof}
+
+\begin{proposition}\label{all:j2}
+For $S=J_2$, $F_4(S),F_6(S)$ and $\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+Use the same simple-input table. In the degree-100 model take
+$V=C_5^2$ with normalizer $H$ of order 300. In each grade there
+are 960 free cells and 36 of size 125. The former have the three
+graded $C_6$ product tables. On a latter cell, conjugation induces
+a well-defined isomorphism from one of three order-five lines
+to another, since $V$ is abelian. In each grade there are two
+available exponents per ordered line pair, each on two cells.
+The program \texttt{checkj} checks all 432 compositions of maps,
+including closure and the two-cell matchings. These arrows have
+inverses by inversion of automorphisms. The inner loop group on
+a line has order two. Thus a partial position contributes $3\cdot2$.
+For lifting, the verifier supplies a left involution preserving
+the free colours and for each target line an involution of $H$
+centralizing it pointwise. The latter preserves the prescribed
+maps, so a common outside position suffices even in an all-partial
+pattern.
+\end{proof}
+
+\subsection{Higman--Sims}
+\begin{proposition}\label{all:hs}
+For $S=HS$, $F_4(S),F_6(S)$ and $\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+Use the degree-100 action of $HS.2$ and the words for the inner
+group and $4^3:L_3(2)$ in \cite{atlasrep}, entry HS.
+The test \texttt{hscheck} closes an abelian $V$ of order 64,
+exponent four and square subgroup of order eight. Thus $V=C_4^3$.
+Its inner normalizer $H$ has order 10752 and no sporadic factor
+by divisibility. The normalizer supplies both grades.
+To distinguish $xV$, normalize the inverse images by the first
+one in a regular $V$-orbit and record the first nine normalized
+images. Reaching the full index 1386000 with distinct keys proves
+injectivity. In either grade the counts at sizes $64,1024,4096$
+are $168,294,10752$.
+
+Free cells have additive trit tables for all four grade pairs.
+The intermediate cells induce maps on seven cyclic subgroups
+of order four. The two inverse generators found at each end
+generate the entire intersection. Each ordered pair and sign
+has three cells per grade. All 148176 choices of compatible maps
+and cells including the choice of output cell have seeds.
+Give the three cells distinct trits and keep the sign as well.
+The order contribution is $7\cdot6$. Use local matching in $V$
+for full lists. For four and six take multiplicity two over
+$C_7\times C_2\times C_3$ on the partial sector and combine
+diagonal trit lists on the free sector. Both procedures give two
+occurrences per cell. Apply Lemma~\ref{all:divide} at two.
+A cyclic line projects to a line modulo squares, leaving two
+dimensions, and the projected lines at a vertex coincide.
+The residual groups of order 16 and exponent at most four have
+complete mappings. This includes the zero-trit four-point job
+on the free sector. Any nonidentity square preserves the parts
+after division and the full prescriptions. Lemma~\ref{all:shift}
+therefore restores the centre.
+\end{proof}
+
+\subsection{Three odd shift groups}
+The representation entries of \cite{atlasrep} here are $J_3.2$,
+$McL.2$, $He.2$ of degrees $6156,275,2058$, generator set 1,
+first maximal programs for the inner groups. The remaining programs
+used for $V$ are numbered $6,4,9$, respectively. The test
+\texttt{checkodd} checks the inner chains, closures, outer normalizers
+and the following data. Each tuple $(r,m,b)$ gives the subdegree,
+number of objects and number of cells per ordered object pair.
+\[
+\begin{array}{c|rrr|l}
+ S&\abs V&\abs H&\text{free}&(r,m,b)\\\hline
+ J_3&243&1944&848&(81,1,8)\\
+ McL&243&58320&15120&(27,10,8)\\
+ He&343&6174&34236&(7,3,6),(49,3,12),(49,2,9)
+\end{array}
+\]
+These normalizers have no sporadic factors by their orders.
+The reference cells are the intersection-class objects described
+above, with matching source and target orbits verified by counts.
+For each outer transport product the small tables are checked by
+exhausting the supports, the free ones by reading the supplied
+lists. The multipliers are respectively $3,3,1$ so no centre survives.
+
+\begin{proposition}\label{all:odd}
+For $S=J_3,McL$ in turn, $F_4(S),F_6(S)$ and $\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+The simple inputs use all eight masks in each layer and Latin
+variation of objects. Both normalizer orders are multiples of four.
+For the residual jobs use $C_2$ on each outside layer. The tables
+give additive products in every grade. The order of the template
+is even, so multiplicity three works. Write $\Phi$ for the subgroup
+generated by cubes and commutators of $V$. The index of $\Phi$
+times either projected stabilizer in $V$ is at least nine by the
+test. At a vertex the incident projections are conjugate in $V$
+and hence have identical image modulo $\Phi$. Apply
+Lemma~\ref{all:divide} at three on the product of all outside
+coordinates in the vertex's own order. At least one such position
+exists and all residual groups have odd order. This also handles
+a mixture of free and partial positions.
+\end{proof}
+
+\begin{proposition}\label{all:he}
+For $S=He$, $F_4(S),F_6(S)$ and $\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+For the residual jobs use $C_6$ on free cells and $C_6,C_2,C_3$
+on the three listed layers. The respective outside contributions
+are $6,18,6,6$ and all have graded tables. Use local matching in
+the odd group $V$.
+
+At four and six the free layer has the half tables. At four so
+does the six-cell prototype, and $H$ admits four. For the
+twelve-cell prototype, in zero-based order the two bits of a cell
+come from the masks \texttt{32e}, \texttt{29d} in hexadecimal.
+Each bit pair has three cells. The supports \texttt{flags4-1}
+and \texttt{flags6-1} use each bit pair once per physical pair,
+with opposite bits meeting at each vertex. The listed triples
+of three-cell classes have matchings. Vary the actual objects
+by a Latin square. For the nine-cell prototype the supports
+ending in \texttt{-0} use equal incident bits, now the two
+actual objects. Use the full nine-cell matching. These incidence
+checks are made by \texttt{incidences.rb} and the cell tests.
+
+At six $H$ has order twice odd. Combine it with the remaining
+54 cells. The reference intersection $U$ of order 49 is normal
+in $V$, so each of the three objects is a single subgroup.
+Strip the two transporters at each pair of objects. The six
+reference cells now normalize $U$. With the part of $H$ normalizing
+$U$ they form a group modulo $U$ of order $294+42=336$, checked
+by closure and distinctness. On each physical pair distribute
+the 18 cosets of $V$ in $H$ among the nine ordered object pairs,
+two each, requiring the indicated source subgroup to be taken
+to the target. After stripping, these contribute 14 labels per
+pair in addition to 294. On each of the ten faces, in increasing
+order, use $(a,b,a+b)$ modulo three for the three objects.
+The program \texttt{hesix} checks the coset assignment and 154
+quotient products on each of these 90 triangles, with the two
+appearances of each edge and object pair exhausting precisely
+its 308 labels. Lift by a complete mapping of $U$ and restore
+the three transporters. This uses each required label once.
+\end{proof}
+
+\subsection{Rudvalis}
+\begin{proposition}\label{all:ru}
+For $S=Ru$, $F_4(S),F_6(S)$ and $\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+Use the degree-4060 action and fourth maximal program of
+\cite{atlasrep}, entry Ru. With $\abs V=2048$, the normalizer
+has order $168\cdot2048$ and only primes $2,3,7$.
+The programs \texttt{rucheck} and \texttt{rufree} verify the
+rank file against 71253000 cosets, the intersection classes,
+and the following tables. The last column gives the order of the
+cyclic colour group. There is no outer grade.
+\[
+\begin{array}{r|rrr|r}
+ r&\#\text{cells}&m&b&c\\\hline
+16&294&7&6&6\\
+256&441&7&9&3\\
+512&1344&8&21&3\\
+512&294&7&6&3\\
+1024&2205&21&5&1\\
+2048&33222&1&33222&3
+\end{array}
+\]
+The rows with $r=512$ distinguish two object types and together
+account for all $1638$ cells at that index.
+The last row uses 99666 checked free seeds. The order formula
+always supplies three. In the odd case at eight use trits, obtained
+at $m=21$ by dividing the objects into three classes of seven and
+taking the target class minus the source class. Use all common
+translations on classes and a Latin square within them.
+For the zero job take all three indices in one class at a time.
+
+At four and six use multiplicity two on $C_6\times C_7$ in the
+first row, diagonal trit lists or full lists in the others with
+Latin variation of objects. For two occurrences, also on the
+zero jobs, apply Lemma~\ref{all:divide}. The square subgroup $P$
+has order eight, and the index after adjoining either projection
+is at least 16. The object condition gives equal images modulo
+$P$. The remaining groups have order 512 and exponent dividing
+16. Any involution in $P$ preserves the readings, giving the
+central lift.
+\end{proof}
+
+\subsection{The third Conway group}
+\begin{proposition}\label{all:co3}
+For $S=Co_3$, $F_4(S),F_6(S)$ and $\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+Use the degree-276 action and fifth maximal program of
+\cite{atlasrep}, entry $Co_3$. The program \texttt{cocheck}
+constructs $V$ of order 2673 with normal elementary abelian
+$U$ of order 243. At $r=1,11,891,2673$ the cell counts are
+$10,130,800,69120$, exhausting the index 185472000.
+The first two rows normalize $U$, and conversely a normalizer
+element gives intersection of order at least 243. Thus their
+union is $D=N_S(U)$ of order 3849120. Since $\abs{D/U}=15840$,
+only the already admitted $M_{11}$ is possible as a sporadic factor.
+The free cells have all 144 products on $C_3\times C_2^2$ by
+\texttt{co.cert}. The group of order twelve supplies four and six.
+
+On the remaining cells the two $U$ intersections are lines in a
+single $D$-orbit of 55. The test takes eleven $V/U$ choices at
+each of 140 representatives of the first two rows and verifies
+closure under left multipliers. A $V$-orbit has eleven lines.
+For a reference line, restricting both ends to that line inside
+a compatible $V$-cell leaves one $U$-cell, since its stabilizer
+in $V$ is $U$. There are 32 such cells, each of size $243^2/3$,
+and $55^2\cdot32\cdot243^2/3=800\cdot891\cdot2673$.
+The four classes of eight in the verifier have every output
+in class $x+y+(1,0)$ for each pair of inputs of classes $x,y$
+in $\F_2^2$. Indeed \texttt{cocheck.cpp} labels the masks
+$\mathtt{2612b},\mathtt{49cc4},\mathtt{13890210},\mathtt{ec700000}$
+in hexadecimal by $0,1,2,3$ respectively and takes the bitwise
+exclusive or of both inputs and $1$. Read the low bit first,
+so $1=(1,0)$ and $2=(0,1)$.
+Halve each class. Any mask is filled by taking $y=Ax$ for an
+order-three linear map without nonzero fixed points and matching
+the four selected members arbitrarily. Both $A$ and $I+A$ are
+invertible. This gives four and six with Latin index variation.
+Use two colours with 55 objects at five and eight. An inside or
+free position supplies six. Otherwise divide multiplicity three
+by Lemma~\ref{all:divide} using $U$ and its four-dimensional
+space of forms killing the common line. Neither centre nor outer
+grades occur.
+\end{proof}
+
+\subsection{The sporadic Suzuki group}
+\begin{proposition}\label{all:suz}
+For $S=Suz$, $F_4(S),F_6(S)$ and $\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+Use the degree-1782 action of $Suz.2$ and maximal programs 1
+and 8 in \cite{atlasrep}. Here $\abs V=1024$,
+$\abs H=1105920$ with primes only $2,3,5$. The programs
+\texttt{supcheck} and \texttt{sufree} check an outer normalizer
+and the three nonfree exterior layers. In the previous notation
+$(r,m,b,c)$ these are
+\[
+ (16,15,18,2),\qquad (128,15,18,1),\qquad(256,6,405,1).
+\]
+The graded tables are exhaustive on the small prototypes and
+use \texttt{sup.cert} on the last. The order contributions are
+30, 15 and 6. For odd order split the 15 objects into thirds
+as for $Ru$. At four and six take multiplicity two on the group
+of order 30 in the first case and use full lists in the others.
+The binary quotient by squares has dimension six, and killing
+the projections leaves dimension at least two. Matched objects
+give identical images. The kernels after two readings have
+order 256 and exponent dividing 32. Lemma~\ref{all:divide}
+applies, including to the zero job.
+
+In the remaining sector let $O$ consist of letters
+$192,1311,1310,863,565,789$ numbered from zero. Its orbit has
+length 405405, so $H$ is the set stabilizer. The pointwise
+stabilizer $W$ has order 3072 with normal Sylow subgroup $V$,
+and the outer representative preserves $O$. Ordered images
+identify $xW$. Minimizing the tuple under $W$ verifies 40500
+cells of stabilizer one and 19620 of stabilizer three. Neither
+meets the previous layers since the intersections have odd order.
+They account for $9\cdot40500+3\cdot19620=423360$ free $V$-cells.
+The files \texttt{suz1.cert} and \texttt{suz3.cert} give graded
+trit tables.
+
+Refine to $V$ at four and six, and on the zero part at four.
+For trivial stabilizer vary the three shifts modulo $V$ by a
+Latin square. For order three the image of the stabilizer in
+$(W/V)^2$ is a line projecting onto each factor. The three
+$V$-cells are distinguished by a linear form in the two endpoint
+shifts. In $\F_3^3$ choose a vector avoiding all three kernels,
+possible since they contain zero in common. Its multiples exhaust
+each projection. Use binary division on the resulting free cells.
+An involution in the square subgroup preserves each reading and
+each full colour fibre, so Lemma~\ref{all:shift} applies throughout.
+\end{proof}

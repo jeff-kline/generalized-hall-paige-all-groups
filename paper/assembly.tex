@@ -1,0 +1,187 @@
+\section{Adding one simple group}\label{all:assembly}
+
+Write $F_v(G)$ for the assertion at multiplicity one. We use ordered
+quotients, reading the edge $ij$ from $j$ to $i$. In increasing order
+on a triangle the three entries must satisfy $x_{12}x_{23}=x_{13}$.
+Indeed the labels $x_{13},x_{23},1$ realize them. A \emph{list} on
+three sets is a collection of such products projecting bijectively
+onto each of the three sets. We also use the order of two outgoing
+spokes $x,z$ and their base $x^{-1}z$. A filling of a part of the
+labels uses each required element once per physical pair in its chosen
+direction. A partition can be specified in just that direction. Reversing
+an edge always inverts its actual label.
+
+\begin{lemma}\label{all:add}
+Let $\mathcal C$ consist of the finite groups whose nonabelian
+composition factors are on a given list containing all nonsporadic
+simple types. Suppose the conjecture for triples holds on $\mathcal C$.
+To add a sporadic simple group $S$ to this list it suffices to supply
+$F_4(S),F_6(S)$ and the following two constructions.
+Supply $F_5(G),F_8(G)$ whenever $G$ has a perfect normal subgroup $L$
+with $Z=Z(L)$ a cyclic $2$-group, possibly trivial,
+\[
+ L/Z\simeq S^d,\qquad d\in\{1,2,4,5\},\qquad K=G/L
+\]
+of order prime to three, even or trivial, with $d=1$ if $K=1$.
+\end{lemma}
+\begin{proof}
+The enlarged class is closed under normal subgroups and quotients.
+Every old nonabelian simple type has order divisible by four and
+therefore has both simple inputs by hypothesis. The two constructions on $S$ itself supply the only missing
+simple inputs to \cite[Proposition~7]{P2}, which now applies
+to the enlarged class. The least-failure
+argument of \cite[Section~2, in particular Proposition~13]{P2} leaves only
+five and eight points at multiplicity one with the stated normal
+section, initially allowing any simple type on the enlarged list.
+Every nonabelian simple factor of $K$ is a Suzuki group of Lie type,
+by classification as in \cite[Sections~2,8]{P2}. The same observation
+applies to every subgroup of $K$ by its order. If the residual type
+is old, all the composition factors of $G$ are already admitted.
+Otherwise it is $S$ and the two constructions exclude this failure.
+\end{proof}
+
+In each application, call groups in $\mathcal C$ \emph{admitted}.
+The starting result is \cite[Theorem~1]{P2}. The order of the additions
+is the order below. When we use the earlier theorem on a subgroup we
+check its factors separately. Closure under arbitrary subgroups has
+not been assumed.
+
+\subsection{Positions and objects}
+By \cite[Lemma~19]{P2}, an element of $G/Z$ is determined by its
+image $k\in K$ and its isomorphisms from the $d$ source components to
+the target components. Over a fixed $k$ the permutation and the outer
+classes are prescribed. All inner factors vary independently. Along
+a product triangle the permutations compose, defining $d$ paths of
+positions, one from each component. The perfect lifts of the components
+commute with one another and generate $L$. Each has central kernel
+a quotient of the Schur multiplier of $S$. The product of these kernels
+is $Z$ by projection onto the direct factors. Thus odd multiplier
+forces $Z=1$, and multiplier of $2$-part two gives $\abs Z\le2$.
+
+A pattern names a type at each position. At inside positions we retain
+actual isomorphisms from a subgroup of $\operatorname{Aut}(S)$
+projecting onto all required grades in $\operatorname{Out}(S)$,
+with inner kernel $H$. The all-inside labels then give a subgroup
+upstairs with successive factors $Z,H^d,K$. When $H$ is admitted and
+$6\mid\abs H$, this subgroup supplies both residual fillings.
+Other types can carry an index at each end, called an object, and a
+formal colour. A missing index or colour has one value. Products of
+formal arrows are only prescribed along matching objects. Their
+identities need not correspond to group identities in the actual part.
+
+\begin{lemma}\label{all:arrows}
+Fix a $K$-orbit of $e$ patterns. At a position of type $a$ take
+$m_a$ objects and suppose each ordered object pair is available in
+every required grade, with $c_a$ arrows per ordered pair in each grade. Suppose the
+arrows compose associatively along paths, with identities and
+inverses, and that choices over a given $k$ are independent between
+positions. At an inside position use $m_a=1,c_a=\abs H$.
+Suppose the grade-zero groups of loops at single local objects are
+admitted. There is an admitted group $R$ of order
+\[
+             \abs K\prod_a(m_ac_a)
+\]
+where the product runs over positions of one pattern. A design
+over $R$ of multiplicity $u$ induces rows of composable arrows
+covering every arrow $u$ times on each physical pair.
+\end{lemma}
+\begin{proof}
+Enrich each pattern by one index per position. The resulting
+groupoid is connected and has $M=e\prod_a m_a$ objects.
+The loop group $R_0$ at one object maps onto the stabilizer of
+its ordinary pattern, by the availability of every ordered index
+pair. Its kernel is the product of the local grade-zero loop groups.
+Set $R=R_0\times C_M$. This proves the order and factor claims.
+
+Number the objects modulo $M$ and choose arrows $p_A$ from the
+base object to each $A$. For a row with cyclic vertex labels $b_i$
+use all common translates $A_i=b_i+s$. Replace the $R_0$ quotient
+$r$ by $p_{A_i}r p_{A_j}^{-1}$. These compose. Given an arrow $f$
+from $B$ to $A$, the required quotient was uniquely
+$(p_A^{-1}fp_B,A-B)$, and exactly one translation in each occurrence
+gives those endpoints. This is the counting argument of
+\cite[Lemma~20]{P2} in a fixed physical direction.
+\end{proof}
+
+Suppose the formal arrows partition the actual labels on each
+increasing edge and a product of formal arrows admits lists on the
+three prescribed fibres along every component path. Their Cartesian
+product is a list on the full fibres since each edge uses every
+position just once. This proves the filling downstairs for $u=1$.
+For larger $u$ one can first apply the argument to cells, meaning
+two-sided orbits of smaller vertex groups, then divide the $u$
+occurrences of every cell. We give the division arguments below.
+A seed is one product in the prescribed cells. For three double
+cosets of equal cardinality under vertex groups of equal order,
+a seed and a complete mapping at one vertex suffice by
+\cite[Lemma~15]{P2}, after reordering the vertices. For free cells
+the two endpoint coordinates are unique and one Latin square on
+the three vertex shifts suffices. We use the ordinary Hall--Paige
+theorem in the form recalled in \cite[Section~2]{P2}.
+
+\subsection{Restoring the centre}
+\begin{lemma}\label{all:shift}
+Let $x_i y_i=z_i$ be a list on three sets $X,Y,W$ in a finite
+group. If an involution $a$ satisfies $aX=X$ and $aW=W$, the full
+preimages admit a list in every extension by a central cyclic
+$2$-group.
+\end{lemma}
+\begin{proof}
+First take kernel $C_2$. Lift each row respecting the product and
+make a second copy multiplying the first and third lifts on the left
+by one fixed lift of $a$. Join equal projected entries in the same
+column across copies. In each component the index sets on the two
+sides agree by the middle column. On this set of size $r$ each other
+column gives a fixed-point-free involution. Thus $r$ is even.
+
+At opposite ends of each edge the correction bits must sum to one
+plus the initial discrepancy. The middle discrepancies vanish.
+For either other column the two discrepancies on each two-cycle
+sum to the bit of the square of the chosen lift. The two columns
+each have $r/2$ cycles and the component has $3r$ edges. Thus the
+required sums have even total. They can be assigned with even sum
+at every row by \cite[Lemma~5]{P2}, or by first meeting the edge
+conditions and then toggling both ends along paths pairing odd rows.
+The products are preserved and both lifts occur. Iterate along
+the chain of the kernel, using the new central involution on the
+full preimages at each further step.
+\end{proof}
+
+For a triangle over $K$ choose lifts $p_i$ in $G$ of vertex
+potentials in $K$. Strip the labels by $g_{ij}\mapsto p_i^{-1}g_{ij}p_j$.
+They now lie in $L/Z$ and still compose. A common shift on two
+outgoing sets is conjugated by the same $p_i^{-1}$ on both.
+Apply Lemma~\ref{all:shift} in $L$ and restore the potentials.
+A single outside position at the chosen vertex suffices. The
+invariance must hold on the part actually assigned after division.
+For full double cosets one can alternatively use
+\cite[Lemma~16]{P2} when the shift group downstairs has noncyclic
+Sylow two. Neither procedure needs $Z$ central in $G$.
+
+\begin{lemma}\label{all:four}
+Suppose an inverse-closed union of four-element cells for
+$V=\langle c\rangle$ with $c$ an involution admits a list of seeds
+exhausting the cells once in each role. It has a four-point filling.
+If a subgroup $J$ centralizing $c$ contains $V$, preserves the
+union by right multiplication, and $4\mid\abs{J/V}$, it also has a
+six-point filling.
+\end{lemma}
+\begin{proof}
+Use \cite[Lemma~17]{P2}. For the two right moves there, lift at
+most two generators of an order-four subgroup of $J/V$, adjoining
+the identity if necessary. A stabilizer of $VgV$ in $J$ lies in
+$g^{-1}VgV$, of size at most four, and contains $V$. Its image has
+size at most two. The chosen subgroup therefore has only even orbits.
+\end{proof}
+
+For later use, $F_5(R)$ needs $3\mid\abs R$ and $F_8(R)$ needs
+$6\mid\abs R$ for an admitted $R$. At even order without three,
+multiplicity three works for both. When $\abs R$ is odd in the
+orbit construction, $K=1$ and $d=1$. For three colours at eight,
+the file \texttt{tri.rows} assigns additive differences on triples
+so that pairs within each of two disjoint four-sets receive the
+two nonzero differences and cross pairs receive all three. A
+four-point filling of the zero part in each set finishes the job.
+At four and six a list of seeds on every face of the tetrahedron
+or on the two pentagons of \cite[Lemma~6]{P2} uses each cell twice
+on each pair. Opposite halves at those two occurrences suffice.

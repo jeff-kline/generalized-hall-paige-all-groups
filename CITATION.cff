@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Release candidate; not yet released. Please do not cite."
+message: "Please cite this work using the version information below."
 title: "A proof of the generalized Hall–Paige conjecture"
 type: software
 version: "1.0.0"

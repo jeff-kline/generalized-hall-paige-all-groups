@@ -23,3 +23,9 @@ public import HPA.LiftSix
 public import HPA.HalvesFill
 public import HPA.PacketFill
 public import HPA.DivisionHP
+public import HPA.Patterns
+public import HPA.AffineCells
+public import HPA.PacketGroup
+public import HPA.ExchangeCells
+public import HPA.PacketSix
+public import HPA.PatternsMoving

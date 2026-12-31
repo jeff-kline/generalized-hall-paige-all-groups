@@ -13,9 +13,9 @@
 | Lemma "seven rotations" | `HPA.Lift.eight_points_cycles`, `HPA.Lift.five_points_split`, `HPA.Lift.eight_points_split` | proved, for group elements |
 | Lemma on free four-element cells | `HPA.four_cells` | proved for finite groups |
 | Lemma "six states" (cited for Ly, HN, Fi24' and J4) | `HPA.Lift.five_points`, `HPA.Lift.eight_points_six` | proved, for group elements |
-| Lemma "template with two exceptional spokes" | `HPA.Packet.part_filling_five`, `HPA.Packet.part_filling_eight` | the arrangement of position parts, for one to five positions; no group labels |
-| Lemma "orbits of patterns" | `HPA.Arrows.rows_of_design` and `card_R` | proved for any finite connected groupoid; not the construction of the groupoid from patterns, nor its order formula |
-| Lemma "affine division" | `HPA.Affine.edge_cover`, `common_complement`, `translate_bijective` | the linear algebra; not the choice of functionals or the passage to cells |
+| Lemma "template with two exceptional spokes" | `HPA.Packet.group_filling_five`, `HPA.Packet.group_filling_eight_all` and the lemmas after them | the template with group elements on five and eight points, assuming the Hall–Paige theorem; not yet joined with the lists on the parts and the central lift |
+| Lemma "orbits of patterns" | `HPA.Patterns.rows_of_moving_patterns` | proved, with the positions permuted; instead of saying that the group is admitted it gives the image and the kernel of its grade map |
+| Lemma "affine division" | `HPA.AffineCells.exists_readings`, `HPA.AffineCells.aff_filling` | proved, assuming the Hall–Paige theorem |
 | Lemma "two halves" | `HPA.Halves.full_list`, `HPA.Halves.fills_four_six` | proved |
-| Lemma "exchanging two orbits" (cited for Fi24', Th and B) | `HPA.Exchange.exchange` | on labels only, with the matchings given as data; no group elements or cells |
+| Lemma "exchanging two orbits" (cited for Fi24', Th and B) | `HPA.ExchangeCells.exchange_list_of_even`, `HPA.ExchangeCells.exchange_list` | proved; the paper's parity hypothesis uses the Hall–Paige theorem as an assumption |
 | Theorem 1 of the paper | none | not formalized |

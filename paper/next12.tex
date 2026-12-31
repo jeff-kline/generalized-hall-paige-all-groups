@@ -982,3 +982,58 @@ Lemma~\ref{all:divide} since at least two trits are available.
 For a single ordinary two-colour position the same argument
 uses its two trits. This exhausts the residual cases.
 \end{proof}
+
+\subsection{Exchanging two orbits and the largest Fischer group}
+
+\begin{lemma}\label{all:exchange}
+Let $A\lhd H$ have order three. Let $X,Y$ be self-paired double
+cosets with subdegrees $r,s$ divisible by six, $s\ge r+6$,
+and stabilizer orders $p,q$. On $X$ the two distinct axes
+commute and belong to each other's vertex groups. On $Y$ the
+action of $A$ on targets is free. Suppose $p/9$ even and the
+$Y$ stabilizer admits a complete mapping. Suppose one ordered
+$H$-orbital of relative type $Y$ on $X$ targets supplies a
+matching covering all targets, and the $A$-orbits on $Y$ targets
+admit a perfect matching with both relative types $X,Y$ available
+for each matched pair, possibly on different representatives.
+Then $X\cup Y$ has a list on free $A$-cells with the cycle
+condition of Lemma~\ref{all:circle}.
+\end{lemma}
+\begin{proof}
+Put $S_0=A\backslash H$. Above one fixed target in each $Y$
+target orbit the cells are indexed by $b\in S_0$ via $xb^{-1}$.
+For an $X$ target the same indices are taken modulo right
+$x^{-1}Ax$, in triples. For a $Y$ base $y$ the complete mapping
+of its stabilizer gives, between any two constituent indices,
+a bijection covering the $q$ cells as in Lemma~\ref{all:biset}.
+Number both sets of constituents by the same cyclic numbering
+of the $s/3$ target orbits, using inverse targets at the other
+end. Each cyclic step gives a perfect matching on $S_0$.
+Choose $r/6$ steps disjoint from their negatives of order greater
+than two, possible by the bound on $s$. Use literal reversals
+on the negative steps with $y^{-1}$, which interchanges the
+constituent indices. A change of base representative only right
+translates the two columns.
+
+Group matched $X$ pairs into threes with representatives
+$a_i x,a_i z$ from the single orbital, $x^{-1}z=y$. For each
+three project one selected step matching onto the triples for
+$x,z$. Split the cubic bipartite graph into three perfect
+matchings, one per pair. For each original edge $b,c$ use
+$a_i xb^{-1},a_i zc^{-1},byc^{-1}$. Use literal reversals
+for the opposite step. This exhausts $X$ spokes with transpositions
+and mutually inverse apex transports.
+
+Use $r/6$ matched pairs of $Y$ target orbits for relative type
+$X$, the rest for $Y$, taking both directions with the same
+chosen targets. Right changes realize either prescribed base
+representative. For an $X$ base, Lemma~\ref{all:biset} gives
+$r$ perfect matchings on effective states, each state a triple.
+Group matchings into threes and distribute the three incidences
+at each end independently to its three members, preserving cells.
+This gives $r/3$ full matchings on $S_0$. Together with the
+remaining $s/3-r/3$ matchings for $Y$ these cover precisely
+the ordered transitions of the two kinds. The spokes exhaust
+$Y$ cells in each role. Both apex readings are zero relative
+to the fixed targets and cycles alternate between matched orbits.
+\end{proof}

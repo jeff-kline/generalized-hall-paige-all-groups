@@ -145,6 +145,8 @@ def monster():
     need(1 + 5346 + 22880 + 405405 + 1111968 == co1 // 2690072985600, "subdegrees of Co1 on axes")
     need(1 + sum([1408, 2200, 5775, 35200, 123200, 277200, 354816, 739200])
          == 273030912000000 // 177408000, "subdegrees of HN")
+    need(1 + sum([1423319040, 2767564800, 389188800, 88957440, 123552, 56320, 7020, 88957440, 20500480,
+                  19768320, 60825600, 1216215]) == 1255205709190661721292800 // 258247006617600, "subdegrees of Fi24'")
     # triangles at 6A: 2048 k^3 > N^3 is equivalent to k^3 > sqrt(Nk/2048) Nk
     big, k = 27143910000, 2370830336
     need(sub[7] == big * k and 2048 * k**3 > big**3, "6A inequality")
@@ -152,7 +154,7 @@ def monster():
     # triangles at 4A
     nv, d = 196560, 94208
     need(sub[4] == sub[1] * d and 4 * d > nv and 5 * d > 2 * nv, "4A inequalities")
-    print("PASS Monster: both index constructions, the subdegrees (also of B, Ly, Fi23, Co1, HN) and the two triangle bounds")
+    print("PASS Monster: both index constructions, the subdegrees (also of B, Ly, Fi23, Co1, HN, Fi24') and the two triangle bounds")
 
 
 def template():

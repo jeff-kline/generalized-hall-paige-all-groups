@@ -2,6 +2,8 @@
 
 Report of an AI reader on the version 1.1.0 candidate at commit 7c35424, 31 December 2026 (UTC), as returned. What was done about each finding is in the [review record](README.md).
 
+Verdict: no finding on the text about Lean remains open after the recheck at the end of this file.
+
 **Skeptical read of the English about Lean on branch v1.1.** No edits, builds or downloads. The main problems are findings 1–6.
 
 ## Findings
@@ -93,3 +95,7 @@ Report of an AI reader on the version 1.1.0 candidate at commit 7c35424, 31 Dece
 - "The other groups have many more double cosets" I checked only against the paper's small-group table and a few later entries.
 - I did not search the web for the priority rescan.
 - Outside the Lean scope I noticed that `CITATION.cff` gives version 1.1.0 while the README citation section still gives 1.0.0.
+
+## Recheck
+
+The same reader checked the corrected passages at commit 7953eed on the same day. It reported findings 1, 2 and 4 to 11 resolved, and finding 3 open until the GitHub run ended; the run number has since been filled in. It asked for two more changes: the row for this report in the review record was out of date, and VERIFICATION.md said that the README lists the hypotheses of the Lean theorems, when it lists the published theorems assumed. Both were made. It did not check the rebuilt PDF or run any build. Its verdict: "the text about Lean is now accurate apart from the audit record row (A) and the small wording in VERIFICATION.md (B); the run number is still to be filled in."

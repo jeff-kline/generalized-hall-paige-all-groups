@@ -9,8 +9,8 @@ This version adds Lean 4 proofs of parts of the paper, a section on them in the 
 | Gate | State | Evidence |
 |---|---|---|
 | P1 priority | pass, bounded | [Search for earlier Lean proofs](audit/P1-RESCAN-v1.1.md), 31 December 2026. The version makes no new claim of priority |
-| A1 claims and proofs | open | an AI reader compares the text about Lean with the Lean statements |
-| R1 reproduction | open | [VERIFICATION.md](VERIFICATION.md) |
+| A1 claims and proofs | pass, AI-reviewed | an AI reader compared the text about Lean with the Lean statements; its findings were addressed ([report](audit/lean-prose-check.md)). The new explanations in four lemmas have had no second reader |
+| R1 reproduction | open until the release is archived | [VERIFICATION.md](VERIFICATION.md): the Lean files build on the laptop and on GitHub with the same axiom report; the programs are unchanged since version 1.0.0 |
 
 ## Version 1.0.0
 

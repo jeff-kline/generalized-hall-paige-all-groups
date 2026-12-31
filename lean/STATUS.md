@@ -1,4 +1,4 @@
-# Lean status (private draft)
+# Lean status (work in progress)
 
 `HPT/` is the library of the second paper, unchanged. `HPA/` is new. Checked by a local build and an axiom report on 31 December 2026: no `sorry`, no added axioms, no warnings; only `propext`, `Classical.choice` and `Quot.sound` are used.
 

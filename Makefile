@@ -1,4 +1,4 @@
-.PHONY: paper verify checks inputs programs
+.PHONY: paper verify checks inputs programs lean
 PY ?= python3
 PDFLATEX ?= pdflatex
 SHA256 ?= $(if $(shell command -v sha256sum),sha256sum,shasum -a 256)
@@ -26,3 +26,10 @@ programs:
 
 verify: checks MANIFEST.sha256
 	$(SHA256) -c MANIFEST.sha256
+
+# Downloads the compiled Mathlib (several GB) unless it is already there, builds the Lean files and compares the axiom report.
+lean:
+	@mkdir -p build
+	cd lean && lake exe cache get && bash scripts/build.sh HPA
+	cd lean && lake env lean HPAAudit.lean | grep . > ../build/lean-axioms.txt
+	cmp build/lean-axioms.txt evidence/lean-axioms.txt && echo "MATCH: Lean axiom report equals evidence/lean-axioms.txt"

@@ -4,7 +4,7 @@ The evidence is the proof in the paper, the results and published data it cites,
 
 ## What the proof takes from elsewhere
 
-The proof assumes the classification of finite simple groups, the second paper of the series, the Hall–Paige theorem for three points, and published data about the sporadic groups: their orders, subgroups, multipliers and automorphisms, generators for some of them, and collapsed adjacency matrices. The paper cites each source where it is used. The programs do not prove these data. A digest shows that a file is the published one; it does not show that the matrices in it generate the group named.
+The proof assumes the classification of finite simple groups, the second paper of the series, the Hall–Paige theorem for three points, and published data about the sporadic groups: their orders, subgroups, multipliers and automorphisms, generators for some of them, and collapsed adjacency matrices. The paper cites each source where it is used. The programs do not prove these data. A matching digest shows that a file is the one recorded here; it does not show that the matrices in it generate the group named.
 
 ## Programs that check the lists
 
@@ -28,7 +28,7 @@ The same programs were used in both runs, so the second run tests the package an
 |---|---|
 | `check_masses.py` | for 18 groups, the listed double cosets add up to the order of the group |
 | `check_orbits.py` | for Fi24′, J4 and Th, the listed orbits add up to the index of the subgroup; the multiplicities of the template |
-| `check_objects.py` | the index constructions for the Baby Monster and the Monster, the orbit totals for these two and for Ly, Fi23, Co1, HN and Fi24′, and the numerical bounds used with them |
+| `check_objects.py` | numerical checks on the index constructions for the Baby Monster and the Monster, the orbit totals for these two and for Ly, Fi23, Co1, HN and Fi24′, and the bounds used for the classes 6A and 4A of the Monster |
 
 No program checks the arguments that use the lists.
 
@@ -40,4 +40,4 @@ No program checks the arguments that use the lists.
 
 `make paper` replaces `paper/main.pdf` with a rebuilt copy. It runs pdfLaTeX three times and fails if the last log reports an undefined reference, an overfull box or a request to run LaTeX again. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts).
 
-SHA-256 of `paper/main.pdf`: `ec7db6afb98252c64be9db5fe79c2270ae849a9631ec2fdecc94a404a593c71d`
+SHA-256 of `paper/main.pdf`: `ce97f6fc853eef697d840ce9421d41b201fbc0958493c4d8a52321ffda1b4a9b`

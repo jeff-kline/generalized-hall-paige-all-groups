@@ -14,5 +14,6 @@ Reviews by AI systems, filed as they return. They are not independent expert pee
 | [on-co2-fi23.md](reviews/on-co2-fi23.md) | O'N, Co2 and Fi23 | 15 steps pass, no gap | none needed |
 | [mathieu-to-suzuki.md](reviews/mathieu-to-suzuki.md) | M11, M12, M22, M23, M24, J1, J2, HS, Ru, Co3 and Suz, read in the paper's own text with the checking programs | 18 steps pass, no gap | none needed |
 | [paper-text.md](reviews/paper-text.md) | the text of Sections 2 to 4 of the paper, compared with the notes, the programs and their recorded output | 53 items pass, 2 minor gaps, both repaired | "left coset" corrected to "right coset" (no count depends on it); the end of the proof for HN now names the case of a single one-colour position |
+| [prose-claims.md](reviews/prose-claims.md) | the title, abstract, introduction, computations, bibliography, README and records at commit 8829404, 187 items | no fault in the theorem, its conditions, the examples or the counts; 16 corrections to wording; some items marked unverified because they rest on outside sources | all 16 corrections made |
 
-Each of the 26 groups is covered by one of the first nine reviews and again by the last. No review reran the programs, checked the published group data at its source, or read the introduction, the bibliography or the section on computations.
+Each of the 26 groups is covered by one of the first nine reviews and again by paper-text.md. No review reran the programs or checked the published group data at its source.

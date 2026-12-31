@@ -13,12 +13,12 @@ This is the third in a series of papers that proves the generalized Hall–Paige
 The conjecture was known for all sufficiently large groups, without an explicit bound ([first paper](https://doi.org/10.5281/zenodo.25770756)), and for every finite group without a sporadic composition factor ([second paper](https://doi.org/10.5281/zenodo.25794205)). This paper adds:
 
 - **the theorem for every finite group**, which is the principal result;
-- constructions for each of the 26 sporadic simple groups, and for the groups in which copies of one of them are permuted and extended;
+- constructions for each of the 26 sporadic simple groups, and for the extensions of them that the induction needs;
 - general lemmas that turn a list of double cosets into labelled triples, including a template that combines double cosets of very different sizes.
 
 The three-point case with $t=1$ is the Hall–Paige theorem of Wilcox, Evans and Bray. It is used here, not reproved. The proof also uses the classification of finite simple groups and published data about the sporadic groups.
 
-We found no earlier or competing proof of the full conjecture in the sources searched up to 31 December 2026. The [search log](audit/P1-SEARCH-LOG.md) lists them, and the two databases we could not search.
+We found no earlier or competing proof of the full conjecture in the sources searched up to 31 December 2026. The [search log](audit/P1-SEARCH-LOG.md) lists them, and the two databases we did not search.
 
 ## Checks
 
@@ -30,7 +30,7 @@ We found no earlier or competing proof of the full conjecture in the sources sea
 
 - `check_masses.py`: for 18 groups, the listed double cosets add up to the order of the group;
 - `check_orbits.py`: for Fi24′, J4 and Th, the listed orbits add up to the index of the subgroup;
-- `check_objects.py`: the index constructions for the Baby Monster and the Monster, and the orbit totals for these two and for Ly, Fi23, Co1, HN and Fi24′.
+- `check_objects.py`: numerical checks on the index constructions for the Baby Monster and the Monster, and the orbit totals for these two and for Ly, Fi23, Co1, HN and Fi24′.
 
 The programs take the published data as given. They check that lists have the stated properties, not the arguments that use the lists.
 

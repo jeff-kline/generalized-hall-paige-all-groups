@@ -4,11 +4,11 @@ Jeffery Kline
 
 **Status: release candidate for version 1.0.0, not yet admitted.** AI readers have checked the proofs ([record](audit/README.md)); no independent human expert has examined them. [Read the paper (PDF)](paper/main.pdf).
 
-Label the corners of a triangle with elements of a finite group $G$. Each pair of corners then has a quotient, one label times the inverse of the other. Given $v$ points, can a collection of labelled triangles on them give every pair of points every element of $G$ exactly $t$ times? For three points and $t=1$ this is the problem of Hall and Paige, posed in 1955 and settled by Wilcox, Evans and Bray. For four or more points, Abel, Combe, Price and Palmer conjectured in 2009 that simple counting and parity conditions decide the answer. We prove their conjecture for every finite group. For example, five points with $t=1$ are possible exactly when three divides the order of $G$.
-
 This is the third in a series of papers that proves the generalized Hall–Paige theorem. The first treated all sufficiently large groups, and the second every group without a sporadic composition factor. Here we treat the 26 sporadic simple groups, up to the Monster, and every group that has one of them as a composition factor. Many of the finite steps are checked by computer.
 
 ## What is new
+
+Label the corners of a triangle with elements of a finite group $G$. Each pair of corners then has a quotient, one label times the inverse of the other. Given $v$ points, can a collection of labelled triangles on them give every pair of points every element of $G$ exactly $t$ times? For three points and $t=1$ this is the problem of Hall and Paige, posed in 1955 and settled by Wilcox, Evans and Bray. For four or more points, Abel, Combe, Price and Palmer conjectured in 2009 that simple counting and parity conditions decide the answer. We prove their conjecture for every finite group. For example, five points with $t=1$ are possible exactly when three divides the order of $G$.
 
 The conjecture was known for all sufficiently large groups, without an explicit bound ([first paper](https://doi.org/10.5281/zenodo.25770756)), and for every finite group without a sporadic composition factor ([second paper](https://doi.org/10.5281/zenodo.25794205)). This paper adds:
 
@@ -33,6 +33,10 @@ We found no earlier or competing proof of the full conjecture in the sources sea
 - `check_objects.py`: numerical checks on the index constructions for the Baby Monster and the Monster, and the orbit totals for these two and for Ly, Fi23, Co1, HN and Fi24′.
 
 The programs take the published data as given. They check that lists have the stated properties, not the arguments that use the lists.
+
+## Lean
+
+Work on a Lean 4 version is in progress on the [`lean` branch](https://github.com/jeff-kline/generalized-hall-paige-all-groups/tree/lean) and is not part of version 1.0.0. So far it covers some of the general lemmas, several of them only in special cases. It does not cover the main theorem or the construction for any sporadic group. The [status table](https://github.com/jeff-kline/generalized-hall-paige-all-groups/blob/lean/lean/STATUS.md) lists what is proved and what is assumed.
 
 ## License
 

@@ -17,3 +17,5 @@ Reviews by AI systems, filed as they return. They are not independent expert pee
 | [prose-claims.md](reviews/prose-claims.md) | the title, abstract, introduction, computations, bibliography, README and records at commit 8829404, 187 items | no fault in the theorem, its conditions, the examples or the counts; 16 corrections to wording; some items marked unverified because they rest on outside sources | all 16 corrections made; the same reader checked the new wording and found no fault |
 
 Each of the 26 groups is covered by one of the first nine reviews and again by paper-text.md. No review reran the programs or checked the published group data at its source.
+
+After these reviews two passages in the proof of the six-state lemma were made more explicit, because the work on a Lean version showed that they could be misread, and the abstract was cut to its second paragraph. No statement or argument changed.

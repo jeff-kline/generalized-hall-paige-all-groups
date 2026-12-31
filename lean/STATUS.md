@@ -17,5 +17,5 @@
 | Lemma "orbits of patterns" | `HPA.Arrows.rows_of_design` and `card_R` | proved for any finite connected groupoid; not the construction of the groupoid from patterns, nor its order formula |
 | Lemma "affine division" | `HPA.Affine.edge_cover`, `common_complement`, `translate_bijective` | the linear algebra; not the choice of functionals or the passage to cells |
 | Lemma "two halves" | `HPA.Halves.full_list`, `half_list`, `prescribed_halves` | the full list and the matchings; not the colouring or the fillings on four and six points |
-| Lemma "exchanging two orbits" (Fi24', Th) | `HPA.Exchange.exchange` | on labels only, with the matchings given as data; no group elements or cells |
+| Lemma "exchanging two orbits" (cited for Fi24', Th and B) | `HPA.Exchange.exchange` | on labels only, with the matchings given as data; no group elements or cells |
 | Theorem 1 of the paper | none | not formalized |

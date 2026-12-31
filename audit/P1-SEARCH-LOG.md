@@ -16,7 +16,7 @@ Searched: arXiv, Hexagon, GitHub, Crossref, OpenAlex and the open web. A first H
 | arXiv:2612.44549 (28 December 2026) and its Lean formalization | a density version of the three-point problem |
 | arXiv:2610.21600 and arXiv:2610.17631 | three points |
 
-## 31 December 2026, 11:52 to 11:56 UTC
+## 31 December 2026, 11:52 to 11:53 UTC
 
 Repeated on arXiv (four queries, newest first), GitHub, Hexagon (both spellings of the dash), Crossref (records created since October 2026), OpenAlex (since June 2026) and the open web. **No competing proof was found.** Two works not listed above came up, both about three points: arXiv:2608.25092, on semigroups, and a GitHub preprint of 15 December 2026 that counts complete mappings between random subsets (`zianyan233/random-hall-paige-counting`). MathSciNet and zbMATH were again not searched.
 

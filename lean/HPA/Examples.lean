@@ -14,8 +14,9 @@ A theorem with contradictory hypotheses passes the build and the axiom audit.  E
 one theorem to a small concrete instance, so that its hypotheses hold together.  Instances are given for
 `Lift.five_points`, `rows_of_moving_patterns`, `Division.divide`, `AffineCells.aff_filling` (with
 `Division.HallPaige`, a published theorem, still assumed), `Biset.biset_any_edge` and
-`Halves.fills_four_six`, and for `Assemble.F_of_lists_centre` (hence also for `F_of_lists`).  No instance
-is built for `Assemble.F_five_eight_of_packet`, `add_type_lists` or `ExchangeCells.exchange_list`. -/
+`Halves.fills_four_six`, and for `Assemble.F_of_lists_centre` (hence also for `F_of_lists`).  An instance
+of `ExchangeCells.exchange_list` is in `HPA/ExampleExchange.lean`.  None is built for
+`Assemble.F_five_eight_of_packet` or `add_type_lists`. -/
 
 @[expose] public section
 

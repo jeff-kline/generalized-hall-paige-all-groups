@@ -34,6 +34,10 @@ We found no earlier or competing proof of the full conjecture in the sources sea
 
 The programs take the published data as given. They check that lists have the stated properties, not the arguments that use the lists.
 
+## Lean
+
+Work on a Lean 4 version is in progress on the [`lean` branch](https://github.com/jeff-kline/generalized-hall-paige-all-groups/tree/lean) and is not part of version 1.0.0. So far it covers some of the general lemmas, several of them only in special cases. It does not cover the main theorem or the construction for any sporadic group. The [status table](https://github.com/jeff-kline/generalized-hall-paige-all-groups/blob/lean/lean/STATUS.md) lists what is proved and what is assumed.
+
 ## License
 
 GPL-3.0-only. See [LICENSE](LICENSE).

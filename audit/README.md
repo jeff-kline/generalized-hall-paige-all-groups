@@ -1,6 +1,6 @@
 # Review record
 
-Reviews by AI systems, filed as they return. They are not independent expert peer review, and no independent human expert has examined the proofs. Each review reads the proof notes from which the paper is written, not the paper's own text, and takes the named group data, the computer checks and the earlier theorems as given.
+Reviews by AI systems, filed as they return. They are not independent expert peer review, and no independent human expert has examined the proofs. Except where the table says otherwise, each review reads the proof notes from which the paper is written, not the paper's own text. Each takes the named group data, the computer checks and the earlier theorems as given.
 
 | Report | Covers | Result | Follow-up |
 |---|---|---|---|
@@ -12,5 +12,6 @@ Reviews by AI systems, filed as they return. They are not independent expert pee
 | [fi24.md](reviews/fi24.md) | Fi24′ and the lemma that exchanges two orbits (also used for Th) | 26 steps pass, no gap | none needed |
 | [ly-co1-hn.md](reviews/ly-co1-hn.md) | Ly, Co1 and HN | 16 steps; 1 gap, repaired | the notes for HN did not say which 3-cycle is used, and some choices would not generate the symmetric group on five letters. The program uses (0 1 2), which does; the paper now names the four generators |
 | [on-co2-fi23.md](reviews/on-co2-fi23.md) | O'N, Co2 and Fi23 | 15 steps pass, no gap | none needed |
+| [mathieu-to-suzuki.md](reviews/mathieu-to-suzuki.md) | M11, M12, M22, M23, M24, J1, J2, HS, Ru, Co3 and Suz, read in the paper's own text with the checking programs | 18 steps pass, no gap | none needed |
 
-Not yet reviewed: the cases M11, M12, M22, M23, M24, J1, J2, HS, Ru, Co3 and Suz (in progress), and the text of the paper against the notes (requested).
+Each of the 26 groups is covered by one of these reviews. A review of the paper's own text against the notes, for all sections, is in progress. No review reran the programs or checked the published group data.

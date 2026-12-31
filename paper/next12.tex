@@ -645,3 +645,340 @@ occur twice and receive opposite colours, invariant under
 inversion. Complete each side $i,i+1$ through the sixth point,
 again cyclically.
 \end{proof}
+
+\begin{proposition}\label{all:ly}
+For $S=Ly$, $F_4(S),F_6(S)$ and $\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+Use the $3A$ cyclic subgroups (axes), $H=N_S(A)=3.McL.2$
+of order 5388768000. The multiplier and outer group are trivial.
+From \cite{orbital} at $Ly/3.McL.2$ take subdegrees $r$,
+stabilizer orders $s$ and common-neighbour counts $c$ within
+the relation.
+\[
+\begin{array}{c|rrrr}
+r&15400&534600&1871100&7185024\\
+s&349920&10080&2880&750\\
+c&90&38985&366255&5373398
+\end{array}
+\]
+Distinct subdegrees give self-pairing and positive counts give
+seeds. Take an involution $t$ centralizing $A$, with
+$J=C_S(t)=2.A_{11}$. Its image in $McL$ has centralizer order
+40320 \cite[p.~100]{atlas}. Commutation modulo the central
+three suffices by uniqueness of the involution lift. Thus the
+centralizer in $J$ of a generator of $A$ has order 120960.
+It projects to a single 3-cycle since two or three disjoint
+cycles have too small a centralizer even after doubling.
+Conversely all single cycles are conjugate and lift uniquely
+at order three. Hence axes commuting with $t$ are triples,
+and $H_0=H\cap J$ has order 241920 and index 22275 in $H$.
+In this double cover two disjoint transpositions lift together
+to order four and four to order two by the central sign on
+interchanging disjoint transposition lifts.
+
+In $J$ take $D_j$ sending $A$ to triples meeting it in $j=2,1$
+letters respectively. These $H_0$ double cosets have subdegrees
+24 and 84. Products of projected generators have orders two
+or three for $j=2$ and five for $j=1$, so the two $H$-orbits
+are distinct and noncommuting. In degree 15400 the normal
+three-group $A$ fixes a point and hence all points, giving
+commuting axes. The bounds $22275\cdot24,22275\cdot84$ on the
+other two orbits must therefore be equalities. By counting each
+corresponding sector is the disjoint union of $h_iD_jh_k^{-1}$
+for representatives of $H/H_0$.
+
+Apply Lemma~\ref{all:halves} within $J$. The stabilizers of orders
+10080 and 2880 have noncyclic Sylow two since $J$ has no element
+of order 32. An eight-cycle outside $A$ times a transposition on
+$A$ has only even cycles here. With the intersection fixed, pair
+the eight outside letters for $j=2$, or pair the 28 outside pairs
+disjointly within the factors of a one-factorization for $j=1$.
+These adjacencies lie in one orbit in each case by unused letters,
+and the neighbours meet in $j$ letters. Extend by Latin variation
+of indices. Use 22275 objects in the residual construction, with
+trit differences between equal thirds of the objects in the odd
+case at eight. For zero use the four-point construction within
+each third.
+
+The near action of degree 15400 is primitive. Its stabilizer
+modulo $A$ is the maximal subgroup $3^{1+4}:4S_5$ of $McL.2$
+\cite[Section~8.13]{ctbl}. The far stabilizer order 750 excludes
+commuting axes by divisibility by nine. In $J$ take three disjoint
+triples $A,B,C$. An involution $w$ fixes $A$ and swaps $B,C$,
+lifting the three exchanges and one transposition on the remaining
+letters. For $x$ taking $A$ to $B$, $x^{-1}wx$ is near. The
+orbital of $(B,C)$ on near neighbours is symmetric, connected
+by primitivity and vertex transitive of even order.
+
+Recall why such a graph has a perfect matching. For degree $k$
+a smallest shore of a minimum cut has disjoint or equal translates
+by submodularity, since it has at most half the vertices. Its
+stabilizer acts transitively there, giving constant positive
+external degree. For shore size $l$ the boundary is at least
+$l$ and at least $l(k-l+1)$, hence at least $k$. Counting edges
+from odd components after deleting vertices gives Tutte's condition.
+
+Lift a permutation of shape $4,2,2,2,1$ with $A$ the fixed letter
+and a two-cycle. Its fourth power is $t$ since its square projects
+to a double transposition. A fixed near axis would commute with
+$t$, hence be a triple. All invariant triples contain the fixed
+letter and no distinct one commutes with $A$. This gives only even
+cycles. The stabilizer of order 349920 has noncyclic Sylow two
+since $McL.2$ has no element of order 32. Apply
+Lemma~\ref{all:halves} and the commuting construction of
+Lemma~\ref{all:circle}, with $s/9$ even.
+
+The far stabilizer acts by signs on both axes with image symmetric
+under exchange. Its order 750 excludes image of order four, so
+any involution centralizing the first axis centralizes the second.
+In its centralizer both would be triples and hence commuting or
+intermediate. Thus $t$ has no fixed far target, nor does $A$.
+Use Lemma~\ref{all:biset} with $L$ of order two, three or six
+in $A\times\langle t\rangle$, with $q=1$, $m=7185024/\abs L$
+and $s$ both even. For two use Lemma~\ref{all:four} with $J$
+there taken to be $H_0$. For six use Lemma~\ref{all:sixstate}.
+
+When $d=1$ these near and far constructions work with $H\times K$
+since the action is unchanged and $s$ gains a factor $\abs K$.
+Indeed the component action splits off $S$ since it is inner and
+centreless. For $d\ge2$ an inside or intermediate position
+supplies three and $K$ supplies two. Otherwise take multiplicity
+three and the free cells for $A$ on every path, using also
+the commuting construction for the near part. Apply
+Lemma~\ref{all:divide} with ternary dimension $d$.
+\end{proof}
+
+\subsection{The first Conway group}
+\begin{proposition}\label{all:co1}
+For $S=Co_1$, $F_4(S),F_6(S)$ and $\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+Use the binary representation of dimension 24, maximal program
+2 for the axis action. Two-power orders are at most 32 by
+unipotence. At four and six take the involution centralizer
+$H=2^{1+8}_+.O_8^+(2)$ of order 89181388800. The exterior
+subdegrees in \cite{orbital} at this stabilizer are
+\[
+270,\ 12600,\ 34560,\ 60480,\ 491520,\ 573440,\ 2419200,\
+4838400,\ 12386304,\ 25804800.
+\]
+Each has positive self-intersection. Use the central involution
+in Lemma~\ref{all:biset}. For commuting involutions the two
+kernels are distinct, $q=2,m=r,b=s/4$, otherwise
+$q=1,m=r/2,b=s$, with $s=\abs H/r$. In either case $b$ is
+even. Only $r=270$ could give odd $m$, and then the stabilizer
+has two-part $2^{20}$ with noncyclic Sylow two. Thus each
+inverse-closed sector admits Lemma~\ref{all:four} with $J=H$.
+
+For five and eight use $H=3.Suz.2$ of order 2690072985600,
+the full normalizer of its unique normal axis $A$ of order
+three by maximality. Its centralizer $H_0$ of index two follows
+from the inversion test. The exterior subdegrees at $H$ and
+the corresponding ones at $H_0$ from \cite{orbital} are
+\[
+\begin{array}{c|rrrr}
+H&5346&22880&405405&1111968\\
+H_0&5346,5346&45760&405405,405405&2223936
+\end{array}
+\]
+Indeed a parent splits into one, two or four equal parts by the
+two index-two choices, forcing the assignment. All parent parts
+have positive self-intersection.
+
+For $d=1$ use full preimages under the action onto $S$ since
+the outer group is trivial. The action kernel centralizes $L$
+by perfection. The centre of $L$ has order at most two by the
+multiplier and is central in $G$. Lift axes uniquely at order
+three in $L$. Targets are unchanged, and stabilizer orders gain
+the kernel factor. For each split pair both halves are self-paired
+with all products by the rank-eight matrices at $H_0$. Apply
+Lemma~\ref{all:biset} in the preimage of $H_0$ with shift $A$.
+The kernel size $q$ is constant within a parent by normality
+and self-pairing, one or three with distinct axes in the latter
+case. The downstairs stabilizer has order $\abs H/(2r)$ with
+two-part $2^{12}$ or $2^{13}$. Its Sylow two is noncyclic by
+the exponent bound, unchanged by factoring out odd kernels.
+The lifted quotient surjects onto this quotient. Thus
+Lemma~\ref{all:circle} applies in its split form.
+
+In degree 22880 \texttt{coco} verifies commuting axes and a
+swapping involution as in the commuting construction. It checks
+connectivity of the paired orbital by closing the equivalence
+under generators. The matching follows as for $Ly$, and downstairs
+$s=117573120$ with $s/9$ even. Use the central variant when
+necessary. In degree 1111968 a noncommuting example has more
+than 405405 distinct neighbours under $H$, identifying the
+orbit. The induced graph on the 370656 axis orbits has minimum
+degree at least $(798520-2)/3$ by the self-intersection, more
+than half its order. Use the free action construction with
+downstairs $s=2419200$.
+
+For $d\ge2$ use unsplit parts. With an inside position the order
+supplies six. Strip quotient potentials, keeping inside entries
+fixed. Exterior tuples are double cosets under the outside product
+of copies of $H$, with noncyclic Sylow two, so full lists lift
+by \cite[Lemma~16]{P2}.
+
+With all positions outside take formal multiplicity three and
+apply Lemma~\ref{all:biset} after stripping, in $L$ with the
+full preimage of the product of the $H$'s and the unique odd
+lift of the product of axes. Each stabilizer projects onto
+the product of coordinate stabilizers with central kernel.
+The constant point stabilizers are the unique odd lifts of the
+two products of coordinate kernels, since a conjugate of a
+lift of order three is again the unique such lift. They intersect
+trivially with common order the product of the local $q$'s,
+constant along each row. The effective group surjects onto
+a coordinate quotient with two-part at least $2^9$ and
+noncyclic Sylow two. Restoring potentials gives the same physical
+partitions in each occurrence since stripping only conjugates
+and permutes the vertex groups and their shifts. Apply
+Lemma~\ref{all:divide} with ternary dimension $d$.
+\end{proof}
+
+\subsection{Harada--Norton}
+\begin{proposition}\label{all:hn}
+For $S=HN$, $F_4(S),F_6(S)$ and $\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+At four and six use the maximal subgroup $2.HS.2$ of order
+177408000, the centralizer of its central involution $c$.
+The subdegrees in \cite{orbital} outside are
+\[
+1408,\ 2200,\ 5775,\ 35200,\ 123200,\ 277200,\ 354816,\ 739200,
+\]
+all with positive self-intersections. Use the involution argument
+of $Co_1$ with the same formulas for $m,b$.
+Both are even except possibly at 354816, where commuting gives
+$b=125$ of odd order, and 5775. There $c$ fixes every target
+by centrality and odd degree. The stabilizer contains a Sylow
+two of the centralizer. Modulo $c$ this contains a conjugate of
+$2^4$ by $HS\ge M_{22}\ge 2^4:A_6$ \cite{atlas}. Removing the
+other kernel loses at most a factor two. This suffices for
+complete mappings, and Lemma~\ref{all:four} applies.
+
+For the residual jobs use degree 1140000, maximal program 1.
+The point stabilizer $T=A_{12}$ is identified by comparing its
+462-orbit with bipartitions into sixes. The even generators are
+transitive on ordered five-tuples and Schreier words attain 2520
+on the remaining seven letters. This gives the entire stabilizer
+order by transitivity of the ambient action. Fix five letters
+$I$ with pointwise stabilizer $V=A_7$ and set stabilizer
+$H=(S_5\times S_7)\cap T$ of order 302400. Write $W_5,W_2$ for
+the preimages of a five-cycle group and a transposition group
+in $H/V$.
+
+The verifier relabels both generators to group words, adjusting
+to fix the base point. The induced automorphism of $T$ comes
+from a permutation of twelve letters and acts accordingly on
+the unique 462-orbit. Indeed the bipartition stabilizer is
+self-normalizing, its blocks recovered as the orbits of its last
+nontrivial derived group $A_6\times A_6$. Six tested bipartitions
+distinguish all letters without any nonzero simultaneous bit
+translation preserving the strings. The decoded permutation
+is odd, hence outer since the full permutation centralizer is
+trivial by the unique fixed point of $T$. Adjust by $T$ to fix
+$I$ pointwise, obtaining $t$ with $t^2\in V$. The multiplier
+is trivial.
+
+Put $s=\abs{V\cap xVx^{-1}}$. A working cell consists of $a$
+cells of size $2520^2/s$. The last column counts cyclic colours,
+with two natural exceptions.
+\[
+\begin{array}{r|lcrrl}
+s&\text{sector}&\text{group}&\#&a&\text{rule}\\\hline
+1&u1&H&2626&14400&1\\
+1&u2&H&572&7200&2\\
+1&u4&H&124&3600&2\\
+1&\text{reserve}&V&330805&1&1\\
+2&m2&W_5&22172&25&2\\
+3&\text{outside }T&V&3000&1&6\\
+3&T&W_5&1&25&\text{matching}\\
+10&\text{all}&V&53100&1&2\\
+12&\text{outside }T&V&7800&1&6\\
+12&T&V&200&1&\text{halves}\\
+60&\text{outside }T&W_2&1980&4&3\\
+60&T&V&600&1&6\\
+360& &W_2&321&4&3\\
+360& &W_2&18&2&3
+\end{array}
+\]
+The verifier ranks cosets by base images and transported tuples
+or sets on twelve letters. Remaining stabilizers reach the required
+orders by Schreier words. An $H$-cell with stabilizer order $b$
+contains $14400s/b$ underlying cells. The reserve takes eight
+inversion- and conjugation-stable $H$-cells from the first family
+and all other unused cells at $s=1$. The $W_i$ rows use both
+endpoint actions on $V$-cells. The case $s=2520$ gives $H$.
+
+The thirteen tables check both projections and output colours
+by ranking actual products with intervening subgroup words,
+allowing simultaneous vertex changes, outer conjugation and
+triangle reorderings of seeds. In particular normalizing the
+first input on the right also changes the second on the left
+by the inverse multiplier. The sectors are inverse closed.
+Conjugation by $t$ preserves classes, so all grades work since
+$t^2\in V$. Local matching applies for unrestricted lists.
+
+Six colours suffice directly. For three, at odd order fill the
+zero part on each tetrahedron using identical lists on all faces.
+For $a=4$ use the sum of endpoint bits modulo $V$, for $a=2$
+use either numbering since both generators interchange the two
+cells. The vertex changes add the sum of their bits. As for
+$Fi_{23}$, matching across 12 and 34 cancels seed sums and
+every component has $6r$ edges for $r$ rows per face. This
+gives opposite bits. Use both complementary vertex solutions
+when $a=4$, just one when $a=2$, then local matching in $V$.
+
+For ordinary one- or two-colour rows the working stabilizers
+have orders $1,2,4,10$. Take the order-nine group of two disjoint
+triple cycles in $V$. It acts freely on targets by coprimality,
+so Lemma~\ref{all:biset} applies with $q=1$ and either trivial
+stabilizer or $m,b$ both even. This gives two trit coordinates
+per endpoint also for graded products. At one colour and $K=1$
+use instead a cyclic six in $V$ with trivial stabilizer and
+Lemma~\ref{all:sixstate}.
+
+In $T$ let $j=\abs{I\cap xI}$. Here $s=(j+2)!/2$ from common
+support, so the exceptions have $j=1,2$. The partial bijection
+on $I$ determines the $V$-cell since signs of the completing
+permutations can be corrected together on at least two common
+unused letters. Thus $t$ fixes each such cell. At $j=1$ both
+five-cycles act freely on the respective matched letters and
+combine all 25 cells. The subgroup $A$ generated by a product
+of two disjoint three-cycles in $V$ acts freely on targets in
+both exceptions. Stabilizers are supported on three or four
+letters, including for $W_5=V\times C_5$ since its stabilizer
+still has order three. The subdegrees are $4200,210$ respectively.
+Use Lemma~\ref{all:biset} with $q=1,m=r/3$ even and $s=3,12$,
+giving one trit per endpoint.
+
+For $d=1$ enlarge the working subgroup to all pairs of a transport
+in its corresponding grade and $k\in K$. Subdegrees are unchanged,
+stabilizer orders gain $\abs K$, and freeness persists. At $j=2$
+the two inverse-closed halves have the Boolean AND table for
+increasing products. This gives the two homogeneous and the
+red-blue-red spoke lists (red zero), using inversion and reordering.
+Apply Lemma~\ref{all:circle}.
+
+At $j=1$ adjacency means the underlying five-sets meet in one
+letter. Over each of 175 five-sets meeting $I$ in one letter
+there are 24 targets. Over an $A$-orbit of $l$ such sets allocate
+its $8l$ target orbits eight to each set, choosing representatives
+there. The graph on five-sets is regular by transitivity and
+nonempty by taking different letters in $I$ and four-subsets
+outside meeting in one letter. Match its bipartite double cover.
+Pair four allocated orbits at each set to the other four at
+its matched image. This matches all 1400 target orbits. Use
+the free action construction of Lemma~\ref{all:circle}. In this
+construction normality of $A$ can be dropped since all point
+stabilizers are trivial and the first trit is read by comparing
+targets, with no conjugation of $A$ through the vertex group.
+
+For several components use full lists whenever the inside or
+a colour supplies three. Otherwise use multiplicity three and
+Lemma~\ref{all:divide} since at least two trits are available.
+For a single ordinary two-colour position the same argument
+uses its two trits. This exhausts the residual cases.
+\end{proof}

@@ -205,3 +205,14 @@ import HPA
 #print axioms HPA.ExampleDivided.instance_
 #print axioms HPA.Mathieu11.R_facts
 #print axioms HPA.Mathieu11.listDataComp_M11
+#print axioms HPA.PowerFacts.aut_pi
+#print axioms HPA.PowerFacts.mult_pi
+#print axioms HPA.PowerFacts.mult_of_semidihedral
+#print axioms HPA.Mathieu11.isSimple
+#print axioms HPA.Mathieu11.inner
+#print axioms HPA.Mathieu11.mult
+#print axioms HPA.SimpleTable.four_six
+#print axioms HPA.SimpleTable.five_eight_ext
+#print axioms HPA.SimpleTable.add
+#print axioms HPA.Mathieu11.table
+#print axioms HPA.Mathieu11.add_M11_of_published

@@ -47,3 +47,13 @@ public import HPA.ExampleExchange
 public import HPA.CentrePosition
 public import HPA.Divided
 public import HPA.ExampleDivided
+public import HPA.PowerFacts
+public import HPA.M11FactsData
+public import HPA.M11FactsCheck
+public import HPA.M11FactsCheck2
+public import HPA.M11FactsSols0
+public import HPA.M11FactsSols1
+public import HPA.M11FactsSols2
+public import HPA.M11Facts
+public import HPA.AddTable
+public import HPA.M11Table

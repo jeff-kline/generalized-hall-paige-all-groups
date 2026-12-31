@@ -24,6 +24,8 @@
 | Lemma "exchanging two orbits" (cited for Fi24', Th and B) | `HPA.ExchangeCells.exchange_list_of_even`, `HPA.ExchangeCells.exchange_list` | proved; the paper's parity hypothesis uses the Hall–Paige theorem as an assumption |
 | Proposition on the smallest sporadic groups, for M11 | `HPA.Mathieu11.four_six`, `HPA.Mathieu11.five_eight` | designs on four, five, six and eight points over M11, from the certificates in `verification/first14/`; assumes the published theorem for groups of order 2^a 3^b |
 | The conjecture for M11 | `HPA.Mathieu11.satisfies` | proved; assumes the same theorem and the published reduction to four, five, six and eight points |
-| Groups with M11 among their composition factors | `HPA.Mathieu11.add_M11` | proved: if the conjecture holds for a class of groups given by allowed simple factors, it holds with M11 allowed as well. Assumes the published results of the second paper, and that powers of M11 have no outer automorphisms besides permuting the factors and no nontrivial perfect central extension by a cyclic 2-group |
+| Groups with M11 among their composition factors | `HPA.Mathieu11.add_M11_of_published` | proved: if the conjecture holds for a class of groups given by allowed simple factors, it holds with M11 allowed as well. Assumes the published results of the second paper and nothing about M11 |
+| M11 is simple, has only inner automorphisms, and has no nontrivial perfect central extension by a 2-group | `HPA.Mathieu11.isSimple`, `HPA.Mathieu11.inner`, `HPA.Mathieu11.mult` | proved |
+| Adding any simple group with tables like those of M11 | `HPA.SimpleTable.add` | proved from a two-colour and a six-colour table, the published results of the second paper, and two facts about the simple group (inner automorphisms, no perfect central extension by a cyclic 2-group). M11 is the only example here |
 | The other 25 sporadic groups | none | not formalized |
 | Theorem 1 of the paper | none | not formalized |

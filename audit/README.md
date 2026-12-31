@@ -21,4 +21,4 @@ Each of the 26 groups is covered by one of the first nine reviews and again by p
 
 After these reviews two passages in the proof of the six-state lemma and two in the proof of the lemma on two halves were made more explicit, because the work on a Lean version showed that they could be misread, and the abstract was cut to its second paragraph. No statement or argument changed. The order of equal-sized orbits in three program files was also fixed, and three certificates were renumbered ([VERIFICATION.md](../VERIFICATION.md)). Claude made these late edits and checked them; no second reader has reviewed them.
 
-For version 1.1.0 Claude added short explanations in Lemmas 3, 6, 30 and 34. The Lean work showed that these steps needed a reason. No second reader has reviewed them.
+For version 1.1.0 Claude added short explanations in Lemmas 3, 6, 30 and 34. The Lean work showed that these steps needed a reason. Codex checked them after the release and found no fault ([v1.1-lemmas.md](reviews/v1.1-lemmas.md)). It ran no programs.

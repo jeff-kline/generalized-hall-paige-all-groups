@@ -11,7 +11,7 @@
 | Gate | State | Evidence |
 |---|---|---|
 | P1 priority | pass, bounded | [Search for earlier Lean proofs](audit/P1-RESCAN-v1.1.md), 31 December 2026. The version makes no new claim of priority |
-| A1 claims and proofs | pass, AI-reviewed | an AI reader compared the text about Lean with the Lean statements; its findings were addressed ([report](audit/lean-prose-check.md)). The new explanations in four lemmas have had no second reader |
+| A1 claims and proofs | pass, AI-reviewed | an AI reader compared the text about Lean with the Lean statements; its findings were addressed ([report](audit/lean-prose-check.md)). Codex checked the new explanations in four lemmas after the release and found no fault ([report](audit/reviews/v1.1-lemmas.md)) |
 | R1 reproduction | pass | [VERIFICATION.md](VERIFICATION.md): the Lean files build on the laptop and on GitHub with the same axiom report. GitHub run [53026975353](https://github.com/jeff-kline/generalized-hall-paige-all-groups/actions/runs/53026975353) built the tagged commit on `main` before the tag. The programs are unchanged since version 1.0.0. The archive is recorded below |
 
 **Publication.**

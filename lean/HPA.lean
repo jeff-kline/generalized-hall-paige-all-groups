@@ -8,3 +8,6 @@ public import HPA.CentralList
 public import HPA.Orbit
 public import HPA.Division
 public import HPA.AddType
+public import HPA.Biset
+public import HPA.Rotations
+public import HPA.Packet

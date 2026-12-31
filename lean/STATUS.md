@@ -9,4 +9,7 @@
 | Lemma "shifting a list" through a cyclic central 2-group | `HPA.shift_two`, `HPA.shift_cyclic` | proved |
 | Lemma "one cell gives a group table" | `HPA.Orbit.group_table` and the lemmas before it | proved without the two-graded extension |
 | Lemma "dividing repeated occurrences" | `HPA.Division.divide_free` | special case: free cells, in coordinates, with independent readings assumed |
+| Lemma "matching after dividing the vertex groups" (used for Fi23, Ly, Co1, HN, Fi24', J4, Th, B and M) | `HPA.Biset.biset`, `HPA.Biset.lcell_free` | proved, with the complete mapping assumed on one named edge; the paper allows any of the three |
+| Lemma "seven rotations" | `HPA.Rotations.eight_points` | first alternative, eight points, on labels (cell, trit); not the passage to group elements, nor the red and blue alternative |
+| Lemma "template with two exceptional spokes" | `HPA.Packet.total_five`, `HPA.Packet.total_eight` and the lemmas before them | the counts only, for one to five positions; no lists or matchings |
 | Theorem 1 of the paper | none | not formalized |

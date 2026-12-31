@@ -1,0 +1,19 @@
+\section{What the computations check}\label{all:comp}
+Many finite steps above are checked by computer. The programs are written in C++ and Ruby and are kept with their certificates in the release repository. They work with exact integers, permutations and matrices over the field of order two. Each program takes a supplied table and checks it: that the double cosets listed are distinct, that each product claimed is a product of actual group elements, and that each list runs once through the required set in every role. How a table was found plays no part in the proof. A run of every check takes about six minutes on a laptop.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.21\textwidth}p{0.72\textwidth}@{}}
+\toprule
+Groups&What is computed\\\midrule
+$M_{11}$, $M_{12}$, $M_{22}$, $M_{23}$, $M_{24}$, $J_1$, $J_2$, $HS$&the double cosets, their products and the lists, from permutations on at most $266$ points\\
+$J_3$, $McL$, $He$, $Ru$, $Co_3$, $Suz$&the same, together with stabilizers, orbit representatives and the readings used to divide repeated occurrences\\
+$O'N$, $Fi_{22}$, $Co_2$, $HN$&the partition of the group into orbits of double cosets, the lists for each part, and the images of the stabilizers\\
+$Fi_{23}$, $Co_1$, $Fi_{24}'$, $J_4$, $Th$&the orbits of a point stabilizer or the pairs of points used, with the witnesses named in the proofs: adjacent points, interchanges, and elements that bound the size of a component\\
+$Ly$, $B$, $M$&integer identities for the published collapsed adjacency matrices, and the counts in the index constructions. No element of these groups is computed\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The programs start from published data, which they do not prove: generators and words for subgroups from \cite{atlasrep}, orders, multipliers, outer automorphism groups and maximal subgroups from \cite{atlas}, collapsed adjacency matrices from \cite{orbital}, and the tables of \cite{bray}, \cite{ctbl}, \cite{breuerM} and \cite{vanbon} cited in the proofs. A digest shows that a file is the published one. It does not show that the matrices in it generate the group named, which is taken from the source.
+
+A second set of short programs, written in Python from the tables in this paper and not from the programs above, checks sizes. For each of the $26$ groups the listed double cosets or orbits account for the whole group. For $B$ and $M$ these programs also rebuild the lists of offsets, the degrees of the relations and the multiplicities in Lemma~\ref{all:packet}. They do not check the lists of double cosets.

@@ -1442,10 +1442,8 @@ $h,2z,z,h-z$. These give $2h$ at infinity and distance one,
 $c$ elsewhere. For $\ell=1,\ldots,5$ the two counts at five
 and the values $h,z$ at eight are respectively
 \[
-\begin{gathered}
-(2,3,2,1),\quad(36,54,63,27),\quad(512,972,998,486),\\
-(6768,17496,15516,8748),\quad(80072,314928,237536,157464).
-\end{gathered}
+\begin{gathered}(2,3,2,1),\ (36,54,63,27),\ (512,972,998,486),\\
+(6768,17496,15516,8748),\ (80072,314928,237536,157464).\end{gathered}
 \]
 Use a multiplicity-two list per triangle. Translate objects
 as in Lemma~\ref{all:arrows}. Each physical arrow determines
@@ -1454,4 +1452,405 @@ Thus at every such arrow all designated spoke assignments occur
 once, and base allocations can be made after translation.
 Distribute the remaining ordinary tuples bijectively among
 the remaining occurrences.
+\end{proof}
+
+We need two lists of relations on objects. For offsets in cyclic
+triangle directions, triples summing to zero give object triples
+by common translation. Use independent products of lists and
+Latin variation on unrestricted coordinates.
+
+Within blocks of size $q^2$ take a two-dimensional space over
+the field of order $q$, or a product of such spaces for field
+orders multiplying to $q$. Colour by the sum of endpoint linear
+readings in each factor. Each colour has degree $q$. When the
+two directions at each vertex are independent in every factor,
+any triple of colours admits a list. Choose one reading per edge
+freely, solving for the other. This determines the vertices and
+any two vertices recover all free choices. Thus equally large
+colour subsets work by matching colours. For $q=17,19$ use the
+sum of physical point numbers modulo eight as direction index
+at both ends, numbering from zero. For $24$ use fields of orders
+eight and three with the offset rule below. Names survive reversal.
+
+To join sides of sizes $u<v$, reserve a relation of in- and
+outdegree $u$ on the larger side. At each of the three possible
+positions of a small vertex decompose the opposite reserved
+relation into perfect matchings indexed by small objects. This
+covers every cross pair and every reserved pair once per role.
+
+\paragraph{The 3968055 objects.}
+Use one trit and a core with sides of sizes $779\cdot24^2$ and
+$2421\cdot19^2$, indexed by a cyclic block number and a vector.
+On the small side activate the 114 offsets congruent to
+$\pm1,\pm2,\pm3$ modulo 41. Use the three absolute residues
+as distinct directions. Take rotations of $(1,2,-3)$ and their
+negatives, lifting residues to sum zero and adding
+$41(s,s,-2s)$ for $s$ modulo 19. On the remaining residues
+use $(0,0,0)$ and the following triples and negatives, with
+the same lifting and unrestricted vectors.
+\[
+\begin{array}{llll}
+(4,4,-8)&(5,5,-10)&(6,6,-12)&(7,7,-14)\\
+(8,8,-16)&(9,12,20)&(10,13,18)&(11,11,19)\\
+(12,14,15)&(13,15,13)&(14,18,9)&(15,9,17)\\
+(16,19,6)&(17,20,4)&(18,16,7)&(19,17,5)\\
+(20,10,11)&&&
+\end{array}
+\]
+On $[-k,k]$ use the list $x,y,-x-y$ with $y$ the cyclic shift
+of $x$ by $k$. The sums run through both parities separately.
+Add these lists for $k=5,6$ to $(600,830,991),(670,786,965)$
+respectively. With rotations and negatives these give 144
+distinct active offsets modulo 2421.
+
+On active offsets use the first 17 colours as separate relations
+with unrestricted trits. Each has degree
+$3\cdot114\cdot24=3\cdot144\cdot19=8208$. Every prescribed
+triple works by the colour construction. In the remainder the
+unused active colours work the same way. On inactive offsets on
+the large side keep $[-514,514]$ with unrestricted vectors, and
+the six offsets from $(720,801,900)$ and its negative with
+16 colours each. Use the interval list or rotations respectively.
+The rest has degree $1242\cdot19^2+6\cdot3\cdot19=779\cdot24^2$
+in the core, as required to join the sides. Thus the remainder
+admits any consistent trit differences independently of the core.
+
+\paragraph{The 2370830336 objects.}
+Use sides $4\cdot17^2\cdot245955$ and $4\cdot19^2\cdot1444949$,
+with two bits, vector and cyclic coordinate. The involution $*$
+adds one fixed nonzero bit pair. On each cyclic alphabet choose
+$E$ containing zero and closed under negation and doubling,
+of sizes 77805 and 69615. For nonzero bit offsets on $E$ use
+the first 17 colours as separate relations. Each has degree
+$3\cdot77805\cdot17=3\cdot69615\cdot19=3968055$.
+Use $(e,e,-2e)$, rotations of the three nonzero bit pairs
+and the colour rule. Put those 17 colours at zero bit offset
+on $E$ in a single relation $T$, using the same lists with
+bit offsets zero. In the remainder $W$ bits are unrestricted.
+Withdraw whole colours on the large side to join the sides,
+keeping the numbers constant per doubling orbit up to sign.
+Use $(e,e,-2e)$ with equally many colours on all three edges
+for those left.
+
+On nonzero pairs $\{e,-e\}$ the doubling orbit lengths to include
+in $E$, with exponents denoting counts, are
+$15516,7758^3,36^3,4$ on the small side and $30904,3863,40$
+on the large. Withdraw one colour at zero and totals
+$4,17,19,2,16,16,35$ across orbits of respective lengths
+$154520,38630,30904,3863,40,5,4$.
+The program \texttt{check.rb} verifies capacity at two colours
+per orbit in $E$ and nineteen otherwise, and that $4\cdot19$
+times one plus twice the weighted sum in parentheses,
+$4\cdot19(1+2\sum l c_l)$, equals the small side size.
+Toggling both output indices preserves all three constructions.
+In $T$ one can instead suppress the toggled bit.
+
+\begin{proposition}\label{all:b}
+For $S=B$, $F_4(S),F_6(S)$ and $\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+Use $H=C_S(a)$ for a $2A$ transposition $a$ with
+$\abs H=306129918735099415756800$. For $b=gag^{-1}$ use
+the relations of \cite[p.~392]{vanbon} and the $B$ matrices
+of \cite{orbital}.
+\[
+\begin{array}{c|rrrr}
+ &F&X&U&V\\
+ab&2B&2C&3A&4B\\
+r&3968055&23113728&2370830336&11174042880\\
+v_2(\abs H/r)&38&26&18&30
+\end{array}
+\]
+All are self-paired. The faithful binary representation of
+dimension 4370 bounds two-power orders in sections by 8192.
+Thus the two-point stabilizers and their effective quotients
+after division by at most four admit complete mappings.
+
+At four and six use shifts generated by $a$ with kernels of
+order two for $F,X$ and trivial for $U,V$. The matrices give
+self-product seeds for $F,U$, so apply Lemma~\ref{all:biset}.
+For $X,V$ put $r=23113728,s=11174042880$. Permute the $X$
+targets by a single ordered orbital of relative type $V$
+(valency 16707600 for that relation), using regular bipartite
+matching. On the $s/2$ target pairs under $a$ in $V$ take
+$r/2$ transitions from a perfect matching for relative type
+$X$, which exists by positive valency 18942336 and transitivity.
+Complete the permutation with relative type $V$ by Hall, since
+$9198053712/2-r/2>(s/2-r/2)/2$ bounds the remaining minimum
+degree from below by more than half the side size.
+
+Use the matching operations of Lemma~\ref{all:exchange} with
+pairs in place of triples and no reversal requirement. For every
+two $X$ transitions take one of the $s/2$ base matchings of $V$,
+contract to the state pairs of the spokes and split the resulting
+two-regular graph. The transitions are simultaneous translates
+by the single orbital choice. Conversely lift the $r$ matchings
+of $X$ in twos to $r/2$ full state matchings. Use these on the
+designated $V$ transitions and the remaining $V$ matchings on
+the others. This exhausts both projections and the base cells.
+Apply Lemma~\ref{all:four} with $J=H$.
+
+For the residual jobs on $U$ use $w=ab$, $P=C_S(a,b)$ of
+order 129123503308800. As for $Fi_{23}$ write the labels as
+$h_i p w h_j^{-1}$ with $h_{i^*}=h_i a$. Inversion exchanges
+and toggles both indices and inverts $p$. Composition toggles
+both output indices. Use the 2370830336 objects above.
+
+On $V$ put $t=(ab)^2$. Then $at=bab$ is a transposition, so
+the orbit length of $t$ is one of the two commuting subdegrees.
+Only 3968055 divides the $V$ subdegree, so $t$ is $2B$.
+Fix such $t$ with $H_0=C_H(t)$. In $C_S(t)$ of order
+354883595661213696000 \cite[$B$, $2B$ centralizer]{atlas}
+the orbit of $a$ has size 4600 and consists precisely of
+transpositions $c$ with $ct$ another transposition by
+transitivity on $F$ pairs.
+There are 2816 neighbours $b$ above $t$, transitive under $H_0$
+and in that orbit since $bt=aba$. Write $D$ for the local
+$H_0$ double coset. A label $g$ has objects $(agag^{-1})^2$
+and $(ag^{-1}ag)^2$, conjugate by $g$. Removing fixed transports
+in $H$ gives exactly $D$, and restoring them works for arbitrary
+object pairs. The graph on 4600 vertices of degree 2816 gives a
+triangle by $2\cdot2816>4600$. Its two-point stabilizer is the
+one from $V$. Thus $D$ has a full list by local matching and
+a list of free four-element cells by Lemma~\ref{all:biset}
+with trivial kernels. Use the 3968055 objects above.
+
+The 17 ordinary relations over $U,V$ have part sizes respectively
+$\abs H\cdot3968055$ and $\abs H\cdot23113728$, since
+$8208\cdot2816=23113728$. Three ordinary parts admit lists
+by the object constructions, using complete mappings of $P$ or
+lists on $D$. Add $F$ to the first family and $X$ to the second
+as eighteenth part. For two such exceptional spokes permute their
+targets by an orbital of relative type $U$ or $V$ respectively,
+available by valencies 2097152 and 16707600. For fixed relative
+$y$ write ordinary base labels $byc^{-1}$ for $b,c\in H$. The
+allowed ordered target and inverse-target graph has degree the
+exceptional subdegree, replacing each $V$ object by 2816 targets.
+Split it into perfect matchings. Within each allowed pair
+use a complete mapping of the two-point stabilizer to choose
+$b,c$ bijectively in their cosets covering the labels once.
+This gives one full matching on $H$ per spoke transition.
+For representatives $u,v$ with $u^{-1}v=y$ use $ub^{-1},vc^{-1}$.
+
+Use these two families as separate types in Lemma~\ref{all:packet}.
+Other types are $H$ with actual labels, $T,W$ with colour $p$
+and the $V$ remainder with trit differences. When neither family
+occurs, the formal order supplies six except for the lone $V$
+remainder with $K=1$. The outer group is trivial and $\abs Z\le2$.
+
+To apply Lemma~\ref{all:shift} one path suffices. With two
+exceptional spokes use $a$ at their apex. With three ordinary
+parts fix a row of the object list first, retaining the entire
+local fibres. Use $a$ on $V$ or an involution of $P$ conjugated
+by the endpoint $h_i$ on $U$, unchanged under the toggle since
+$a$ centralizes $P$. The $V$ remainder also permits $a$, as
+does $W$ with fixed $p$ since toggling either index preserves
+$W$ and $p$.
+
+For patterns entirely of $H,T$ form the actual groupoid of
+preimage arrows using $H,P$ respectively before expansion,
+retaining the permutation over $K$ and $Z$ only once. This is
+closed under products and inverses. Its loop group has admitted
+factors and the order with cyclic object factor supplies six.
+In $T$ suppress the toggled bit and take the object lists on
+the remaining coordinates. The two common values of the
+suppressed bit correspond to $w^\epsilon$, $\epsilon=\pm1$,
+since $awa=w^{-1}$. Use the same sign on the two inputs and
+its negative on the output, in both ways.
+
+Use the unique order-three lift in each perfect component.
+An arrow over $p$ transports this lift to the corresponding
+one at its target since $P$ centralizes $w$ and order determines
+the lift. For the products of chosen signed lifts $W_i,W_j$
+along the paths this gives $gW_jg^{-1}=W_i$, so
+$(W_i g)(W_j h)=W_i^{-1}gh$. Apply fixed lifts of endpoint
+transport tuples afterwards. Downstairs the indices and signs
+recover the expansion data uniquely. For fixed expansion data
+these changes biject the single full central fibre.
+
+In the odd case use the trit design at five. At eight first
+fill four points on $D$ alone. With trivial centre use its
+free four-element cell list and Lemma~\ref{all:four} for four.
+With a central involution copy the same full list on $D$
+in increasing directions on all faces, fixing reference lifts
+independent of face. In each component the lift discrepancies
+cancel in pairs across 12 and 34 as for $Fi_{23}$, and the
+edge count is even. Parity correction assigns opposite lift bits
+with the requisite face sums. Only now expand each local row
+using its own physical face's object list with all three trits
+equal, taking all three values. Fixed lifted transports cancel
+in the middle. Each edge recovers its local label from its
+object pair, so varying palettes between faces causes no loss.
+Use these fillings on the two zero parts of \texttt{tri.rows}.
+\end{proof}
+
+\subsection{The Monster}
+\begin{proposition}\label{all:m}
+For $S=M$, $F_4(S),F_6(S)$ and $\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+Use $H=C_S(a)=2.B$ for a $2A$ involution. The multiplier and
+outer group are trivial. Use \cite[Section~3, Table~1]{breuerM}
+for the class of $ab$ with $b=gag^{-1}$ and the pair stabilizer,
+and \cite{orbital} at $M/2.B$ for adjacency.
+\[
+\begin{array}{c|rl}
+ab&r&\text{stabilizer}\\\hline
+2A&27143910000&2^2.{}^2E_6(2)\\
+2B&11707448673375&2^{2+22}.Co_2\\
+3A&2031941058560000&Fi_{23}\\
+3C&91569524834304000&Th\\
+4A&1102935324621312000&2^{1+22}.McL\\
+4B&1254793905192960000&2.F_4(2)\\
+5A&30434513446055706624&HN\\
+6A&64353605265653760000&2.Fi_{22}
+\end{array}
+\]
+All have positive self-intersection and are self-paired.
+At four and six use the involution argument of $Co_1$, with
+$q=2$ on the first two rows and one elsewhere. Both $m,b$
+of Lemma~\ref{all:biset} are even except $m$ on $2B$. There
+the effective quotient still maps onto $Co_2$, sufficient for
+a complete mapping. Apply Lemma~\ref{all:four}.
+
+For the residual part $2A$, pair targets as $\{b,ab\}$, giving
+$27143910000/2$ objects. Each pair in the triangle $a,b,ab$
+has the same stabilizer $P$. All six permutations are realized
+since any such ordered pair can be transported to any other
+and determines the third vertex by multiplication. After removing
+endpoint transports the label and its inverse both move $a$
+within this triangle, so the reduced labels are exactly the
+four permutations moving $a$ with arbitrary kernel in $P$.
+Write these permutations $t^ic t^j$ for a three-cycle $c$ and
+the transposition $t$ fixing $a$. Matched middle bit $j$ gives
+output indices $(i+1,k+1)$ since $c^2=tct$. Use $k=i+j$
+modulo two and lift each product by a complete mapping of $P$.
+For $3C$ use the $U$ construction of $B$ with formal colour
+group $Th$ and no formal objects.
+
+For $4A,6A$ take the central involution $t$ of $\langle ab\rangle$.
+Both $at,bt$ are transpositions by dihedral conjugacy. The
+possible $t$ correspond via $at$ to one of the two commuting
+suborbits. Divisibility of the subdegree forces respectively
+$2B,2A$ for $t$. Use these $t$ as objects as for $V$ in $B$.
+With $J=C_S(t)$ the orbit of $a$ comprises precisely the
+transpositions $x$ with $xt$ also a transposition by transitivity
+on commuting pairs. Targets giving $t$ form a single $C_H(t)$
+orbit by equivariance. The local stabilizer is unchanged since
+a pair fixes $t$. We prove that this local graph contains a
+triangle in each case.
+
+For $4A$ there are 196560 vertices and degree $k=94208$.
+If triangle free, each component has at least $2k$ vertices by
+considering adjacent neighbourhoods. Thus the graph is connected.
+A shortest odd cycle would be chordless of length $l\ge5$.
+An outside vertex with three or more neighbours on it gives
+cyclic gaps at least two, some odd gap at most $l-4$, hence
+a shorter odd cycle. Counting incidences gives
+$lk\le2\cdot196560$, impossible. Thus the graph would be bipartite.
+
+Now $J$ has normal extraspecial $Q$ with centre generated by $t$
+and quotient $Co_1$. The image of $C_H(t)$ has index at most
+196560 and is proper by order. The maximal subgroup list
+\cite[$Co_1$]{atlas} forces $Co_2$ of index 98280 since this
+simple group has no index-two subgroup. Thus $a$ is in $Q$ by
+centrality in $C_H(t)$. Its $Q$-conjugates lie in $\{a,at\}$.
+These vertices share a neighbour since $ab$ and $abt$ are
+inverse here. Thus $Q$ preserves the two sides and the side
+action factors through the simple $Co_1$, contradicting
+transitivity.
+
+For $6A$, $J=2.B$ acts through the simple $B$ on
+$N=27143910000$ vertices with degree $k=2370830336$.
+Every faithful complex representation of $B$ has dimension at
+least 2048. Indeed use the extraspecial subgroup of order $2^{23}$
+in \cite[$B$, $2^{1+22}.Co_2$]{atlas}. Its central involution
+$z$ has a nonzero negative eigenspace. Every noncentral $q$
+is conjugate within this subgroup to $qz$, so has zero trace
+there.
+With an invariant inner product the $2^{22}$ matrices
+representing cosets modulo the centre are pairwise orthogonal
+in the trace inner product, proving the bound. Every nonzero
+eigenspace of the adjacency matrix $A$ on the orthogonal
+complement of constants is faithful by transitivity and simplicity.
+Since $\operatorname{tr}(A^2)=Nk$, the corresponding eigenvalues
+have absolute value at most $\sqrt{Nk/2048}$. Hence
+\[
+\operatorname{tr}(A^3)\ge k^3-Nk\sqrt{Nk/2048}>0
+\]
+by $2048k^3>N^3$. This gives a triangle.
+
+Both local seeds give full lists by local matching since the
+pair stabilizers have noncyclic Sylow two. At $6A$ use the
+objects directly. At $4A$ use trit differences on equal thirds
+of the objects. For the zero part the local shifts generated
+by $a$ have trivial kernels since the targets do not commute
+with $a$. Use Lemmas~\ref{all:biset} and~\ref{all:four} with
+$m=94208/2$ in the former and Latin variation within one
+third at a time.
+
+Pair $2B$ with $3A$ and $4B$ with $5A$, the first relation
+exceptional in each pair. The valencies of the second on the
+first are 9646899200 and 398320810992599040. Thus permutations
+of exceptional targets exist as in $B$. Write $w=ab$ for
+the second relation, of order three or five, and $P=C_S(a,b)$.
+An $h\in H$ conjugates $w$ to $w^2$ by transitivity on $aw,aw^2$,
+using inversion at three and uniqueness of the order-five relation
+at five. It normalizes $P=C_H(w)$ and has order two or four
+modulo $P$, with halfway power $a$ there.
+
+Use $h_i u w h_j^{-1}$ for $u\in P$, with $h_i$ representing
+$H/P$. Indeed $H\cap wHw^{-1}=P$ since $a,waw^{-1}$ generate
+the dihedral group and their product is $w^{-2}$. Right action
+by $h$ defines $\sigma$ on indices. Inversion swaps indices and
+applies its halfway power to both. Matched products apply $\sigma$
+to both output indices since $w^2=hwh^{-1}$. Complete mappings
+of $P$ give lists at fixed indices, since reparametrization of
+the output by $h$ and changed representatives is bijective.
+At three take $h=a$ with paired representatives, retaining
+literal product colours on the unused part.
+
+As in $B$, 17 relations on these indices, each of degree the
+exceptional subdegree, give the ordinary parts. Their lists
+tolerate simultaneous $\sigma$ and their names survive inversion.
+For exceptional spokes use the same perfect matching decomposition
+on the allowed index pairs and complete mapping of $P$ within
+each pair. Here are the relations, writing $\omega$ for a
+generator of $\F_4^\times$.
+
+For $3A$ use
+$\F_4^{12}\times\F_{25}^2$ and a free coordinate of size
+$7\cdot19\cdot31\cdot47$. Let $\sigma$ translate by a nonzero
+first vector. On the nonzero vectors $E$ of 805545 lines
+through zero use 17 of the 25 sum colours of the second plane,
+with directions indexed by physical pairs as in $B$. Degree
+is $3\cdot805545\cdot25\cdot7\cdot19\cdot31\cdot47$.
+The differences $(u,\omega u,\omega^2u)$ exhaust $E$ on each
+edge. The eight other colours work likewise and the complement
+of $E$ takes unrestricted plane coordinates. Keep $Fi_{23}$ as
+formal colour on this remainder.
+
+For $5A$ use
+$C_6\times\F_4^6\times C_{1547}\times\F_2^2\times\F_9^2$
+and a free coordinate of size $f=2^{13}\cdot9\cdot23\cdot31\cdot47$,
+with $\sigma$ in four-cycles there. On the second and third
+coordinates take the nonzero vectors of 1013 lines with all
+residues and of one more line with 389 residues. The latter
+are zero and the pairs up to sign in seven doubling orbits of
+length 24, one of length 12, one of length six and two of
+length four. This gives $\abs E=4702500$. Use
+$(u,z),(\omega u,z),(\omega^2u,-2z)$ on $E$ and on its
+complement. On $E$ use 17 of the 18 plane sum colours with
+three distinct directions in each plane assigned to the three
+nonzero vectors on each line. Reversal preserves the vector
+and every vertex sees distinct directions. Each degree is
+$6\cdot4702500\cdot18f$. Use the last colour and the unrestricted
+complement with formal $C_6$ difference, translating all three
+first coordinates together.
+
+Use Lemma~\ref{all:packet} whenever a family occurs. Otherwise
+the contributions from $H$, the objects for $2A,6A$, and the
+colours above supply six in the formal order except at $K=1$
+with only $4A$. There use the trit design at five and
+\texttt{tri.rows} with the two zero fillings at eight.
 \end{proof}

@@ -4,8 +4,8 @@
 
 | Where | Queries | Result |
 |---|---|---|
-| GitHub code, Lean files | "Bhaskar Rao"; "Hall-Paige"; "HallPaige"; "M11 Mathieu" | No Lean file on generalized Bhaskar Rao designs except the author's. The hits for "Bhaskar Rao" are in a formalization of a paper on connected factors. The hits for "HallPaige" are in two projects on three points; see below |
-| GitHub repositories | "bhaskar rao"; "hall paige"; "mathieu group lean" | Nothing on four or more points except the author's repositories |
+| GitHub code, Lean files | "Bhaskar Rao"; "Hall-Paige"; "HallPaige"; "M11 Mathieu" | No Lean file on generalized Bhaskar Rao designs except the author's. The hits for "Bhaskar Rao" are in a formalization of a paper on connected factors. The hits for "HallPaige" are in two projects on three points, the first two listed below. "M11 Mathieu" gave no hit |
+| GitHub repositories | "bhaskar rao"; "hall paige"; "mathieu group lean" | Nothing on four or more points except the author's repositories. "hall paige" found the third project below |
 
 Lean work on three points:
 

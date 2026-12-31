@@ -42,7 +42,7 @@ No program checks the arguments that use the lists.
 
 ## Formal proofs in Lean
 
-The Lean 4 files are in [`lean/`](lean/), with Lean and Mathlib v4.36.0. The [README](README.md#formal-verification) says which results they cover and what they assume. The [workflow](.github/workflows/lean.yml) builds them on every push to `main`, `lean` or a `lean-*` branch that touches `lean/` or the workflow. The run fails if Lean gives a warning, if a file contains `sorry`, `admit`, `native_decide` or a line beginning with `axiom `, if a declaration listed in `lean/HPAAudit.lean` is not reported, or if one uses an axiom other than `propext`, `Classical.choice` and `Quot.sound`. The report does not show the hypotheses of a theorem; those were read by hand.
+The Lean 4 files are in [`lean/`](lean/), with Lean and Mathlib v4.36.0. The [README](README.md#formal-verification) says which results they cover and what they assume. The [workflow](.github/workflows/lean.yml) builds them on every push to `main`, `lean` or a `lean-*` branch that touches `lean/` or the workflow. The run fails if Lean gives a warning, if a file contains `sorry`, `admit`, `native_decide` or a line beginning with `axiom `, if a declaration listed in `lean/HPAAudit.lean` is not reported, or if one uses an axiom other than `propext`, `Classical.choice` and `Quot.sound`. The report does not show the hypotheses of a theorem. The README lists them, and an AI reader compared the text with the Lean statements ([report](audit/reviews/lean-text.md)).
 
 [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt) is the axiom report of a build on the author's laptop on 31 December 2026 (UTC). GitHub run @@RUN@@. `make lean` repeats the build and compares the report. It first downloads the compiled Mathlib, several gigabytes, unless it is already there.
 
@@ -54,6 +54,6 @@ The Lean 4 files are in [`lean/`](lean/), with Lean and Mathlib v4.36.0. The [RE
 
 `make paper` replaces `paper/main.pdf` with a rebuilt copy. It runs pdfLaTeX three times and fails if the last log reports an undefined reference, an overfull box or a request to run LaTeX again. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts).
 
-SHA-256 of `paper/main.pdf`: `fe2747ba21272929958f25c2a122cf0e7b43887c9b5e43fdcc26ae850478b27a`
+SHA-256 of `paper/main.pdf`: `dc89abf734b7c1b62a928aeec92e72429b15eadc1f59b475241a97fe7d728627`
 
 This is the PDF of the version 1.1.0 candidate. The PDF tagged as version 1.0.0 has SHA-256 `500b516edbe759b300f0426a6c4ea210d87541abeb66b0b9122c92d30cf36b3f`, and `make paper` on the Zenodo archive of that version reproduces it.

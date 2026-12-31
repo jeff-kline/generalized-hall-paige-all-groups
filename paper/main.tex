@@ -33,7 +33,7 @@ This is the third in a series of papers that proves the generalized Hall--Paige 
 \end{abstract}
 
 \section{Introduction}
-Take five points. Their ten pairs cannot be split into triangles, because three does not divide ten. Now give each corner of a triangle a label from a finite group $G$ of order $n$, and ask that every pair of points see every element of $G$ exactly once as the quotient of its two labels. There are $10n$ quotients to supply and each triangle supplies three, so three must divide $n$. This paper completes the proof that nothing else is needed, for any finite group.
+Take five points. Their ten pairs cannot be split into triangles, because three does not divide ten. Now take triangles with corners among these five points, using the same triangle more than once if we like, and label each corner with an element of a finite group $G$ of order $n$. A triangle gives each of its three pairs of corners the quotient of their two labels. Ask that every pair of points receive every element of $G$ exactly once. There are $10n$ quotients to supply and each triangle supplies three, so three must divide $n$. This paper completes the proof that nothing else is needed, for any finite group.
 
 In general, let $v$ and $t$ be positive integers. A \emph{labelled triple} is a set of three of the $v$ points together with an element $g_i$ of $G$ at each of its points $i$. It gives the ordered pair $(i,j)$ the quotient $g_ig_j^{-1}$. A \emph{design} on $v$ points over $G$ of multiplicity $t$ is a collection of labelled triples, repetitions allowed, that gives every ordered pair of distinct points every element of $G$ exactly $t$ times. These are the generalized Bhaskar Rao designs of block size three.
 
@@ -83,7 +83,7 @@ The three conditions are necessary for every finite group \cite[Section 2]{P2}. 
 AI assisted the derivations, the computer verification, the literature search and the exposition under the author's direction. Separate AI readers checked the arguments, taking the published group data and the results of the programs as given; the programs check the certificates. These reviews are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
 
 \section*{Release history}
-{\sloppy Version 1.0.0 was released publicly at {\def\UrlBreaks{\do\/\do-}\url{https://github.com/jeff-kline/generalized-hall-paige-all-groups}} on December 31, 2026, at 13:22 UTC, and its DOI, \href{https://doi.org/10.5281/zenodo.25835284}{doi:10.5281/zenodo.25835284}, was registered in the same minute. It contains every result stated here; this copy differs from it only in the title block and this section.\par}
+{\sloppy Version 1.0.0 was released publicly at {\def\UrlBreaks{\do\/\do-}\url{https://github.com/jeff-kline/generalized-hall-paige-all-groups}} on December 31, 2026, at 13:22 UTC, and its DOI, \href{https://doi.org/10.5281/zenodo.25835284}{doi:10.5281/zenodo.25835284}, was registered in the same minute. It contains every result stated here; this copy differs from it only in the title block, in the first paragraph of the introduction, which was reworded for clarity after the release, and in this section.\par}
 
 \begin{thebibliography}{99}
 \bibitem{hp} M. Hall and L. J. Paige. Complete mappings of finite groups. \textit{Pacific Journal of Mathematics} \textbf{5} (1955), 541--549.

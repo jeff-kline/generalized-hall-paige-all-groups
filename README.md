@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: private draft for version 1.0.0. It is not a release candidate and not admitted.** AI reviews of the proofs are in progress ([record](audit/README.md)); no independent human expert has examined them. [Read the draft (PDF)](paper/main.pdf).
+**Status: release candidate for version 1.0.0, not yet admitted.** AI readers have checked the proofs ([record](audit/README.md)); no independent human expert has examined them. [Read the paper (PDF)](paper/main.pdf).
 
 Label the corners of a triangle with elements of a finite group $G$. Each pair of corners then has a quotient, one label times the inverse of the other. Given $v$ points, can a collection of labelled triangles on them give every pair of points every element of $G$ exactly $t$ times? For three points and $t=1$ this is the problem of Hall and Paige, posed in 1955 and settled by Wilcox, Evans and Bray. For four or more points, Abel, Combe, Price and Palmer conjectured in 2009 that simple counting and parity conditions decide the answer. We prove their conjecture for every finite group. For example, five points with $t=1$ are possible exactly when three divides the order of $G$.
 

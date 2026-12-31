@@ -44,4 +44,4 @@ Jeffery Kline, *A proof of the generalized Hall–Paige conjecture*, version 1.0
 
 ## License
 
-GPL-3.0-only. See [LICENSE](LICENSE).
+GPL-3.0-only; see [LICENSE](LICENSE). The paper itself (the `.tex` files and `main.pdf` in `paper/`) is also available under CC BY 4.0.

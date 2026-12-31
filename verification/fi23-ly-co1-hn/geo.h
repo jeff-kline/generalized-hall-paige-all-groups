@@ -8,7 +8,7 @@ vector<I> orbitlist(const L&g){
  I seen(g[0].size());vector<I> all;for(int i=0;i<seen.size();i++)if(!seen[i]){
  I v{i};seen[i]=1;for(int j=0;j<v.size();j++)for(auto&x:g)if(!seen[x[v[j]]]){v.push_back(x[v[j]]);seen[v.back()]=1;}
  all.push_back(v);}
- sort(all.begin(),all.end(),[](auto&a,auto&b){return a.size()<b.size();});return all;}
+ stable_sort(all.begin(),all.end(),[](auto&a,auto&b){return a.size()<b.size();});return all;}
 void show(const L&g){
  auto a=orbitlist(g);
  map<int,int> d;for(auto&v:a){d[v.size()]++;if(v.size()<25){for(int x:v)cerr<<x<<",";cerr<<" ";}}

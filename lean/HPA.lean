@@ -13,3 +13,7 @@ public import HPA.Rotations
 public import HPA.Packet
 public import HPA.FourCell
 public import HPA.SixState
+public import HPA.Exchange
+public import HPA.Halves
+public import HPA.Arrows
+public import HPA.Affine

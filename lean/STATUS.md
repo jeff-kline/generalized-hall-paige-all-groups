@@ -14,4 +14,8 @@
 | Lemma on free four-element cells | `HPA.four_cells` | proved for finite groups |
 | Lemma "six states" (cited for Ly, HN, Fi24' and J4) | `HPA.SixState.five_points`, `HPA.SixState.eight_points` | five points for cells of the group of order three; eight points for order six; on labels (cell, trit, bit), not the passage to group elements |
 | Lemma "template with two exceptional spokes" | `HPA.Packet.total_five`, `HPA.Packet.total_eight` and the lemmas before them | the counts only, for one to five positions; no lists or matchings |
+| Lemma "orbits of patterns" | `HPA.Arrows.rows_of_design` and `card_R` | proved for any finite connected groupoid; not the construction of the groupoid from patterns, nor its order formula |
+| Lemma "affine division" | `HPA.Affine.edge_cover`, `common_complement`, `translate_bijective` | the linear algebra; not the choice of functionals or the passage to cells |
+| Lemma "two halves" | `HPA.Halves.full_list`, `half_list`, `prescribed_halves` | the full list and the matchings; not the colouring or the fillings on four and six points |
+| Lemma "exchanging two orbits" (Fi24', Th) | `HPA.Exchange.exchange` | on labels only, with the matchings given as data; no group elements or cells |
 | Theorem 1 of the paper | none | not formalized |

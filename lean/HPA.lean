@@ -34,3 +34,16 @@ public import HPA.Centre
 public import HPA.PacketJoin
 public import HPA.AddTypeLists
 public import HPA.Examples
+public import HPA.FreeExterior
+public import HPA.M11Data
+public import HPA.M11Check
+public import HPA.M11CheckFree
+public import HPA.M11
+public import HPA.M11Fill
+public import HPA.Components
+public import HPA.M11Wreath
+public import HPA.M11Class
+public import HPA.ExampleExchange
+public import HPA.CentrePosition
+public import HPA.Divided
+public import HPA.ExampleDivided

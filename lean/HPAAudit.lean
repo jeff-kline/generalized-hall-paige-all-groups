@@ -189,3 +189,19 @@ import HPA
 #print axioms HPA.add_type_lists
 #print axioms HPA.listOn_of_layer
 #print axioms HPA.add_type_all_lists
+
+#print axioms HPA.FreeExterior.F_of_free_cells
+#print axioms HPA.Mathieu11.card_M11
+#print axioms HPA.Mathieu11.four_six
+#print axioms HPA.Mathieu11.five_eight
+#print axioms HPA.Mathieu11.satisfies
+#print axioms HPA.Assemble.F_of_lists_components
+#print axioms HPA.Mathieu11.F_wreath
+#print axioms HPA.Mathieu11.five_eight_M11
+#print axioms HPA.Mathieu11.add_M11
+#print axioms HPA.ExampleExchange.exchange_instance
+#print axioms HPA.Assemble.F_of_lists_centre_position
+#print axioms HPA.Divided.F_of_divided_lists
+#print axioms HPA.ExampleDivided.instance_
+#print axioms HPA.Mathieu11.R_facts
+#print axioms HPA.Mathieu11.listDataComp_M11

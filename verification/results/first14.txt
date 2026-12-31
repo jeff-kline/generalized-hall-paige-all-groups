@@ -1,0 +1,210 @@
+BEGIN first14
+Verified 42 external inputs
+J1 mass and template arithmetic OK
+M11 mass and template arithmetic OK
+M12 mass and template arithmetic OK
+M22 mass and template arithmetic OK
+J2 mass and template arithmetic OK
+M23 mass and template arithmetic OK
+M24 mass and template arithmetic OK
+HS mass and template arithmetic OK
+J3 mass and template arithmetic OK
+McL mass and template arithmetic OK
+He mass and template arithmetic OK
+Ru mass and template arithmetic OK
+Co3 mass and template arithmetic OK
+Suz mass and template arithmetic OK
+Unordered patterns and K residues, tested separately at 5 and 8
+{:direct=>12974, :eight=>10, :ternary=>298}
+8 points, trits and the two 4-sets OK
+Held flags v=4, difference=0 OK
+Held flags v=4, difference=1 OK
+Held flags v=6, difference=0 OK
+Held flags v=6, difference=1 OK
+Endpoint readings p=2, every choice of sums OK
+Endpoint readings p=3, every choice of sums OK
+Balanced trits on 15 objects OK
+Balanced trits on 21 objects OK
+Building iso.cpp
+M11 2 4 11 6
+M11 both generator actions commute with bijection of 7920 elements. Preimages 1,2 OK
+J1 2 3 7 19
+J1 both generator actions commute with bijection of 175560 elements. Preimages 168,3067 OK
+Building verify.cpp
+J1-5-2 H=60 V=5 cells=7020 lists=8 seeds=28080 OK
+J1-19-6 H=114 V=19 cells=486 lists=81 seeds=6561 OK
+M11-9-2 H=144 V=9 cells=96 lists=8 seeds=384 OK
+M11-9-6 H=144 V=9 cells=96 lists=81 seeds=1296 OK
+M12d2-2 H=108 V=3 cells=10548 lists=8 seeds=42192 OK
+M22d2-2 H=20 V=5 cells=17740 lists=8 seeds=70960 OK
+J2d2-2 H=600 V=5 cells=24168 lists=8 seeds=96672 OK
+Building checkoct.cpp
+M12d2 V=8 t=4582 H=192 cells=1482 seeds=35568 OK
+M22d2 V=16 t=3 H=5760 cells=1710 seeds=20520 OK
+Building checkj.cpp
+free OK 17280 seeds
+line 1 shift 58849
+line 83239 shift 24672
+line 121735 shift 237118
+Aut centralizer trivial
+r=0 maps 18 fiber 2
+r=1 maps 18 fiber 2
+partial OK 432 tests
+Building checkmath.cpp
+eight points C3 template OK
+M23 mask=4394032 |H|=40320 cells=39690
+M23 total=119070 cells=39690 k=3 lists=9 OK
+M24 mask=8585641 |H|=322560 cells=955080
+M24 total=2865240 cells=955080 k=3 lists=9 OK
+Building hscheck.cpp
+order 64 cosets 1386000 expected 1386000
+ 0/1:168 0/16:294 0/64:10752 1/1:168 1/16:294 1/64:10752
+HS partial OK objects=7 pairs=49392 triples=148176
+HS free OK lists=36 seeds=129024
+Building checkodd.cpp
+J3d2 found V 243 after 3
+order 50232960 levels 0.6156 1.510 2.16
+ 0/1:8 0/81:8 0/243:848
+outer order 12
+Frattini 27
+r=81 orbits 1 template 8 dim>= 9 square 0
+J3d2 partial m=1 size=8 OK
+J3d2 free cells=848 rows=6784 OK
+McLd2 found V 243 after 9
+order 898128000 levels 0.275 1.112 2.81 3.45 4.8
+ 0/1:240 0/27:800 0/243:15120
+outer order 2
+Frattini 3
+r=27 orbits 10 template 8 dim>= 9 square 1
+McLd2 partial m=10 size=8 OK
+McLd2 free cells=15120 rows=120960 OK
+Hed2 found V 343 after 3
+order 4030387200 levels 0.2058 1.425 2.256 3.18
+ 0/1:18 0/7:54 0/49:144 0/343:34236
+outer order 6
+Frattini 7
+r=7 orbits 3 template 6 dim>= 7 square 0
+r=49 orbits 3 template 12 dim>= 7 square 0
+r=49 orbits 2 template 9 dim>= 7 square 0
+Hed2 partial m=3 size=6 OK
+Hed2 partial m=3 size=12 OK
+Hed2 partial m=2 size=9 OK
+Hed2 free cells=34236 rows=753192 OK
+Building hesix.cpp
+Hed2 found V 343 after 3
+order 4030387200 levels 0.2058 1.425 2.256 3.18
+ 0/1:18 0/7:54 0/49:144 0/343:34236
+outer order 6
+Frattini 7
+r=7 orbits 3 template 6 dim>= 7 square 0
+r=49 orbits 3 template 12 dim>= 7 square 0
+r=49 orbits 2 template 9 dim>= 7 square 0
+He 6 H + 54 cells OK lists=90 triples=13860
+Building rucheck.cpp
+Ru V=2048 gens=8 CPU 0.081055
+order 145926144000 levels 0.4060 1.1755 2.1024 3.5 4.4
+phi=8
+r=16 count=294 objects=7 pairs=49 quotient>=16 CPU=1.05279
+orbit 7 dist 6:49
+total same orbit 294
+r=256 count=441 objects=7 pairs=49 quotient>=64 CPU=1.4489
+orbit 7 dist 9:49
+total same orbit 441
+r=512 count=1638 objects=15 pairs=113 quotient>=64 CPU=3.27851
+orbit 8 dist 21:64
+orbit 7 dist 6:49
+total same orbit 1638
+r=1024 count=2205 objects=21 pairs=441 quotient>=128 CPU=6.63888
+orbit 21 dist 5:441
+total same orbit 2205
+Ru r=16 m=7 size=6 OK
+Ru r=256 m=7 size=9 OK
+Ru r=512 m=8 size=21 OK
+Ru r=512 m=7 size=6 OK
+Ru r=1024 m=21 size=5 OK
+Building rufree.cpp
+Ru V=2048 gens=8 CPU 0.079417
+order 145926144000 levels 0.4060 1.1755 2.1024 3.5 4.4
+phi=8
+r=1 count=168 CPU=0.863021
+r=16 count=294 CPU=0.908215
+r=256 count=441 CPU=1.06356
+r=512 count=1638 CPU=1.82019
+r=1024 count=2205 CPU=3.06871
+r=2048 count=33222 CPU=27.7089
+mask 000 27.7354
+mask 011 27.7518
+mask 022 27.7678
+mask 101 27.7849
+mask 112 27.8008
+mask 120 27.817
+mask 202 27.8346
+mask 210 27.851
+mask 221 27.8683
+Ru free OK seeds=99666
+Building cocheck.cpp
+Co3 found V 243 after 4
+order 495766656000 levels 0.276 1.275 2.162 3.56 4.45 5.16
+D line probes 1540
+full D orbit 55
+proto 32
+Co3 partial complete four-class table OK
+r=1 count=10 CPU=0.711436
+r=11 count=130 CPU=0.724952
+r=891 count=800 CPU=0.946989
+r=2673 count=69120 CPU=32.9083
+mask 01111 32.9873
+mask 11110 33.0494
+mask 2119 33.1119
+mask 3118 33.1748
+mask 4113 33.2387
+mask 5112 33.3019
+mask 6111 33.365
+mask 7110 33.428
+mask 8117 33.4909
+mask 9116 33.554
+mask 10115 33.6187
+mask 11114 33.6817
+Co3 free OK seeds=829440
+Building supcheck.cpp
+Suzd2 found V 1024 after 1
+order 448345497600 levels 0.1782 1.416 2.100 3.63 4.32 8.3
+phi=16
+stab=1 cells 40500
+stab=3 cells 19620
+total=423360 cpu=2.17811
+r=16 count=4050 objects=15 pairs=225 quotient>=4 CPU=3.70741
+orbit 15 dist 18:225
+total same orbit 4050
+r=128 count=4050 objects=15 pairs=225 quotient>=16 CPU=4.27675
+orbit 15 dist 18:225
+total same orbit 4050
+r=256 count=14580 objects=6 pairs=36 quotient>=16 CPU=5.9713
+orbit 6 dist 405:36
+total same orbit 14580
+Suz full mass OK 4316760 + W layers
+Suz r=16 m=15 prototype=18 type=0 OK
+Suz r=16 m=15 prototype=18 type=1 OK
+Suz r=16 m=15 prototype=18 type=2 OK
+Suz r=128 m=15 prototype=18 type=0 OK
+Suz r=128 m=15 prototype=18 type=1 OK
+Suz r=128 m=15 prototype=18 type=2 OK
+Suz r=256 m=6 prototype=405 type=0 OK
+Suz r=256 m=6 prototype=405 type=1 OK
+Suz r=256 m=6 prototype=405 type=2 OK
+Building sufree.cpp
+Suzd2 found V 1024 after 1
+order 448345497600 levels 0.1782 1.416 2.100 3.63 4.32 8.3
+phi=16
+stab=1 cells 40500
+stab=3 cells 19620
+total=423360 cpu=2.47154
+Suz W stabilizer=1 OK seeds=364500
+Suzd2 found V 1024 after 1
+order 448345497600 levels 0.1782 1.416 2.100 3.63 4.32 8.3
+phi=16
+stab=1 cells 40500
+stab=3 cells 19620
+total=423360 cpu=2.27855
+Suz W stabilizer=3 OK seeds=176580
+PASS first14

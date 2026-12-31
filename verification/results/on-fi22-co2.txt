@@ -1,0 +1,168 @@
+BEGIN on-fi22-co2
+Verified 11 external inputs
+8 points, trits and the two 4-sets OK
+4 and 6 points with two occurrences per pair OK
+All trit translations and compatible origins OK
+Four-state binary readings OK
+Fi22 index two kernel and generators OK
+Building pcheck.cpp
+p q r 36013 92188 0
+stabilizer orbit 16
+stabilizer orbit 456
+H cells 6992 stabilizer:count 1:6661 2:240 3:24 4:31 6:10 8:6 12:8 24:5 42:2 84:2 588:2 8232:1 
+V 343
+Initialized H 0.375082
+regular 244596 special 822 cpu 0.56862
+partial 6918 s=42 d=7 classes 0 2
+partial 6982 s=84 d=7 classes 3 3
+partial 6984 s=42 d=7 classes 2 1
+partial 6987 s=588 d=49 classes 4 5
+partial 6989 s=84 d=7 classes 0 0
+partial 6991 s=588 d=49 classes 6 7
+orbit 0 0 count 48
+orbit 0 2 count 96
+orbit 2 0 count 96
+orbit 2 2 count 48
+orbit 4 4 count 48
+orbit 6 6 count 48
+type 0 size 2 outer 2
+type 2 size 2 outer 0
+type 4 size 2 outer 7
+type 6 size 2 outer 5
+intersection 49 passed 576 lists, 4608 products
+intersection 7 passed 576 lists, 13824 products
+Building free.cpp
+p q r 36013 92188 0
+stabilizer orbit 16
+stabilizer orbit 456
+H cells 6992 stabilizer:count 1:6661 2:240 3:24 4:31 6:10 8:6 12:8 24:5 42:2 84:2 588:2 8232:1 
+V 343
+Initialized H 0.402805
+regular 244596 special 822 cpu 0.604995
+free 0 0 0 OK 81532 seeds
+free 0 1 1 OK 81532 seeds
+free 0 2 2 OK 81532 seeds
+free 1 0 1 OK 81532 seeds
+free 1 1 2 OK 81532 seeds
+free 1 2 0 OK 81532 seeds
+free 2 0 2 OK 81532 seeds
+free 2 1 0 OK 81532 seeds
+free 2 2 1 OK 81532 seeds
+Building special.cpp
+p q r 36013 92188 0
+stabilizer orbit 16
+stabilizer orbit 456
+H cells 6992 stabilizer:count 1:6661 2:240 3:24 4:31 6:10 8:6 12:8 24:5 42:2 84:2 588:2 8232:1 
+V 343
+Initialized H 0.370506
+regular 244596 special 822 cpu 0.561802
+levels 1644 1644 cpu 0.591159
+special k=2 passed 8 lists, 13152 seeds
+special k=6 passed 108 lists, 59184 seeds
+Building fverify.cpp
+order 64561751654400 base 724.3510 2269.693 3352.180 3060.3 1675.1 1303.1 0.1536 1.32 depth 4 U 49152
+1:12600 2:16560 4:19035 6:3600 12:2160 24:1350 32:7785 384:1350 1024:1710 49152:360 
+cells 66510 total 1313512200 nodes 18573 bytes 715836420 CPU 1.57041
+building outer cpu 2.92918
+1 n=2700 fixed=156
+2 n=1710 fixed=78
+3 n=4320 fixed=192
+4 n=2700 fixed=144
+5 n=33120 fixed=144
+6 n=12600 fixed=342
+8 n=12960 fixed=240
+9 n=12150 fixed=342
+12 n=4725 fixed=117
+14 n=7200 fixed=192
+15 n=2700 fixed=108
+19 n=720 fixed=48
+done cpu 3.00356
+orbit 1 base 384 sign 2 residual 192 V 64 P-left 4 P-right 4 P 4
+orbit 2 base 1024 sign 4 residual 256 V 256 P-left 16 P-right 16 P 4
+orbit 3 base 12 sign 2 residual 6 V 2 P-left 2 P-right 2 P 2
+orbit 4 base 32 sign 4 residual 8 V 8 P-left 2 P-right 2 P 2
+orbit 5 base 2 sign 2 residual 1 V 1 P-left 1 P-right 1 P 1
+orbit 6 base 1 sign 1 residual 1 V 1 P-left 1 P-right 1 P 1
+orbit 7 base 1 sign 1 residual 1 V 1 P-left 1 P-right 1 P 1
+orbit 8 base 4 sign 4 residual 1 V 1 P-left 1 P-right 1 P 1
+orbit 9 base 4 sign 2 residual 2 V 2 P-left 1 P-right 1 P 1
+orbit 10 base 4 sign 2 residual 2 V 2 P-left 1 P-right 1 P 1
+orbit 11 base 4 sign 4 residual 1 V 1 P-left 1 P-right 1 P 1
+orbit 12 base 32 sign 4 residual 8 V 8 P-left 2 P-right 1 P 1
+orbit 13 base 32 sign 4 residual 8 V 8 P-left 2 P-right 2 P 1
+orbit 14 base 6 sign 2 residual 3 V 1 P-left 1 P-right 1 P 1
+orbit 15 base 24 sign 2 residual 12 V 4 P-left 1 P-right 1 P 1
+orbit 16 base 4 sign 4 residual 1 V 1 P-left 1 P-right 1 P 1
+orbit 17 base 1 sign 1 residual 1 V 1 P-left 1 P-right 1 P 1
+orbit 18 base 2 sign 2 residual 1 V 1 P-left 1 P-right 1 P 1
+orbit 19 base 32 sign 2 residual 16 V 16 P-left 1 P-right 1 P 1
+orbit 20 base 32 sign 4 residual 8 V 8 P-left 1 P-right 2 P 1
+orbit 21 base 1024 sign 4 residual 256 V 256 P-left 16 P-right 16 P 1
+single seed 1 objects 15 group 12 OK
+single seed 3 objects 6 group 120 OK
+single seed 4 objects 30 group 3 OK
+single seed 9 objects 45 group 4 OK
+single seed 10 objects 45 group 2 OK
+single seed 14 objects 10 group 72 OK
+single seed 15 objects 15 group 12 OK
+single seed 19 objects 1 group 720 OK
+lists 2 trits 5130 OK 0/1890 1/3240
+lists 5 trits 99360 OK
+lists 6 trits 37800 OK
+lists 8 trits 38880 OK
+lists 12 trits 14175 OK
+Building cverify.cpp
+order 42305421312000 base 570.2300 1887.891 1620.42 894.1 0.256 1.80 2.12 3.2 depth 3 U 491520
+1:36 2:104 4:45 6:72 8:360 16:42 24:288 48:36 64:45 96:144 120:96 128:1 384:153 1024:36 2048:9 3072:96 12288:72 491520:24 
+cells 1659 total 86070600 nodes 246 bytes 103831200 CPU 0.176328
+Co2 found V 16384 after 6
+blocks 29
+K 720
+prepared 2.70491
+marks 4
+P 16
+1 stab 256 phi 8,8,2 got 384 want 384 cells 1350 cpu 2.77201
+2 stab 4 phi 1,1,1 got 384 want 384 cells 1350 cpu 2.77769
+3 stab 32 phi 2,2,2 got 576 want 576 cells 900 cpu 2.78392
+4 stab 1 phi 1,1,1 got 720 want 720 cells 720 cpu 2.79079
+5 stab 1 phi 1,1,1 got 12 want 12 cells 43200 cpu 2.79606
+6 stab 1 phi 1,1,1 got 32 want 32 cells 16200 cpu 2.80157
+7 stab 2 phi 1,1,1 got 24 want 24 cells 21600 cpu 2.80722
+8 stab 1 phi 1,1,1 got 48 want 48 cells 10800 cpu 2.81531
+9 stab 1 phi 1,1,1 got 32 want 32 cells 16200 cpu 2.82116
+10 stab 4 phi 1,1,1 got 192 want 192 cells 2700 cpu 2.8264
+11 stab 1 phi 1,1,1 got 64 want 64 cells 8100 cpu 2.83088
+12 stab 1 phi 1,1,1 got 16 want 16 cells 32400 cpu 2.83663
+13 stab 4 phi 1,1,1 got 32 want 32 cells 16200 cpu 2.84117
+14 stab 16 phi 1,1,1 got 48 want 48 cells 10800 cpu 2.84594
+15 stab 4 phi 1,1,1 got 32 want 32 cells 16200 cpu 2.85061
+16 stab 4 phi 2,1,1 got 128 want 128 cells 4050 cpu 2.85487
+17 stab 32 phi 2,2,1 got 64 want 64 cells 8100 cpu 2.85954
+18 stab 4 phi 1,1,1 got 192 want 192 cells 2700 cpu 2.86482
+19 stab 1 phi 1,1,1 got 288 want 288 cells 1800 cpu 2.86968
+20 stab 1 phi 1,1,1 got 288 want 288 cells 1800 cpu 2.87459
+21 stab 4 phi 1,1,1 got 64 want 64 cells 8100 cpu 2.8788
+22 stab 32 phi 2,1,1 got 96 want 96 cells 5400 cpu 2.88336
+23 stab 64 phi 4,4,1 got 64 want 64 cells 8100 cpu 2.88953
+24 stab 4 phi 1,2,1 got 128 want 128 cells 4050 cpu 2.89414
+25 stab 32 phi 1,2,1 got 96 want 96 cells 5400 cpu 2.89908
+26 stab 32 phi 2,2,1 got 64 want 64 cells 8100 cpu 2.90435
+27 stab 512 phi 8,8,2 got 144 want 144 cells 3600 cpu 2.91285
+28 stab 256 phi 8,8,1 got 96 want 96 cells 5400 cpu 2.92221
+29 stab 1024 phi 16,16,4 got 128 want 128 cells 4050 cpu 2.95378
+30 stab 64 phi 4,4,2 got 256 want 256 cells 2025 cpu 2.96155
+1:131220 2:21600 4:55350 16:10800 32:27900 64:10125 256:6750 512:3600 1024:4050 
+Co2 audit OK 271395 V cells
+single 29 m 45 k 2 OK
+single 27 m 10 k 36 OK
+single 1 m 15 k 6 OK
+single 30 m 45 k 1 OK
+single 3 m 5 k 36 OK
+single 14 m 30 k 12 OK
+single 7 m 30 k 24 OK
+blocks 256 cells 5400 matches 600 OK
+paired 23 source involution 45 pairs OK
+blocks 32 cells 27000 matches 3000 OK
+lists 1 cells 131220 trits 393660 OK
+lists 4 cells 55350 trits 166050 OK
+PASS on-fi22-co2

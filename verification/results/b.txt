@@ -1,0 +1,8 @@
+BEGIN b
+Verified 1 external inputs
+Local counts and collapsed adjacency checks passed
+V object counts and offset lists passed
+U doubling orbits and withdrawals passed
+All ten packet templates passed
+Trit template passed
+PASS b

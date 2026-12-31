@@ -1,0 +1,43 @@
+# Verification
+
+The evidence is the proof in the paper, the results and published data it cites, and the programs described here. The [review record](audit/README.md) says who read what. No independent human expert has examined the proofs.
+
+## What the proof takes from elsewhere
+
+The proof assumes the classification of finite simple groups, the second paper of the series, the Hall–Paige theorem for three points, and published data about the sporadic groups: their orders, subgroups, multipliers and automorphisms, generators for some of them, and collapsed adjacency matrices. The paper cites each source where it is used. The programs do not prove these data. A matching digest shows that a file is the one recorded here; it does not show that the matrices in it generate the group named.
+
+## Programs that check the lists
+
+`make inputs` downloads 71 published files, about 27 MB, and compares each one with the length and SHA-256 digest in [`verification/third-party.tsv`](verification/third-party.tsv). The files are not included in this repository. `make programs` then compiles and runs the checks one case at a time and never uses the network. It needs a POSIX shell, Ruby and `clang++` with C++17. The [guide](verification/README.md) describes the eight cases and the terms of the data.
+
+| Run on 31 December 2026 | Result |
+|---|---|
+| Recorded run, one case at a time, about 330 seconds; output in [`verification/results/`](verification/results/) | 8 of 8 cases pass |
+| Download of all 71 files into a clean copy, about one minute; the ATLAS files came from the primary server at Aachen | every length and digest matches |
+| Repeat from a clean extraction of the committed files, on the same laptop, four cases at a time | 8 of 8 cases pass; output equal to the recorded output apart from times and the order of lines |
+
+At the time of the download the ATLAS mirror at Queen Mary, University of London did not complete secure connections. The download step tries the primary server first and the mirror second.
+
+The same programs were used in both runs, so the second run tests the package and not the design of the programs.
+
+## Programs that check the sizes
+
+`make checks` runs three Python programs that need only the standard library. Set `PY` to choose the interpreter, for example `make checks PY=.venv/bin/python`. They were written from the paper's tables and rules and not from the programs above.
+
+| Program | What it establishes |
+|---|---|
+| `check_masses.py` | for 18 groups, the listed double cosets add up to the order of the group |
+| `check_orbits.py` | for Fi24′, J4 and Th, the listed orbits add up to the index of the subgroup; the multiplicities of the template |
+| `check_objects.py` | numerical checks on the index constructions for the Baby Monster and the Monster, the orbit totals for these two and for Ly, Fi23, Co1, HN and Fi24′, and the bounds used for the classes 6A and 4A of the Monster |
+
+No program checks the arguments that use the lists.
+
+## Files
+
+`make verify` runs `make checks` and then checks the digest of each file listed in `MANIFEST.sha256`. The manifest covers every file of the repository except itself.
+
+## Rebuilding the paper
+
+`make paper` replaces `paper/main.pdf` with a rebuilt copy. It runs pdfLaTeX three times and fails if the last log reports an undefined reference, an overfull box or a request to run LaTeX again. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts).
+
+SHA-256 of `paper/main.pdf`: `41843d34b1c9da495e6f4d0b882dd8d52c5a04477b5b3b12767eb264e12847a3`

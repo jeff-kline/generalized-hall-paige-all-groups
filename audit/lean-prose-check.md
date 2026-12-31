@@ -1,6 +1,6 @@
 # The text about Lean, compared with the Lean statements
 
-Report of an AI reader on the version 1.1.0 candidate at commit 7c35424, 31 December 2026 (UTC), as returned. What was done about each finding is in the [review record](../README.md).
+Report of an AI reader on the version 1.1.0 candidate at commit 7c35424, 31 December 2026 (UTC), as returned. What was done about each finding is in the [review record](README.md).
 
 **Skeptical read of the English about Lean on branch v1.1.** No edits, builds or downloads. The main problems are findings 1–6.
 

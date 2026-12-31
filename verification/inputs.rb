@@ -24,9 +24,13 @@ selected.each do |path,bytes,sha,url,source|
     Tempfile.create("input-",dir) do |f|
       f.close
       puts "Fetching #{path}"
-      ok=system("curl","--proto","=https","--proto-redir","=https","-fLsS","--retry","2","--connect-timeout","30","--max-time","300","-o",f.path,url)
-      abort "Download failed: #{url}" unless ok
-      abort "Wrong size or SHA-256: #{url}" unless valid.call(f.path)
+      # The ATLAS primary server (named in the AtlasRep catalogue) offers HTTP only; its mirror is second.
+      # The length and SHA-256 digest decide whether a file is accepted, whichever server sent it.
+      primary=url.sub("https://brauer.maths.qmul.ac.uk/Atlas/","http://atlas.math.rwth-aachen.de/Atlas/")
+      ok=[primary,url].uniq.any? do |from|
+        system("curl","--proto","=http,https","--proto-redir","=http,https","-fLsS","--retry","2","--connect-timeout","30","--max-time","300","-o",f.path,from) && valid.call(f.path)
+      end
+      abort "Download failed, or wrong size or SHA-256: #{path}" unless ok
       File.link(f.path,path)
     end
   end

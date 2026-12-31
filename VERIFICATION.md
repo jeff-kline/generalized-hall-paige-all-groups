@@ -13,7 +13,10 @@ The proof assumes the classification of finite simple groups, the second paper o
 | Run on 31 December 2026 | Result |
 |---|---|
 | Recorded run, one case at a time, about 330 seconds; output in [`verification/results/`](verification/results/) | 8 of 8 cases pass |
+| Download of all 71 files into a clean copy, about one minute; the ATLAS files came from the primary server at Aachen | every length and digest matches |
 | Repeat from a clean extraction of the committed files, on the same laptop, four cases at a time | 8 of 8 cases pass; output equal to the recorded output apart from times and the order of lines |
+
+At the time of the download the ATLAS mirror at Queen Mary, University of London did not complete secure connections. The download step tries the primary server first and the mirror second.
 
 The same programs were used in both runs, so the second run tests the package and not the design of the programs.
 

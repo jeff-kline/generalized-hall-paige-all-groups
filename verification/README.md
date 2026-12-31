@@ -7,7 +7,7 @@ sh fetch.sh
 sh run.sh all
 ```
 
-The fetch step is the only step using the network. It reads the 71 entries of [third-party.tsv](third-party.tsv), fetches missing files over HTTPS and checks byte lengths and SHA-256 digests. It refuses to replace a mismatched file. A reader with local copies can instead place them at the indicated paths. A changed upstream version requires obtaining the matching historical input. Keep the expected hashes fixed. The paths of the external inputs are listed in .gitignore.
+The fetch step is the only step using the network. It reads the 71 entries of [third-party.tsv](third-party.tsv), fetches missing files and checks byte lengths and SHA-256 digests. For the ATLAS files it tries the primary server at Aachen, which offers HTTP only, and then the mirror in the table. A file is accepted only if its length and digest match. It refuses to replace a mismatched file. A reader with local copies can instead place them at the indicated paths. A changed upstream version requires obtaining the matching historical input. Keep the expected hashes fixed. The paths of the external inputs are listed in .gitignore.
 
 The run step checks the distributed checker sources, certificates, local tables and input manifest against SHA256SUMS. It then verifies the external data for each selected case and compiles with assertions enabled. The programs run serially and keep per-process CPU limits. A failed check or compilation exits nonzero. A successful case ends with a PASS line. The recorded outputs in [results](results/) are for comparison only. Timings can change.
 

@@ -40,6 +40,12 @@ In the two runs on macOS the output contains every line of the recorded output, 
 
 No program checks the arguments that use the lists.
 
+## Formal proofs in Lean
+
+The Lean 4 files are in [`lean/`](lean/), with Lean and Mathlib v4.36.0. The [README](README.md#formal-verification) says which results they cover and what they assume. The [workflow](.github/workflows/lean.yml) builds them on every push to `main`, `lean` or a `lean-*` branch that touches `lean/` or the workflow. The run fails if Lean gives a warning, if a file contains `sorry`, `admit`, `native_decide` or a line beginning with `axiom `, if a declaration listed in `lean/HPAAudit.lean` is not reported, or if one uses an axiom other than `propext`, `Classical.choice` and `Quot.sound`. The report does not show the hypotheses of a theorem; those were read by hand.
+
+[`evidence/lean-axioms.txt`](evidence/lean-axioms.txt) is the axiom report of a build on the author's laptop on 31 December 2026 (UTC). GitHub run @@RUN@@. `make lean` repeats the build and compares the report. It first downloads the compiled Mathlib, several gigabytes, unless it is already there.
+
 ## Files
 
 `make verify` runs `make checks` and then checks the digest of each file listed in `MANIFEST.sha256`. The manifest covers every file of the repository except itself.
@@ -48,6 +54,6 @@ No program checks the arguments that use the lists.
 
 `make paper` replaces `paper/main.pdf` with a rebuilt copy. It runs pdfLaTeX three times and fails if the last log reports an undefined reference, an overfull box or a request to run LaTeX again. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts).
 
-SHA-256 of `paper/main.pdf`: `14c6b1450be4718ab1020d2e3d2d42b8e368e65f601406bc5ede545588fca7f0`
+SHA-256 of `paper/main.pdf`: `fe2747ba21272929958f25c2a122cf0e7b43887c9b5e43fdcc26ae850478b27a`
 
-This living PDF differs from the tagged one of version 1.0.0 only in its title block, which now shows the DOI, in the first paragraph of the introduction, which was reworded for clarity, in the bibliography, where links to the Hexagon pages of the two earlier papers were added, and in its section "Release history". The tagged PDF has SHA-256 `500b516edbe759b300f0426a6c4ea210d87541abeb66b0b9122c92d30cf36b3f`, and `make paper` on the Zenodo archive reproduces it.
+This is the PDF of the version 1.1.0 candidate. The PDF tagged as version 1.0.0 has SHA-256 `500b516edbe759b300f0426a6c4ea210d87541abeb66b0b9122c92d30cf36b3f`, and `make paper` on the Zenodo archive of that version reproduces it.

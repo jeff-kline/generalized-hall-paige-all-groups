@@ -1,6 +1,8 @@
-# Lean status (work in progress)
+# Lean formalization
 
-`HPT/` is the library of the second paper, unchanged. `HPA/` is new. Checked by a local build and an axiom report on 31 December 2026: no `sorry`, no added axioms, no warnings; only `propext`, `Classical.choice` and `Quot.sound` are used.
+Lean 4 proofs of parts of *A proof of the generalized Hall–Paige conjecture* (Lean v4.36.0, Mathlib v4.36.0). The files contain no `sorry`. Theorems that rest on published results take them as hypotheses. The [main README](../README.md#formal-verification) gives the coverage of each numbered result; this table names the theorems.
+
+`HPT/` is the library of the second paper, unchanged. `HPA/` is new. `bash scripts/build.sh HPA` builds the project and fails on any warning. `HPAAudit.lean` prints the axioms used by 214 declarations. `scripts/gen_m11.py`, `scripts/gen_m11_facts.py` and `scripts/gen_ex.py` wrote the data files; the kernel checks the data.
 
 | Statement in the paper | Lean | Coverage |
 |---|---|---|

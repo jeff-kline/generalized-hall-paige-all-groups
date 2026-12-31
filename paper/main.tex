@@ -6,7 +6,7 @@
 \usepackage[colorlinks,allcolors=pine,pdftitle={A proof of the generalized Hall--Paige conjecture},pdfauthor={Jeffery Kline}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{pine}A proof of the generalized Hall--Paige conjecture}
-\fancyhead[R]{\small Version 1.0.0}
+\fancyhead[R]{\small Version 1.1.0}
 \fancyfoot[C]{\thepage}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -25,11 +25,11 @@
 \vspace{10pt}
 {\large Jeffery Kline\par}
 \vspace{4pt}
-{\small December 31, 2026\\[3pt]Version 1.0.0\quad\href{https://doi.org/10.5281/zenodo.25835284}{doi:10.5281/zenodo.25835284}\\[2pt]First public release and DOI: December 31, 2026 (UTC)\par}
+{\small December 31, 2026\\[3pt]Version 1.1.0\\[2pt]First public release and DOI: December 31, 2026 (UTC)\par}
 \end{center}
 \vspace{6pt}
 \begin{abstract}
-This is the third in a series of papers that proves the generalized Hall--Paige theorem. The first treated all sufficiently large groups, and the second every group without a sporadic composition factor. Here we treat the $26$ sporadic simple groups, up to the Monster, and every group that has one of them as a composition factor. Many of the finite steps are checked by computer.
+This is the third in a series of papers that proves the generalized Hall--Paige theorem. The first treated all sufficiently large groups, and the second every group without a sporadic composition factor. Here we treat the $26$ sporadic simple groups, up to the Monster, and every group that has one of them as a composition factor. Many of the finite steps are checked by computer, and parts of the proof are formalized in Lean~4 assuming published theorems.
 \end{abstract}
 
 \section{Introduction}
@@ -79,11 +79,14 @@ The three conditions are necessary for every finite group \cite[Section 2]{P2}. 
 
 \input{computations}
 
+\section*{Formal verification}
+Parts of the proof are formalized in Lean~4. Theorems quoted from the literature enter there as hypotheses. With that understanding Lean proves the general Lemmas~\ref{all:add}, \ref{all:arrows}, \ref{all:shift}, \ref{all:four}, \ref{all:divide}, \ref{all:one}, \ref{all:aff}, \ref{all:biset}, \ref{all:sixstate}, \ref{all:circle}, \ref{all:halves}, \ref{all:exchange} and~\ref{all:packet}, and the case of $M_{11}$ in Proposition~\ref{all:small}. For $M_{11}$ the double cosets and the lists are checked by the Lean kernel, and nothing about the group is assumed. In particular, if the conjecture holds for the finite groups without a sporadic composition factor, which is \cite[Theorem~1]{P2}, then Lean proves it for the finite groups in which every sporadic composition factor is $M_{11}$. Lean does not treat the other $25$ sporadic groups, and it does not prove Theorem~\ref{all:main}. The release repository lists the coverage of each numbered result and the theorems assumed.
+
 \section*{Role of AI}
-AI assisted the derivations, the computer verification, the literature search and the exposition under the author's direction. Separate AI readers checked the arguments, taking the published group data and the results of the programs as given; the programs check the certificates. These reviews are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
+AI assisted the derivations, the computer verification, the formalization, the literature search and the exposition under the author's direction. Separate AI readers checked the arguments, taking the published group data and the results of the programs as given; the programs check the certificates. The Lean kernel checks the formal proofs. These reviews are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
 
 \section*{Release history}
-{\sloppy Version 1.0.0 was released publicly at {\def\UrlBreaks{\do\/\do-}\url{https://github.com/jeff-kline/generalized-hall-paige-all-groups}} on December 31, 2026, at 13:22 UTC, and its DOI, \href{https://doi.org/10.5281/zenodo.25835284}{doi:10.5281/zenodo.25835284}, was registered in the same minute. It contains every result stated here; this copy differs from it only in the title block, in the first paragraph of the introduction, which was reworded for clarity after the release, in the bibliography, where links to Hexagon were added, and in this section.\par}
+{\sloppy Version 1.0.0 was released publicly at {\def\UrlBreaks{\do\/\do-}\url{https://github.com/jeff-kline/generalized-hall-paige-all-groups}} on December 31, 2026, at 13:22 UTC, and its DOI, \href{https://doi.org/10.5281/zenodo.25835284}{doi:10.5281/zenodo.25835284}, was registered in the same minute. It contains every result stated here. Version 1.1.0 adds the formal proofs in Lean~4 in the repository, the section on formal verification and the mentions of them in the abstract and under Role of AI. It also adds short explanations to Lemmas~\ref{all:arrows}, \ref{all:divide}, \ref{all:exchange} and~\ref{all:packet}, rewords the first paragraph of the introduction, and adds links to Hexagon in the bibliography. No result changed.\par}
 
 \begin{thebibliography}{99}
 \bibitem{hp} M. Hall and L. J. Paige. Complete mappings of finite groups. \textit{Pacific Journal of Mathematics} \textbf{5} (1955), 541–549.

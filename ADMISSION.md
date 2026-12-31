@@ -1,6 +1,20 @@
 # Admission record
 
-**Current verdict: ADMITTED.** Version 1.0.0, 31 December 2026 (UTC). Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority, and it is not peer review.
+**Current verdict: ADMITTED for version 1.0.0. Version 1.1.0 is a release candidate and is not yet admitted.**
+
+## Version 1.1.0 (candidate)
+
+This version adds Lean 4 proofs of parts of the paper, a section on them in the paper and in the README, and short explanations in Lemmas 3, 6, 30 and 34. No result changed. The title is unchanged.
+
+| Gate | State | Evidence |
+|---|---|---|
+| P1 priority | pass, bounded | [Search for earlier Lean proofs](audit/P1-RESCAN-v1.1.md), 31 December 2026. The version makes no new claim of priority |
+| A1 claims and proofs | open | an AI reader compares the text about Lean with the Lean statements |
+| R1 reproduction | open | [VERIFICATION.md](VERIFICATION.md) |
+
+## Version 1.0.0
+
+Admitted 31 December 2026 (UTC). Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority, and it is not peer review.
 
 | Gate | State | Evidence |
 |---|---|---|

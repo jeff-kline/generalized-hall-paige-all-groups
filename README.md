@@ -36,7 +36,7 @@ The programs take the published data as given. They check that lists have the st
 
 ## Lean
 
-Work on a Lean 4 version is in progress on the [`lean` branch](https://github.com/jeff-kline/generalized-hall-paige-all-groups/tree/lean) and is not part of version 1.0.0. So far it covers some of the general lemmas, several of them only in special cases. It does not cover the main theorem or the construction for any sporadic group. The [status table](https://github.com/jeff-kline/generalized-hall-paige-all-groups/blob/lean/lean/STATUS.md) lists what is proved and what is assumed.
+Work on a Lean 4 version is in progress on the [`lean` branch](https://github.com/jeff-kline/generalized-hall-paige-all-groups/tree/lean) and is not part of version 1.0.0. So far it covers the general lemmas and the smallest of the 26 sporadic groups, $M_{11}$; some of these proofs assume published theorems. It does not cover the other 25 groups or the main theorem. The [status table](https://github.com/jeff-kline/generalized-hall-paige-all-groups/blob/lean/lean/STATUS.md) lists what is proved and what is assumed.
 
 ## Citation
 

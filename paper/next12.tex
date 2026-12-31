@@ -1041,7 +1041,10 @@ and mutually inverse apex transports.
 
 Use $r/6$ matched pairs of $Y$ target orbits for relative type
 $X$, the rest for $Y$, taking both directions with the same
-chosen targets. Right changes realize either prescribed base
+chosen targets. If a representative carries the first target to the
+translate of the second by $a\in A$, a representative of the inverse
+double coset, which is the same one, carries the second to the
+translate of the first by $a^{-1}$. Right changes realize either prescribed base
 representative. For an $X$ base, Lemma~\ref{all:biset} gives
 $r$ perfect matchings on effective states, each state a triple.
 Group matchings into threes and distribute the three incidences
@@ -1442,13 +1445,17 @@ $R$, repeated $D/2$ times. Project a complete mapping of
 $R\times C_2$ for even $\abs R$, or duplicate one on $R$ for
 odd order. Split each two-regular graph on spoke columns into
 two perfect matchings. Assign one tuple per matching on both
-spokes in their common apex coordinates. Each matching exhausts
+spokes in their common apex coordinates. Each pair is a spoke once,
+so it determines the apex, and the tuple can be read on the physical
+arrow even when that arrow permutes the positions. Each matching exhausts
 both columns. On the base allocate distinct ordinary tuples
-excluding the distinguished one per group element.
+excluding the distinguished one per group element. Permutations of the
+positions preserve the set of these tuples.
 
 There remain $C=17^\ell-1$ copies per pair except $C-D$ on
 bases. Only at eight with $\ell=1$ reserve a uniform design of
-multiplicity six on $R$ and decrease $C$ by six. Set
+multiplicity six on $R$, which exists because $R$ is admitted, and
+decrease $C$ by six. Set
 $c=C/2,t=D/2$. At five take $(c-2t)/3$ copies of each triangle
 with two cycle edges and $(c+t)/3$ of each other triangle.
 At eight let $h=(c-t)/2,z=(c-h)/3$. Develop

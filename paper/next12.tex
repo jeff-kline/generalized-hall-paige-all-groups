@@ -865,7 +865,12 @@ transitive on ordered five-tuples and Schreier words attain 2520
 on the remaining seven letters. This gives the entire stabilizer
 order by transitivity of the ambient action. Fix five letters
 $I$ with pointwise stabilizer $V=A_7$ and set stabilizer
-$H=(S_5\times S_7)\cap T$ of order 302400. Write $W_5,W_2$ for
+$H=(S_5\times S_7)\cap T$ of order 302400. In zero-based
+notation the tuple words of \texttt{free5.h} used in
+\texttt{freemax.h} induce $(0\,1\,2),(0\,1),(2\,3),(3\,4)$
+on $I$. Conjugating $(0\,1)$ by powers of the first cycle
+gives $(1\,2)$, completing the adjacent transpositions.
+Together with $V$ these words generate $H$. Write $W_5,W_2$ for
 the preimages of a five-cycle group and a transposition group
 in $H/V$.
 

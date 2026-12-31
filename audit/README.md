@@ -1,10 +1,12 @@
 # Review record
 
-Reviews by AI systems, filed as they return. They are not independent expert peer review, and no independent human expert has examined the proofs. Each review reads the proof notes from which the paper is written, and takes the named group data, the computer checks and the earlier theorems as given.
+Reviews by AI systems, filed as they return. They are not independent expert peer review, and no independent human expert has examined the proofs. Each review reads the proof notes from which the paper is written, not the paper's own text, and takes the named group data, the computer checks and the earlier theorems as given.
 
 | Report | Covers | Result | Follow-up |
 |---|---|---|---|
 | [b-m.md](reviews/b-m.md) | the Baby Monster and the Monster | 27 steps pass, no gap | none needed |
-| [six-state.md](reviews/six-state.md) | three general filling lemmas: two halves, six states, seven rotations | 25 steps pass, no gap | the paper will state which auxiliary factors the seven-rotation lemma covers |
+| [six-state.md](reviews/six-state.md) | three general filling lemmas: two halves, six states, seven rotations | 25 steps pass, no gap | the paper states which auxiliary groups the seven-rotation argument covers |
+| [fi22.md](reviews/fi22.md) | Fi22, the single-cell lemma and the affine division lemma | 29 steps pass, 1 gap | the gap (O7) is in an optional remark that no proof uses; the paper leaves it out. The proof for Co2 checks the missing condition directly |
+| [th-j4.md](reviews/th-j4.md) | the Thompson group and J4 | 22 steps pass, no gap | none needed |
 
-Reviews of the Fischer group Fi22, of Th and J4, and of the first fourteen groups are in progress.
+Not yet reviewed: the first fourteen groups (in progress), O'N, Co2, Fi23, Ly, Co1, HN and Fi24′ (requested), and the text of the paper against the notes (requested).

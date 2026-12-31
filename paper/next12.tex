@@ -413,3 +413,235 @@ differences on each edge satisfying the row equations by parity
 correction. Both common bit translates times the independent
 ternary fillings exhaust the assigned halves of the thirds.
 \end{proof}
+
+\subsection{Free cells on five and eight points}
+Use an inverse-closed sector partitioned into free double cells for
+$C_3$ or $C_6$ with a fixed list of product seeds. Write the list
+as outgoing cells $X,F(X)$ and base $D(X)$, the relative product.
+Fix reference elements, inverse references on reversal. Use
+endpoint shifts, exchanged by reversal. In each prime coordinate,
+differences of shifts on a seeded triangle satisfy a signed
+equation with known constant. Conversely a solution gives by
+common translation all labels with these differences exactly once.
+On a star we may instead prescribe just the apex shift on both
+spokes, transported by the seed. Any prescribed base difference
+then works by varying the other two shifts together. Use independent
+products for trits and bits. Write $F$ also for transport of
+sections, one value per cell, by the cell permutation and the
+apex translations. It commutes with constant translations.
+
+\begin{lemma}\label{all:sixstate}
+Under these hypotheses five points can be filled, and for $C_6$
+eight points can also be filled.
+\end{lemma}
+\begin{proof}
+On the faces of a tetrahedron assign distinct trit differences to
+the two uses of each pair and cell. Process rows in any order.
+With first shift zero the other shifts $u,v$ avoid at most one
+line of each form $u=c,v=c,u-v=c$ from earlier rows. These
+cover at most seven of nine choices.
+
+At five add apex 0, using the missing difference on every base.
+Orient the bases $12,34$ and all four from $\{1,2\}$ to $\{3,4\}$.
+Use spoke trits $(t,Ft)$ and $(Ft,F^2t)$ on the first two
+for any section $t$. In each input cell the remaining two trits
+at 1 and 2 correspond under $F$ to the remaining two at 3 and 4.
+Fill this two by two array by a Latin square if the omissions
+agree, otherwise by the common allowed trit off diagonal and
+the remaining allowed trits on the diagonal. Fill unrestricted
+bits by Latin squares.
+
+At eight take all triangles in $01234$ and $01567$, and three
+copies each of
+\[
+025,\ 036,\ 047,\ 126,\ 135,\ 147,\ 237,\ 245,\ 267,\ 346,\ 357,\ 456.
+\]
+Each pair occurs six times. On tripled triangles avoiding 0
+add to one trit solution all three multiples of the cyclically
+directed homogeneous solution $(1,1,1)$. On $1234$ and $1567$
+use the tetrahedron assignment, putting each missing difference
+on the corresponding base through 0. On the three tripled bases
+through 0 use all three differences in an order specified below.
+
+Write $B=1$, $U=(2,3,4)$, $V=(5,6,7)$ indexed cyclically.
+Direct the two cycles, verticals $U_iV_i$ and edges $U_i B,B V_i$.
+On the $U$ cycle choose initial spoke trits $s_i=d+\epsilon i$,
+with sign constant on each $F$-cycle of cells, so that $Fd-d$
+differs from $\epsilon$. On a loop choose the sign accordingly.
+Otherwise choose $d$ successively, avoiding one value per step
+and at most two at closure. Thus $s_i,Fs_{i-1}$ differ and the
+third values $t_i$ run through all trits at each cell.
+
+Use $Fs_i$ on the $V$ cycle, $t_i$ on both $U_i B,B V_i$,
+and $s_i,Fs_{i-1},t_i$ on each vertical. Transport gives each
+trit twice at every spoke. Lift $s_i$ arbitrarily to six-state
+sections $S_i$, using $F_6S_i$ on the other cycle. On the first
+two vertical occurrences use $S_i,F_6S_{i-1}$ with their bits
+flipped. This gives both bits for these spoke trits, and leaves
+their base bit differences free, as also on the two cycles.
+
+All other rows are ordinary. On them use bit differences, opposite
+to the partner with the same physical pair, cell and trit
+prescription. Each partnership has size two by the counts above.
+Join ordinary rows by these partnerships, leaving a loose end
+for any partner free at its base. Free pairs can be assigned
+directly. In a component with a loose end solve all row equations
+by assigning non-tree edges first, then solving towards that end
+on a spanning tree.
+
+On 25 put the ordinary vertical occurrence on the difference
+leading through 245 across 24 to 124. This is possible per cell
+since the list projects bijectively and the three copies correspond
+bijectively in trits. Likewise on 47 go through 147 across 14
+to 124. Complete the vertical orders arbitrarily.
+
+In a component without loose ends denote counts by face names
+in brackets. Comparing partners on $45,46,26,27,37,35$ gives
+\[
+ a=[245]=[456]=[346],\quad
+ b=[126]=[267]=[237]=[357]=[135],\quad c=[147].
+\]
+Each ordinary vertical partners on its spokes with the corresponding
+$B$ stars, and on its base with the other tripled face there. Thus
+$[012]=[015]=[013]=[016]=a$ and $[014]=[017]=c$.
+On 14 and 17 we obtain
+$[124]+[134]+c=c$ and $[157]+[167]+c=c$.
+The choices at 25 and 47 now force $a=c=0$ since both lead to
+124. On 24 and 56 we have $[234]=a$ and $[156]+[567]=a$.
+On 57 this gives $b=[157]+[567]=0$ and on 23 we have
+$[123]+[234]=b$. All counts vanish, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{all:circle}
+For free $C_3$-cells as above, eight points suffice if $F$ has
+even cycles with trivial trit transport around each. Alternatively
+suppose the sector splits into inverse-closed parts red and blue
+with full lists of types red-red-red, blue-blue-blue and
+red-blue-red in spoke, spoke, base order. Then five and eight
+points both admit fillings.
+\end{lemma}
+\begin{proof}
+Alternate red and blue on each cycle and transport a distinguished
+trit consistently. Use $\infty$ and the residues modulo seven.
+Develop all starters by seven translations. On $(0,1,-2)$,
+with spokes from 0 and base from 1, take two difference copies
+for red input and three for blue. As before, three consistent
+copies exhaust each difference. The steps $1,-2,-3$ represent
+all unordered finite directions.
+
+At infinity use the two nondistinguished apex trits for red inputs
+and the distinguished one for blue, transporting to the other
+spoke. This exhausts spokes since incoming and outgoing uses
+have opposite colours. For each base cell precisely one difference
+is missing across steps $1,-2$ since the cell and its predecessor
+have opposite colours. Step $-3$ lacks one more exactly for red
+preimage under $D$. Thus the available infinity triangles on this
+base take precisely these missing differences, with leaves 0
+and the corresponding step.
+
+In the split case use two finite copies on red, three on blue
+using the homogeneous lists. Each red cell lacks one difference
+in each direction. At infinity use the mixed list with all three
+apex trits and assign the three omissions at its base. For five
+concatenate the homogeneous lists and use Lemma~\ref{all:sixstate}.
+\end{proof}
+
+Here are two ways to obtain the cycle condition in a self-paired
+$H$ double coset with $A\lhd H$ of order three. Write $r$ for
+the subdegree and $s=\abs H/r$. Throughout require the complete
+mapping in Lemma~\ref{all:biset}, including with any auxiliary
+factor. All auxiliary groups used below have admitted factors.
+
+First suppose the targets $xH$ correspond to distinct conjugates
+$xAx^{-1}$ commuting with and distinct from $A$. Suppose an
+involution $w\in H$ exchanges two targets with $z=wx$ and
+$y=x^{-1}z$ in the same double coset, and the orbit of this
+ordered pair supplies a perfect matching. Take $a_i$ realizing
+the targets in matched pairs with $a_{i^*}=a_iw$. In
+Lemma~\ref{all:biset} take $L=A$. The two kernels are the two
+axes, $q=3,m=r,b=s/9$. At the leaves the effective partitions
+for $y$ agree since $y^2=1$, and those from $x,z$ agree since
+$x^{-1}Ax=z^{-1}Az$. Use the same simultaneous transversal
+$T$ with fixed representatives at both leaves. For a pair $b',c'$
+in matching $i$ use spokes
+$a_i x(b')^{-1},a_{i^*}x(c')^{-1}$. These are the fixed
+references indexed by $i,T$ and have base $b' y(c')^{-1}$.
+Thus $F$ switches matched targets with zero trit shift.
+
+In a central double cover use the unique order-three lifts and
+lift $w$ in the cover. Its square may be the central involution
+$u$, also central in any enlargement considered here. The two
+effective partitions still agree in pairs. Choose $T$ modulo
+$u$ then take paired representatives differing by $u$. This works
+since $u$ acts freely on each effective set, whose stabilizers are
+of odd order. Replace $c'$ in the second reference by $c'u$
+if $a_iw=a_{i^*}u$. This permutes its indices and still gives
+zero apex shift.
+
+Second suppose $A$ acts freely on the targets, and the graph
+on its orbits joining orbits with adjacent representatives
+admits a perfect matching. Here adjacency means that the relative
+element is in the same double coset. Fix $y$ in it. For each
+matched pair fix adjacent targets. In either order choose
+representatives $x,z$ with $z=xy$ by right multiplication.
+With $q=1,m=r/3$ take the $m$ perfect matchings of representatives
+$b' y(c')^{-1}$ on $A\backslash H$ from Lemma~\ref{all:biset},
+one per ordered pair. Use $x(b')^{-1},z(c')^{-1}$ on the
+spokes. They exhaust cells since $A$ acts freely on targets.
+Relative to the fixed target per orbit both apex trits are
+zero and $F$ switches matched orbits. A graph of even order
+$m$ and minimum degree at least $m/2$ suffices. Otherwise two
+unmatched vertices of a maximum matching have together at most
+two edges to each matched pair, a contradiction.
+
+\subsection{Lyons}
+
+\begin{lemma}\label{all:halves}
+Let $X=HxH$ be inverse closed with even subdegree $r$.
+Take $x,z,y=x^{-1}z$ in $X$. Suppose the $H$-orbit of
+$(xH,zH)$ contains an oriented matching covering all $r$
+targets, some $g\in H$ has only even cycles there, and
+$P=H\cap yHy^{-1}$ admits a complete mapping. Then $X$
+admits a full list and fillings at four and six.
+\end{lemma}
+\begin{proof}
+Call a half flexible if it has representatives $byc^{-1}$ with
+each member of $H$ appearing $r/2$ times in each column $b,c$.
+This survives inversion or changing $y$ within $X$. Split the
+regular graph of representatives into perfect matchings, one
+for each target pair $(a_i xH,a_i zH)$ of the oriented matching.
+The spokes $a_i x b^{-1},a_i z c^{-1}$ exhaust the labels over
+the respective complementary sets of targets.
+
+Colour the targets alternately on the $g$-cycles. Colour a label
+by the sum modulo two of the colours of its target and the target
+of its inverse. Choose $a_i$ simultaneously representing all
+targets for $x,z$ by matching the coset partitions. To prescribe
+either colour independently on each spoke we need colours
+$u_i,v_i$ on $b x^{-1}H,c z^{-1}H$ after subtracting target
+colours. Both sequences are balanced.
+
+Set $\theta(p)=y^{-1}py$. Choose representatives $b_j,c_k$
+modulo $P,\theta(P)$ respectively in consecutive pairs under
+left $g$, using the targets of $y,y^{-1}$. For $p,q,pq^{-1}$
+bijective on $P$, use all pairs $b=b_jp,c=c_k\theta(q)$.
+Then $byc^{-1}=b_jpq^{-1}yc_k^{-1}$ exhausts $X$ exactly once
+by target, source and middle parameter. For each $p$ the two
+colour partitions are balanced by the paired representatives.
+In each colour block use one disjoint perfect matching per
+$i$ requesting that block, possible since at most $r/2$ ask.
+Over all $p$ these exhaust exactly the requested spoke halves.
+Each $b,c$ occurs $r/2$ times individually on the used edges
+and on the unused ones, giving a flexible remainder. Both colour
+halves themselves are flexible since the base colour depends
+only on $j,k$ with half the neighbours of each colour.
+Without restrictions use $r$ matchings per $p$ for a full list.
+
+At four prescribe the two spoke halves on one face. Direct the
+remaining flexible bases cyclically around that face, filling
+through the fourth point with complementary target sets. At six
+use the inner triangles $(i+3,i,i+1)$ modulo five. The diagonals
+occur twice and receive opposite colours, invariant under
+inversion. Complete each side $i,i+1$ through the sixth point,
+again cyclically.
+\end{proof}

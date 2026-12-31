@@ -448,8 +448,10 @@ for any section $t$. In each input cell the remaining two trits
 at 1 and 2 correspond under $F$ to the remaining two at 3 and 4.
 Fill this two by two array by a Latin square if the omissions
 agree, otherwise by the common allowed trit off diagonal and
-the remaining allowed trits on the diagonal. Fill unrestricted
-bits by Latin squares.
+the remaining allowed trits on the diagonal. For $C_6$ the bits
+are unrestricted here. For each row take the four triples
+$(a,b,a+b)$ of bits at the three corners. They give every pair of
+bits once on every side.
 
 At eight take all triangles in $01234$ and $01567$, and three
 copies each of
@@ -480,7 +482,10 @@ two vertical occurrences use $S_i,F_6S_{i-1}$ with their bits
 flipped. This gives both bits for these spoke trits, and leaves
 their base bit differences free, as also on the two cycles.
 
-All other rows are ordinary. On them use bit differences, opposite
+The rows of the two cycles and of the first two vertical
+occurrences are the only ones free at the base. All other rows are
+ordinary, including those on the triangles through $0$ and $B$ and
+on the third vertical occurrences. On them use bit differences, opposite
 to the partner with the same physical pair, cell and trit
 prescription. Each partnership has size two by the counts above.
 Join ordinary rows by these partnerships, leaving a loose end

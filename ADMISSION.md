@@ -8,4 +8,4 @@ Version 1.0.0 is a release candidate and is **not yet admitted**.
 | A1 claims and proofs | pass | [audit/README.md](audit/README.md): eleven AI reviews complete, no open finding |
 | R1 reproduction | pass on one platform | [VERIFICATION.md](VERIFICATION.md): the programs pass twice on one laptop; a run on Linux is still to be done |
 
-The author has not yet approved the title, abstract, introduction or README.
+The author approved the title on 31 December 2026. The abstract, introduction and README await approval.

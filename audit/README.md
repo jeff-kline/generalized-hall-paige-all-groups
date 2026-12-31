@@ -13,5 +13,6 @@ Reviews by AI systems, filed as they return. They are not independent expert pee
 | [ly-co1-hn.md](reviews/ly-co1-hn.md) | Ly, Co1 and HN | 16 steps; 1 gap, repaired | the notes for HN did not say which 3-cycle is used, and some choices would not generate the symmetric group on five letters. The program uses (0 1 2), which does; the paper now names the four generators |
 | [on-co2-fi23.md](reviews/on-co2-fi23.md) | O'N, Co2 and Fi23 | 15 steps pass, no gap | none needed |
 | [mathieu-to-suzuki.md](reviews/mathieu-to-suzuki.md) | M11, M12, M22, M23, M24, J1, J2, HS, Ru, Co3 and Suz, read in the paper's own text with the checking programs | 18 steps pass, no gap | none needed |
+| [paper-text.md](reviews/paper-text.md) | the text of Sections 2 to 4 of the paper, compared with the notes, the programs and their recorded output | 53 items pass, 2 minor gaps, both repaired | "left coset" corrected to "right coset" (no count depends on it); the end of the proof for HN now names the case of a single one-colour position |
 
-Each of the 26 groups is covered by one of these reviews. A review of the paper's own text against the notes, for all sections, is in progress. No review reran the programs or checked the published group data.
+Each of the 26 groups is covered by one of the first nine reviews and again by the last. No review reran the programs, checked the published group data at its source, or read the introduction, the bibliography or the section on computations.

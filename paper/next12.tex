@@ -1037,3 +1037,421 @@ the ordered transitions of the two kinds. The spokes exhaust
 $Y$ cells in each role. Both apex readings are zero relative
 to the fixed targets and cycles alternate between matched orbits.
 \end{proof}
+
+\begin{proposition}\label{all:fi24}
+For $S=Fi_{24}'$, $F_4(S),F_6(S)$ and $\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+Use $Fi_{24}'.2$ on 306936 letters. The two standard generators
+$c,d$ have orders two and eight with product order 29, hence
+both are outer. The inner products $cd,dc$ generate $S$ since
+$c$ interchanges them and adjoining it gives the full group.
+
+Words centralizing $c$ have orbits $1,31671,275264$ and attain
+the ordered noncommuting stabilizer order 14856539443200.
+Thus they generate the point stabilizer by the order test. The
+products with representatives of the other two orbits have
+orders two and three, identifying points with distinct
+transpositions. A commuting pair defines its product involution
+and a noncommuting pair defines a line of three transpositions
+and their cyclic axis.
+
+Rank ordered pairs first by the first point and then by the
+second under its stabilizer, using Schreier words. The chains
+attain the required orders on the line together with 3240 further
+letters, or on 3510 common neighbours in the commuting case.
+There the product involution accounts for a kernel of order two,
+retained at the next step just when it fixes the first point.
+Its preservation of the computed orbits is checked. Group ranks
+by both interchanges for unordered pairs and by both symmetric
+groups of degree three for lines, using only rotations for oriented
+lines. Divide accumulated lengths by two, six or three respectively.
+No outside representative preserves the defining involution or
+axis. The tests check inverse ranks and products by actual words.
+
+At four and six the pair centralizer has order 258247006617600.
+Its exterior subdegrees in orbit order $0,1,2,4,5,6,7,10,11,12,13,27$
+are
+\[
+\begin{array}{rrrr}
+1423319040&2767564800&389188800&88957440\\
+123552&56320&7020&88957440\\
+20500480&19768320&60825600&1216215
+\end{array}
+\]
+Each has a self-product seed. Use the involution construction
+as for $Co_1$, joining 4 and 10 for inversion. Only the last
+has odd $m$, with $b=53084160$ of two-part 131072. The
+pointwise stabilizer acts on 3510 letters with kernel of order
+two and has index two in the set stabilizer, bounding two-power
+orders by $4\cdot2048$. Hence the effective group has noncyclic
+Sylow two and Lemma~\ref{all:four} applies.
+
+At five and eight use the line normalizer $H$ of order
+89139236659200 with orientation subgroup $H_0$ of index two.
+The line subdegrees outside orbit 3 are
+\[
+\begin{array}{r|rrr|rrr|r}
+i&0&1&6&7&8&14&16\\
+r&327600&85293&318427200&1910563200&6448150800&3396556800&1432922400\\
+i&23&24&33&34&41&63&64\\
+r&41932800&72800&89557650&122821920&318427200&393120&1166400
+\end{array}
+\]
+For each graph used below the program checks the relative orbit
+by a transporter and a word in $H$. It bounds the component
+stabilizer order from below using point stabilizer words, moves
+to neighbours and the axis when passing to target orbits. A
+bound exceeding $\abs H$ divided by the two-part of $r$ forces
+even components. Otherwise the component count would be at least
+that two-part by transitivity, also for $r/3$ vertices. Each
+component is vertex transitive so has a perfect matching as
+proved for $Ly$.
+
+Apply Lemma~\ref{all:circle} with the free target action for
+$0,7,14,16,23,33,34$, with $m=r/3,b=\abs H/r$ even.
+For 63 use the checked swapping involution and commuting
+construction, $m=393120,b=226748160/9$. Pair 6 and 41,
+which are inverse, using both homogeneous products and
+$6\cdot6$ meeting 41. The split proof works also here since
+the finite directions are fixed and both infinity spokes read
+outwards. Only the union needs inversion closure. The action is
+free on targets, $m=r/3,b=279936$.
+
+Split 1 and 24 into the self-paired $H_0$ parts numbered
+$1,2$ and $24,25$ in the oriented action, with the same three
+product tests. At 1 the action is free, $m=28431$ and the
+effective group of order 522547200 has two-part 4096. It embeds
+on the 3243 letters above, excluding cyclic Sylow two.
+At 24 the axes commute, $m=72800,b=612220032/9$ is even.
+For 64 and 8 use Lemma~\ref{all:exchange} with
+$p=76422528,q=13824$. A single orbital is used on 64.
+On 8 rotating a target within its axis orbit verifies both
+relative types on the same graph edges. The stabilizer image
+contains a tested Klein four.
+
+The multiplier is three. An outer transposition commuting with
+both defining transpositions normalizes $H,H_0,A$ and fixes the
+listed types and orientation splits. For one component take
+compatible pairs with $K$ as for $HN$. The targets and witnesses
+remain, stabilizer orders gain $\abs K$, and effective groups
+contain the inner effective groups with the same kernels on the
+inner stabilizers. Thus noncyclic Sylow two persists wherever
+used. For several components conjugate the second input back
+by the first outer power. Each list on free axis cells works
+in all grades. Use the inside contribution when present and
+otherwise multiplicity three with $d$ trits by
+Lemma~\ref{all:divide}. Five points in the single-component
+constructions use Lemma~\ref{all:sixstate}.
+\end{proof}
+
+\subsection{The fourth Janko group}
+\begin{proposition}\label{all:j4}
+For $S=J_4$, $F_4(S),F_6(S)$ and $\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+Use $H=C_S(a)$ for $a$ of class $2A$, of order 21799895040
+for $H$. By \cite[Sections~2.3--2.4, Table~2]{bray} the
+subdegrees in order 2 through 20 are
+\[
+\begin{array}{rrrrr}
+1386&110880&18480&63360&8110080\\
+887040&3548160&3548160&21288960&42577920\\
+7096320&7096320&113541120&340623360&56770560\\
+340623360&681246720&990904320&1362493440&
+\end{array}
+\]
+Order-three representatives give seeds on $D,D,D^{-1}$.
+Combine inverse partners. At four and six apply
+Lemma~\ref{all:biset} with shifts generated by $a$, $q=2$ on
+commuting orbits 2 to 5 and one elsewhere. Both $m=rq/2$
+and $b=s/q^2$ are even. Use Lemma~\ref{all:four} with $J=H$.
+
+For the residual jobs use the binary representation of dimension
+112 and the centralizer words and fourth representative of
+\cite[Section~2.4 and Table~2]{bray}. The verifier \texttt{jreg}
+closes an orbit of 4096 order-three subgroups under $H$. For
+one such $A$, $\abs{N_H(A)}=5322240$ is already twice the
+centralizer order in $S$ by the single class of threes in
+\cite{atlas}. Thus $N_S(A)\le H$. Exterior cells for
+$U=A\times\langle a\rangle$ are free since an intersection
+would force normalization of the subgroup of order two or three.
+
+A target fixed by $A$ represents an involution centralizing $A$,
+hence in $H$ and commuting with $a$. These orbitals are
+self-paired. A transporter interchanging the involutions gives
+two order-three subgroups in their joint stabilizer. Conjugacy
+there would adjust the transporter into $N_S(A)$, impossible.
+Thus $9\mid s$ by Sylow conjugacy, forcing orbit 4. Elsewhere
+use $U$ with the previous $q$, since all targets avoid fixed
+points of $A$. Now $m=rq/6,b=s/q^2$ are even.
+
+In orbit 4, $r=18480,s=1179648$. The code checks transitivity
+of $N_H(A)$ on 1155 fixed targets by Schreier words and one
+adjacency of relative type 4 there. Its ordered orbit gives a
+regular bipartite graph and hence a permutation with all transitions
+in that orbit. The 5775 other target triples also have a checked
+permutation with adjacent representatives, by transporting the
+neighbour list tested at one target by conjugating back to $a$.
+
+For base $y$ in orbit 4 take $S_0=U\backslash H$ at each end.
+In the two-point stabilizer the central involutions from the ends
+are distinct. Divide by both, obtaining $D$ of order 294912.
+On each $S_0$ divide by the opposite involution, which acts
+freely since its conjugates differ from $a$. This loses no cells
+since it acts trivially at the other end. The diagonal action
+remains free since each original orbit contracts by four.
+In each resulting state set, ordinary constituents are regular
+and fixed-target constituents have stabilizer order three by
+their target orbit lengths. The latter stabilizers are conjugate
+on each side by transitivity of $N_H(A)$, acting on the left
+and commuting with the right actions. In $H$ the normal two-group
+has exponent four and quotient of shape $3.M_{22}.2$
+\cite{atlas}. Its two-power orders are therefore at most
+$4\cdot2\cdot16=128$ by the degree-22 action. The two-part of
+$\abs D$ is 32768, so $D$ admits a complete mapping.
+
+Group fixed constituents in threes and ordinary ones singly.
+Between a group of $l$ copies of $L\backslash D$ and $k$ copies
+of $R\backslash D$, $\abs L=l,\abs R=k$, project a complete
+mapping $u,v,uv^{-1}$. The cells at fixed copies are indexed
+by $Luv^{-1}R$ of size $lk$ by diagonal freeness. Assign first
+copy indices by edge colouring the incidence graph between left
+states and double cosets, splitting each double coset vertex
+into $k$ vertices of degree $l$. Then colour between right states
+and double cosets with specified first index, both of degree $k$,
+for the second indices. This gives one matching exhausting those
+cells. Latin variation of group indices gives
+$5775+1155/3=6160$ matchings.
+
+For each ordinary transition choose $x,z=xy$ by right changes.
+Transfer one matching to the spoke partitions by simultaneous
+transversals of pairs as in Lemma~\ref{all:biset}. Indeed
+$xb^{-1}$ repeats exactly modulo right $x^{-1}ax$ at cell level.
+For fixed transitions take threes with representatives
+$a_i x,a_i z$ for common $x,z=xy$ and $a_i\in N_H(A)$.
+These normalize $U$. Now spoke states are modulo the full
+conjugate of $U$, in sixes by freeness. Transfer to pairs as
+before, contract triples of pairs into sixes and split the cubic
+bipartite graph into three matchings, one per transition. Use
+$a_i xb^{-1},a_i zc^{-1},byc^{-1}$ as before. This consumes
+all 6160 matchings exactly.
+
+For one component use Lemma~\ref{all:sixstate} with $K$ adjoined
+as direct factor to $S,H$ by the trivial multiplier and outer
+group. The stabilizer orders gain $\abs K$, targets stay fixed
+as sets and the exceptional effective group gains a direct factor.
+For several components use the inside contribution or multiplicity
+three and $d$ ternary coordinates, leaving bits unrestricted.
+\end{proof}
+
+\subsection{Thompson}
+\begin{proposition}\label{all:th}
+For $S=Th$, $F_4(S),F_6(S)$ and $\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+Use the binary representation of dimension 248, maximal programs
+3 and 5 for $H=N(A)$ with $\abs A=2,3$ and $\abs H=92897280,
+25474176$ respectively. The multiplier and outer group are
+trivial. The following rows list exterior stabilizer orders with
+exponents denoting frequencies, so each occurrence contributes
+$\abs H^2/s$.
+\[
+\begin{array}{c|l}
+2&1^3,2^{11},3,4,6^6,9,18,20,24^4,32,162,192,216,1512,2688,3072,344064\\
+3&1^{107},2^{31},3^{25},4^{14},6^{22},8^4,9^5,12^3,16,18^2,24^4,27,42,48,\\
+ &54^2,72,84,96^2,108,162,168,324,576,1944,2688,4374,17496
+\end{array}
+\]
+The program \texttt{thverify} tests normalization and closes
+probe orbits of sizes 270 and 1456. Schreier chains on the probes
+attain $\abs H/\abs A$, with $A$ fixing them all. Matrix lifts
+and all kernel choices thus enumerate $H$. To distinguish orbits
+use binary traces of products with probes, invariant under choice
+of generators by summing powers for threes. Refine by weighted
+sums with weights verified invariant under the remaining stabilizer
+and transported by the first transversal.
+
+A mismatch on probes fixed by remaining layers excludes a prefix.
+Count stabilizers by exact matrix intertwining or by joining two
+partial conjugations with multiplicities and full matrix comparison.
+The probe orbit itself gives the first length. Distinct invariant
+keys and total indices $976841775,3562272000$ establish exhaustion
+before using keys for relative orbits. In adjacency tests the
+component stabilizer contains the target stabilizer, the axis
+on passing to target orbits, and moves along edges. A larger
+two-part than that of the vertex stabilizer forces even components,
+certified by element orders or products of successive orbit lengths.
+Passing to triples changes vertex stabilizers by an odd factor.
+
+At four and six use the involution. In all 37 outside orbits
+two targets have the required relative type after possible
+interchange. Use Lemma~\ref{all:biset} with $q=2$ for commuting
+axes and one otherwise. Here $m=rq/2$ is even, so either $b$
+is odd or both are even. Combine inverse partners and use
+Lemma~\ref{all:four}.
+
+For the other action include any auxiliary direct factor $K$
+in the one-component case. The 236 exterior orbits include
+83 distinct inverse pairs. Now $q=3$ for commuting axes and one
+otherwise since normalization by an order-three group implies
+centralization. All cells are free and $m=rq/3$ is even except
+at 231. For each distinct inverse pair the checked relative
+type between the two sides is one of the two. Match the target
+triples across the sides by regularity of this invariant bipartite
+relation. Reverse the same targets to obtain the opposite base
+type. Assign the $m$ base matchings in each direction as in
+the free action construction of Lemma~\ref{all:circle}.
+
+For self-paired noncommuting orbits other than $172,222,225,231$
+use the same free action construction with even components,
+including the separate move for 232. On commuting orbits 0
+and 210 match actual targets in even components. For each pair
+use representatives $u,v$ with fixed relative $y$, and $v,u$
+with $y^{-1}$ in reverse. At each end take one simultaneous
+transversal for spoke and base partitions into threes, retaining
+exactly those representatives on reversal. Each of the $r$ base
+matchings can use either reference by right translation of both
+state columns and partitions. Give each ordered transition one
+matching. Both spoke roles at each target now have identical
+reference sets. Thus apex transport preserves the distinguished
+trit and cycles alternate targets.
+
+For the next cases we give a variant of Lemma~\ref{all:circle}.
+Suppose besides an uncoloured list there are equal inverse-closed
+parts $P,Q$ with lists for $PPP$ and each order of $PQQ$.
+Take two finite difference copies of $PPP$ on $(0,1,-2)$.
+On each mixed list put the missing difference on the $P$ cell.
+Its two $Q$ differences are related by an affine bijection.
+Each $Q$ cell and direction occurs twice. Greedily require
+distinct values there, since each mixed row has two neighbours
+at most, neither itself, each excluding at most one free trit.
+Now only $Q$ lacks one difference per direction. At infinity
+use $PQQ$ three times with all apex trits and the missing base
+differences, one per direction. Develop by seven translations.
+Use the uncoloured list at five.
+
+At 222 and 225 the subdegrees $1061424,235872$ are divisible
+by twelve. Even components on target triples suffice as before.
+Otherwise the component count $M$ is divisible by four. Take
+one component with stabilizer $J$. Every label has two component
+indices from its target and inverse target. They vary independently
+under endpoint changes. Stripping fixed transports gives a single
+$J$ double coset with unchanged stabilizer order, since changes
+preserving the two indices lie in $J$ at both ends. On the
+checked seed the two outgoing targets at each vertex have the
+same component by adjacency. Thus one strips and restores all
+three indices independently, respecting cells by normality of
+$A$. Split indices into halves, using $P$ for same half, $Q$
+for different halves. Each requested sign pattern has two
+complementary vertex half choices. Within each choice use
+$J\times C_{M/2}$ for the vertex changes, the cyclic factor
+translating the retained index. The edge stabilizer is unchanged
+since both translations must be trivial. Lemma~\ref{all:biset}
+applies to these pair actions with $m=r/6$ even. Both choices
+together exhaust the requested parts.
+
+At 231, $r=9477,s=2688$ before adjoining $K$. The orientation
+subgroup $H_0=C_H(A)$ has index two, hence remains transitive
+on the odd orbit. For oriented generators $x,y$ the products
+$xy,xy^{-1}$ have orders three and two. Thus no stabilizer of
+$x$ and the axis of $y$ inverts $y$. The two oriented orbits
+are self-paired by the product orders. The checked triangle of
+$x,y$ and the conjugate of $y$ by $x$ gives $PPP$, and reversing
+one orientation gives each mixed pattern. A tested Klein four
+in the oriented stabilizer of order 1344 suffices for all lists
+including the uncoloured one, also after adjoining $K$.
+
+Finally exchange 206 and 172 of subdegrees $13104,8491392$
+by Lemma~\ref{all:exchange}. Here $p/9=216,q=3$ before
+adjoining $K$. The first matching uses a single orbital of
+relative type 172 with even components. In the second matching
+only 2184 pairs need relative type 206, fixed before using the
+proof, and the rest need type 172. On the 2830464 target triples
+of 172 a stabilizer of order nine lies in $H_0$, giving two
+equal halves. Write $B$ for the reference triple in right action.
+The verifier gives $w$ outside $H_0$ and $d'$ inside it with
+$(B,Bw)$ admitting 206 and $(B,Bd'w)$ admitting 172. The
+stabilizer generated by $A$ and the target stabilizer fixes
+$Bd'$, and $B\ne Bd'$, $B(d')^3=B$. Thus $Bh\mapsto Bd'h$
+is equivariant with three-cycles preserving halves. Match the
+halves by the regular $H_0$ orbital of $(B,Bw)$. Keep the
+matching at 728 cycles on the second side and apply this
+permutation there on all remaining cycles.
+
+With $K$ adjoined the base group $D$ of order $3\abs K$ may
+lack a complete mapping. For steps 1 through 2184 in the proof
+of Lemma~\ref{all:exchange}, pair the step matchings into even
+cycles. For odd $\abs D$ use its complete mapping per edge.
+Otherwise take a complete mapping of $D\times C_2$ in difference
+form. On alternating cycle edges use the rows of bit difference
+zero and one respectively, dropping the bits. Each edge has
+all differences and each state has degree two in that cycle.
+Split the resulting graph into 2184 perfect matchings.
+Use their literal reversals on the opposite steps. The remaining
+steps also have even count and use the same cycle argument.
+
+For several components take these inverse-closed unions as
+types, using full lists with any inside contribution and
+otherwise multiplicity three with the $d$ ternary coordinates.
+\end{proof}
+
+\subsection{The Baby Monster}
+
+\begin{lemma}\label{all:packet}
+In Lemma~\ref{all:arrows} suppose $\ell$ positions, $1\le\ell\le5$,
+have a singleton formal colour each but 18 equal parts in each
+position, with names preserved on inversion. Allow the partitions
+to depend on physical pair and position. Name 17 parts ordinary
+and one exceptional. Suppose along each path any three ordinary
+parts have a list, as do two exceptional spokes with any ordinary
+base. Then, provided the other positions and any central lift
+can be filled on these lists, five and eight points admit fillings.
+\end{lemma}
+\begin{proof}
+Set $D=18^\ell-17^\ell+1$, even. Use all assignments containing
+an exception together with the fixed tuple of ordinary colour
+one everywhere. These $D$ assignments are preserved as a set
+under permutation and reversal, and the distinguished tuple
+is fixed.
+
+At five use the cyclic vertices with forward steps 1 and 2 as
+the two outgoing spokes at each vertex. At eight take seven
+cyclic vertices and infinity. Use the same spokes and another
+pair consisting of step 3 and the spoke to infinity. Each pair
+is a spoke once and a base at most once. The bases form the
+cycle and, at eight, also the star to infinity.
+
+On each such triangle use a multiplicity-two product list on
+$R$, repeated $D/2$ times. Project a complete mapping of
+$R\times C_2$ for even $\abs R$, or duplicate one on $R$ for
+odd order. Split each two-regular graph on spoke columns into
+two perfect matchings. Assign one tuple per matching on both
+spokes in their common apex coordinates. Each matching exhausts
+both columns. On the base allocate distinct ordinary tuples
+excluding the distinguished one per group element.
+
+There remain $C=17^\ell-1$ copies per pair except $C-D$ on
+bases. Only at eight with $\ell=1$ reserve a uniform design of
+multiplicity six on $R$ and decrease $C$ by six. Set
+$c=C/2,t=D/2$. At five take $(c-2t)/3$ copies of each triangle
+with two cycle edges and $(c+t)/3$ of each other triangle.
+At eight let $h=(c-t)/2,z=(c-h)/3$. Develop
+$(\infty,0,1),(0,2,4),(0,3,6),(0,1,3)$ with multiplicities
+$h,2z,z,h-z$. These give $2h$ at infinity and distance one,
+$c$ elsewhere. For $\ell=1,\ldots,5$ the two counts at five
+and the values $h,z$ at eight are respectively
+\[
+\begin{gathered}
+(2,3,2,1),\quad(36,54,63,27),\quad(512,972,998,486),\\
+(6768,17496,15516,8748),\quad(80072,314928,237536,157464).
+\end{gathered}
+\]
+Use a multiplicity-two list per triangle. Translate objects
+as in Lemma~\ref{all:arrows}. Each physical arrow determines
+the formal quotient and one translation per occurrence.
+Thus at every such arrow all designated spoke assignments occur
+once, and base allocations can be made after translation.
+Distribute the remaining ordinary tuples bijectively among
+the remaining occurrences.
+\end{proof}

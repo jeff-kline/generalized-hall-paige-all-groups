@@ -20,10 +20,13 @@ The three-point case with $t=1$ is the Hall–Paige theorem of Wilcox, Evans and
 
 ## Checks
 
-`make paper` builds the PDF with pdfLaTeX. `make checks` runs two short Python programs, written from the paper's tables and rules, that need only the standard library:
+`make paper` builds the PDF with pdfLaTeX. `make checks` runs three short Python programs, written from the paper's tables and rules, that need only the standard library:
 
-- `verification/check_masses.py`: for 18 of the 26 groups, the listed double cosets add up to the order of the group;
-- `verification/check_objects.py`: the index constructions for the Baby Monster and the Monster.
+- `verification/check_masses.py`: for 18 groups, the listed double cosets add up to the order of the group;
+- `verification/check_orbits.py`: for Fi24′, J4 and Th, the listed orbits add up to the index of the subgroup;
+- `verification/check_objects.py`: the index constructions for the Baby Monster and the Monster, and the orbit totals for these two and for Ly, Fi23, Co1, HN and Fi24′.
+
+These programs check sizes and index constructions. They do not check the lists of double cosets themselves.
 
 The programs that verify the lists of double cosets will be added before the release candidate.
 

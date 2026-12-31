@@ -54,6 +54,6 @@ The Lean 4 files are in [`lean/`](lean/), with Lean and Mathlib v4.36.0. The [RE
 
 `make paper` replaces `paper/main.pdf` with a rebuilt copy. It runs pdfLaTeX three times and fails if the last log reports an undefined reference, an overfull box or a request to run LaTeX again. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts).
 
-SHA-256 of `paper/main.pdf`: `dc89abf734b7c1b62a928aeec92e72429b15eadc1f59b475241a97fe7d728627`
+SHA-256 of `paper/main.pdf`: `e7110cb7d1e9f9e768dfd1a3894c4d15eca74cd51304fa9809af1db63647178c`
 
-This is the PDF of the version 1.1.0 candidate. The PDF tagged as version 1.0.0 has SHA-256 `500b516edbe759b300f0426a6c4ea210d87541abeb66b0b9122c92d30cf36b3f`, and `make paper` on the Zenodo archive of that version reproduces it.
+This living PDF differs from the tagged one of version 1.1.0 only in its title block, which now shows the DOI, and in its section "Release history". The tagged PDF has SHA-256 `dc89abf734b7c1b62a928aeec92e72429b15eadc1f59b475241a97fe7d728627`, and `make paper` on the Zenodo archive reproduces it. For version 1.0.0, the tagged PDF has SHA-256 `500b516edbe759b300f0426a6c4ea210d87541abeb66b0b9122c92d30cf36b3f`, and `make paper` on the Zenodo archive of that version reproduces it.

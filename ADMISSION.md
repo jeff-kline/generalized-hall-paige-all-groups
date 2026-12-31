@@ -19,6 +19,7 @@
 - Zenodo record 25846207: version DOI [10.5281/zenodo.25846207](https://doi.org/10.5281/zenodo.25846207), all versions [10.5281/zenodo.25835283](https://doi.org/10.5281/zenodo.25835283). Title, creator, version, date, license and concept record match, and both DOIs lead to this record. DataCite registered the version DOI at 19:53 UTC.
 - The Zenodo file `jeff-kline/generalized-hall-paige-all-groups-v1.1.0.zip` (48589716 bytes, MD5 43ed41758d4359f2e61958745d9acb9b, SHA-256 894025e42f1f0bc8a5f55dfcad4bd3c4490d102d9ea4c7c10e6d97e63718bea7) is byte-identical to the GitHub `zipball/v1.1.0`, downloaded after the release.
 - All eight program cases, `make verify` and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one. The published input files were local copies with the recorded digests. The Lean files were not rebuilt from the archive; the GitHub run built the same files.
+- Site entry: [updated for version 1.1.0](https://jeff-kline.github.io/#project-generalized-hall-paige-all-groups) on 31 December 2026 (UTC), site commit 951f801, with the author's approval.
 
 ## Version 1.0.0
 

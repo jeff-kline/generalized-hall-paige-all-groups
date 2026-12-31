@@ -29,3 +29,8 @@ public import HPA.PacketGroup
 public import HPA.ExchangeCells
 public import HPA.PacketSix
 public import HPA.PatternsMoving
+public import HPA.Assemble
+public import HPA.Centre
+public import HPA.PacketJoin
+public import HPA.AddTypeLists
+public import HPA.Examples

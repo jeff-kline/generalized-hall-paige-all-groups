@@ -209,10 +209,25 @@ theorem exists_list (hHP : Division.HallPaige.{u}) [Finite R] :
     rw [Nat.card_congr e, Nat.card_prod, hw, Nat.card_eq_fintype_card (α := Fin 2),
       Fintype.card_fin]
 
+/-- A group filling in which the corner `0` of every row with an exceptional assignment is determined by
+the pair of points of the side: `apex` names it. -/
+def GroupFillingApex (P : Type) (R : Type u) [Group R] (l : ℕ) : Prop :=
+  ∃ (ρ : Type u) (_ : Finite ρ) (v : ρ → Fin 3 → P) (g : ρ → Fin 3 → R)
+    (lab : ρ → Fin 3 → Assign l),
+    (∀ r, Function.Injective (v r)) ∧ (∀ r, Admissible (lab r)) ∧
+    (∀ p q : P, p ≠ q → ∀ (y : R) (a : Assign l),
+      ∃! t : ρ × Fin 3, Reads (v t.1) (g t.1) t.2 p q y ∧ lab t.1 t.2 = a) ∧
+    ∃ apex : Sym2 P → P, ∀ r s, (∃ j, lab r s j = 17) → v r 0 = apex (side (v r) s)
+
+theorem GroupFillingApex.filling {P : Type} {R : Type u} [Group R] {l : ℕ}
+    (h : GroupFillingApex P R l) : GroupFilling P R l := by
+  obtain ⟨ρ, hρ, v, g, lab, a, b, c, -⟩ := h
+  exact ⟨ρ, hρ, v, g, lab, a, b, c⟩
+
 /-- The allocation with group labels.  Designated triangles `Δ` carry the list `w`, repeated `D / 2`
 times; the other rows `W` (with their own labels) meet each ordered pair and element `17 ^ l - 1` times,
 less `D` if the pair is a base. -/
-theorem allocate_group [Finite R] {Δ : Type} {W κ : Type u} [Finite Δ] [Finite W] [Finite κ] (l : ℕ)
+theorem allocate_apex [Finite R] {Δ : Type} {W κ : Type u} [Finite Δ] [Finite W] [Finite κ] (l : ℕ)
     (hDC : D l ≤ 17 ^ l - 1) (hD : 2 ∣ D l)
     (δ : Δ → Fin 3 → P) (υ : W → Fin 3 → P) (gU : W → Fin 3 → R) (hδ : ∀ x, Function.Injective (δ x))
     (hυ : ∀ x, Function.Injective (υ x)) (w : κ → Fin 3 → R) (hw : IsList w 2)
@@ -221,7 +236,7 @@ theorem allocate_group [Finite R] {Δ : Type} {W κ : Type u} [Finite Δ] [Finit
     (count : ∀ p q : P, p ≠ q → ∀ y : R, ∀ [Decidable (∃ x, side (δ x) 2 = s(p, q))],
       Nat.card {t : W × Fin 3 // Reads (υ t.1) (gU t.1) t.2 p q y} +
         (if ∃ x, side (δ x) 2 = s(p, q) then D l else 0) = 17 ^ l - 1) :
-    GroupFilling P R l := by
+    GroupFillingApex P R l := by
   classical
   let one : Assign l := fun _ => 0
   let E : Assign l → Prop := fun a => (∃ j, a j = 17) ∨ a = one
@@ -400,7 +415,7 @@ theorem allocate_group [Finite R] {Δ : Type} {W κ : Type u} [Finite Δ] [Finit
   let v : (Δ × K) ⊕ W → Fin 3 → P := Sum.elim (fun x => δ x.1) υ
   let g : (Δ × K) ⊕ W → Fin 3 → R := Sum.elim (fun x => w x.2.1) gU
   let lab : (Δ × K) ⊕ W → Fin 3 → Assign l := Sum.elim dl ul
-  refine ⟨_, inferInstance, v, g, lab, ?_, ?_, fun p q hpq y a => ?_⟩
+  refine ⟨_, inferInstance, v, g, lab, ?_, ?_, fun p q hpq y a => ?_, ?_⟩
   · rintro (x | x)
     · exact hδ _
     · exact hυ _
@@ -504,10 +519,37 @@ theorem allocate_group [Finite R] {Δ : Type} {W κ : Type u} [Finite Δ] [Finit
   · have := main _ hd' y⁻¹ a
     rw [h1, h2] at this
     simpa only [← flip _ _ _ p q y] using this
+  -- the exceptional assignments sit on spokes of designated triangles, whose apex the pair determines
+  · refine ⟨fun d => if h : ∃ t : Δ × Fin 3, t.2 ≠ 2 ∧ side (δ t.1) t.2 = d then δ h.choose.1 0
+      else d.out.1, ?_⟩
+    rintro (x | x) s ⟨j, hj⟩
+    · have hs : s ≠ 2 := by
+        rintro rfl
+        exact ordE _ (b (bs x.2)).2 j hj
+      have ex : ∃ t : Δ × Fin 3, t.2 ≠ 2 ∧ side (δ t.1) t.2 = side (δ x.1) s := ⟨(x.1, s), hs, rfl⟩
+      change δ x.1 0 = dite (∃ t : Δ × Fin 3, t.2 ≠ 2 ∧ side (δ t.1) t.2 = side (δ x.1) s)
+        (fun h => δ h.choose.1 0) (fun _ => (side (δ x.1) s).out.1)
+      rw [dite_eq_left ex]
+      have := (spoke _ (diag _ (hδ x.1) s)).unique ex.choose_spec (y₂ := (x.1, s)) ⟨hs, rfl⟩
+      rw [this]
+    · exact absurd hj (ordE _ (ulE x s) j)
+
+/-- The allocation of `allocate_apex`, without the apex. -/
+theorem allocate_group [Finite R] {Δ : Type} {W κ : Type u} [Finite Δ] [Finite W] [Finite κ] (l : ℕ)
+    (hDC : D l ≤ 17 ^ l - 1) (hD : 2 ∣ D l)
+    (δ : Δ → Fin 3 → P) (υ : W → Fin 3 → P) (gU : W → Fin 3 → R) (hδ : ∀ x, Function.Injective (δ x))
+    (hυ : ∀ x, Function.Injective (υ x)) (w : κ → Fin 3 → R) (hw : IsList w 2)
+    (spoke : ∀ d : Sym2 P, ¬ d.IsDiag → ∃! t : Δ × Fin 3, t.2 ≠ 2 ∧ side (δ t.1) t.2 = d)
+    (base : ∀ x y, side (δ x) 2 = side (δ y) 2 → x = y)
+    (count : ∀ p q : P, p ≠ q → ∀ y : R, ∀ [Decidable (∃ x, side (δ x) 2 = s(p, q))],
+      Nat.card {t : W × Fin 3 // Reads (υ t.1) (gU t.1) t.2 p q y} +
+        (if ∃ x, side (δ x) 2 = s(p, q) then D l else 0) = 17 ^ l - 1) :
+    GroupFilling P R l :=
+  (allocate_apex l hDC hD δ υ gU hδ hυ w hw spoke base count).filling
 
 /-- **Five points, with group labels.** -/
-theorem group_filling_five [Finite R] (hHP : Division.HallPaige.{u}) (l : ℕ)
-    (hl : l ∈ Finset.Icc 1 5) : GroupFilling (ZMod 5) R l := by
+theorem group_filling_five_apex [Finite R] (hHP : Division.HallPaige.{u}) (l : ℕ)
+    (hl : l ∈ Finset.Icc 1 5) : GroupFillingApex (ZMod 5) R l := by
   obtain ⟨κ, hκ, w, hw⟩ := exists_list (R := R) hHP
   let υ : ULift.{u} ((ZMod 5 × Fin (m1 l)) ⊕ (ZMod 5 × Fin (m2 l))) × κ → Fin 3 → ZMod 5 :=
     fun x => Sum.elim (fun y => tri5a y.1) (fun y => tri5b y.1) x.1.down
@@ -531,7 +573,7 @@ theorem group_filling_five [Finite R] (hHP : Division.HallPaige.{u}) (l : ℕ)
       2 * (m1 l * 2 + m2 l * 1) + D l = 17 ^ l - 1 ∧
         2 * (m1 l * 1 + m2 l * 2) + 0 = 17 ^ l - 1 := by decide
   have even : ∀ l ∈ Finset.Icc 1 5, 2 ∣ D l := by decide
-  refine allocate_group l (small l hl) (even l hl) tri5a υ (fun x => w x.2) (fun a => (inj a).1)
+  refine allocate_apex l (small l hl) (even l hl) tri5a υ (fun x => w x.2) (fun a => (inj a).1)
     ?_ w hw (fun d => ?_) base fun p q hpq y _ => ?_
   · rintro ⟨⟨x | x⟩, k⟩
     · exact (inj x.1).1
@@ -556,6 +598,11 @@ theorem group_filling_five [Finite R] (hHP : Division.HallPaige.{u}) (l : ℕ)
     · rw [a, b, ite_eq_right c]
       exact (arith l hl).2
 
+/-- The same filling, without the apex. -/
+theorem group_filling_five [Finite R] (hHP : Division.HallPaige.{u}) (l : ℕ)
+    (hl : l ∈ Finset.Icc 1 5) : GroupFilling (ZMod 5) R l :=
+  (group_filling_five_apex hHP l hl).filling
+
 /-- A design over `R` on eight points of multiplicity six, in the form used here. -/
 def HasSix (R : Type u) [Group R] : Prop :=
   ∃ (ρ : Type u) (_ : Finite ρ) (v : ρ → Fin 3 → P8) (g : ρ → Fin 3 → R),
@@ -576,8 +623,8 @@ theorem exists_six [Finite R] (h : HasCompleteMapping R) : HasSix R := by
   exact extra8_six p q hpq
 
 /-- **Eight points, with group labels.** -/
-theorem group_filling_eight [Finite R] (hHP : Division.HallPaige.{u}) (l : ℕ)
-    (hl : l ∈ Finset.Icc 1 5) (hsix : l = 1 → HasSix R) : GroupFilling P8 R l := by
+theorem group_filling_eight_apex [Finite R] (hHP : Division.HallPaige.{u}) (l : ℕ)
+    (hl : l ∈ Finset.Icc 1 5) (hsix : l = 1 → HasSix R) : GroupFillingApex P8 R l := by
   obtain ⟨κ, hκ, w, hw⟩ := exists_list (R := R) hHP
   -- the design used at `l = 1`
   obtain ⟨X, hX, vX, gX, injX, cX⟩ : ∃ (X : Type u) (_ : Finite X) (v : X → Fin 3 → P8)
@@ -612,7 +659,7 @@ theorem group_filling_eight [Finite R] (hHP : Division.HallPaige.{u}) (l : ℕ)
       total 2 0 0 0 + D l = 17 ^ l - 1 ∧ total 1 0 1 1 + D l = 17 ^ l - 1 ∧
         total 0 2 0 1 + 0 = 17 ^ l - 1 ∧ total 0 1 2 1 + 0 = 17 ^ l - 1 := by decide
   have even : ∀ l ∈ Finset.Icc 1 5, 2 ∣ D l := by decide
-  refine allocate_group l (small l hl) (even l hl) des8 υ gU des8_injective ?_ w hw
+  refine allocate_apex l (small l hl) (even l hl) des8 υ gU des8_injective ?_ w hw
     (fun d => ?_) des8_base fun p q hpq y _ => ?_
   · rintro (x | x)
     · exact injτ _
@@ -640,6 +687,11 @@ theorem group_filling_eight [Finite R] (hHP : Division.HallPaige.{u}) (l : ℕ)
     · rw [ite_eq_left e]; exact a2
     · rw [ite_eq_right e]; exact a3
     · rw [ite_eq_right e]; exact a4
+
+/-- The same filling, without the apex. -/
+theorem group_filling_eight [Finite R] (hHP : Division.HallPaige.{u}) (l : ℕ)
+    (hl : l ∈ Finset.Icc 1 5) (hsix : l = 1 → HasSix R) : GroupFilling P8 R l :=
+  (group_filling_eight_apex hHP l hl hsix).filling
 
 /-- A group filling is a design over `R` of multiplicity `18 ^ l` with blocks of size three, so
 `all:arrows` (`Patterns.rows_of_patterns`) applies to it. -/

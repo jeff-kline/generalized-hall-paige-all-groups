@@ -13,7 +13,11 @@
 | Lemma "seven rotations" | `HPA.Lift.eight_points_cycles`, `HPA.Lift.five_points_split`, `HPA.Lift.eight_points_split` | proved, for group elements |
 | Lemma on free four-element cells | `HPA.four_cells` | proved for finite groups |
 | Lemma "six states" (cited for Ly, HN, Fi24' and J4) | `HPA.Lift.five_points`, `HPA.Lift.eight_points_six` | proved, for group elements |
-| Lemma "template with two exceptional spokes" | `HPA.Packet.group_filling_five`, `HPA.Packet.group_filling_eight_all` and the lemmas after them | the template with group elements on five and eight points, assuming the Hall–Paige theorem; not yet joined with the lists on the parts and the central lift |
+| Lemma "template with two exceptional spokes" | `HPA.Assemble.F_five_eight_of_packet`, `HPA.Assemble.F_five_eight_of_packet_centre` | proved, assuming the Hall–Paige theorem, from lists on the whole labelled parts and an invariance needed for the central lift |
+| From lists to designs (the text after the lemma "orbits of patterns") | `HPA.Assemble.F_of_lists`, `HPA.Assemble.F_of_position_lists`, `HPA.Assemble.F_of_moving_patterns` | proved for multiplicity one; not for larger multiplicity followed by division |
+| Restoring the centre | `HPA.Assemble.F_of_lists_centre` | proved when the whole parts are invariant under an involution; the paper needs it at one position only |
+| What a new simple group must supply | `HPA.add_type_all_lists` | proved: designs on four and six points and lists (`HPA.ListData`) replace the assumed designs on five and eight points; the published results quoted by the second paper are still assumed, and no sporadic group supplies its lists here |
+| Examples that satisfy the hypotheses | `HPA/Examples.lean` | small groups for seven of the theorems; none yet for the exchange lemma, the template or `HPA.ListData` |
 | Lemma "orbits of patterns" | `HPA.Patterns.rows_of_moving_patterns` | proved, with the positions permuted; instead of saying that the group is admitted it gives the image and the kernel of its grade map |
 | Lemma "affine division" | `HPA.AffineCells.exists_readings`, `HPA.AffineCells.aff_filling` | proved, assuming the Hall–Paige theorem |
 | Lemma "two halves" | `HPA.Halves.full_list`, `HPA.Halves.fills_four_six` | proved |

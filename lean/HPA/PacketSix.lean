@@ -313,6 +313,11 @@ theorem group_filling_eight_all [Finite R] (hHP : Division.HallPaige.{u}) (l : �
     (hl : l ∈ Finset.Icc 1 5) : GroupFilling P8 R l :=
   group_filling_eight hHP l hl fun _ => exists_six_of_hallPaige hHP
 
+/-- The filling of `group_filling_eight_all` with its apex. -/
+theorem group_filling_eight_all_apex [Finite R] (hHP : Division.HallPaige.{u}) (l : ℕ)
+    (hl : l ∈ Finset.Icc 1 5) : GroupFillingApex P8 R l :=
+  group_filling_eight_apex hHP l hl fun _ => exists_six_of_hallPaige hHP
+
 end Packet
 
 end HPA

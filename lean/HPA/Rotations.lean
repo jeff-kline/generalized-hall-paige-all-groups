@@ -19,7 +19,7 @@ cell on the base). Labels are classes: on a finite pair a cell and a trit differ
 `(∞, p)` a cell and a trit shift `a` at `∞`. On a finite triangle with input cell `x` the differences are
 `d₁`, `d₂` and `d₂ - d₁ + κ x`; on a triangle through `∞` the second spoke has shift `a + c x` and the base
 difference is free. The passage from these classes to group elements (common translation of the shifts) is
-not formalized.
+in `HPA/LiftStates.lean`.
 
 `eight_points` is the first alternative of the lemma, `eight_points_split` the second (red and blue). -/
 

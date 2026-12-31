@@ -9,8 +9,8 @@ Proved here: the full list of `all:halves` at group level (`full_list`), the row
 an oriented matching (`half_list`), and the combinatorial step that prescribes one colour half on each spoke
 and leaves a regular remainder (`prescribed_halves`).
 
-Not formalized here: the colouring of the targets by the cycles of `g`, the identification of the colour
-classes with these halves, and the fillings on four and six points. -/
+The colouring of the targets by the cycles of `g` and the fillings on four and six points are in
+`HPA/HalvesFill.lean`. -/
 
 @[expose] public section
 
@@ -24,18 +24,19 @@ namespace Halves
 
 variable {G : Type u} [Group G]
 
-/-- The base of `all:halves`: representatives `b y c⁻¹` of the double coset `H y H`, each element once,
-in which every `b` of `H` occurs `|K|` times and every `c` occurs `|J|` times. Here `P = H ∩ y H y⁻¹`,
-`θ p = y⁻¹ p y`, and `bj`, `ck` are representatives of `H / P` and of `H / θ(P)`. -/
-theorem exists_base {J K : Type u} [Finite J] [Finite K] (H : Subgroup G) [Finite H] (y : G)
+/-- The base of `all:halves` in coordinates: with `ψ` from the complete mapping of `P`, the elements
+`(bj j * p) y (ck k * θ (ψ p))⁻¹` run once through `H y H`. -/
+theorem exists_base_formula {J K : Type u} [Finite J] [Finite K] (H : Subgroup G) [Finite H] (y : G)
     (P : Subgroup H) (hP : ∀ p : H, p ∈ P ↔ y⁻¹ * (p : G) * y ∈ H) (θ : P → H)
     (hθ : ∀ p : P, ((θ p : H) : G) = y⁻¹ * ((p : H) : G) * y) (hD : HasCompleteMapping P)
     (bj : J → H) (ck : K → H) (hb : Function.Bijective fun t : J × P => bj t.1 * (t.2 : H))
     (hc : Function.Bijective fun t : K × P => ck t.1 * θ t.2) :
-    ∃ β γ : J × K × P → H,
-      (∀ b : H, Nat.card {e // β e = b} = Nat.card K) ∧
-      (∀ c : H, Nat.card {e // γ e = c} = Nat.card J) ∧
-      Set.BijOn (fun e => (β e : G) * y * (γ e : G)⁻¹) Set.univ (cell H H y) := by
+    ∃ ψ : P → P, Function.Bijective ψ ∧
+      (∀ b : H, Nat.card {e : J × K × P // bj e.1 * (e.2.2 : H) = b} = Nat.card K) ∧
+      (∀ c : H, Nat.card {e : J × K × P // ck e.2.1 * θ (ψ e.2.2) = c} = Nat.card J) ∧
+      Set.BijOn (fun e : J × K × P =>
+        ((bj e.1 * (e.2.2 : H) : H) : G) * y * ((ck e.2.1 * θ (ψ e.2.2) : H) : G)⁻¹) Set.univ
+        (cell H H y) := by
   obtain ⟨f, hf, hfm⟩ := hD
   let ψ : P → P := fun p => (f p⁻¹)⁻¹
   have hψ : Function.Bijective ψ := (Equiv.inv P).bijective.comp (hf.comp (Equiv.inv P).bijective)
@@ -57,7 +58,10 @@ theorem exists_base {J K : Type u} [Finite J] [Finite K] (H : Subgroup G) [Finit
     apply Subtype.ext
     rw [Subgroup.coe_mul, hθ, hθ, hθ, Subgroup.coe_mul, Subgroup.coe_mul]
     group
-  refine ⟨β, γ, fun b => ?_, fun c => ?_, fun e _ => ?_, ?_, ?_⟩
+  refine ⟨ψ, hψ, ?_⟩
+  change (∀ b : H, Nat.card {e // β e = b} = Nat.card K) ∧ (∀ c : H, Nat.card {e // γ e = c} = Nat.card J) ∧
+    Set.BijOn (fun e => (β e : G) * y * (γ e : G)⁻¹) Set.univ (cell H H y)
+  refine ⟨fun b => ?_, fun c => ?_, fun e _ => ?_, ?_, ?_⟩
   · obtain ⟨⟨j, p⟩, h⟩ := hb.2 b
     have : ∀ e : J × K × P, β e = b ↔ e.1 = j ∧ e.2.2 = p := fun e => by
       constructor
@@ -145,6 +149,21 @@ theorem exists_base {J K : Type u} [Finite J] [Finite K] (H : Subgroup G) [Finit
     rw [hp, b', ← a]
     simp only [InvMemClass.coe_inv]
     group
+
+/-- The base of `all:halves`: representatives `b y c⁻¹` of the double coset `H y H`, each element once,
+in which every `b` of `H` occurs `|K|` times and every `c` occurs `|J|` times. Here `P = H ∩ y H y⁻¹`,
+`θ p = y⁻¹ p y`, and `bj`, `ck` are representatives of `H / P` and of `H / θ(P)`. -/
+theorem exists_base {J K : Type u} [Finite J] [Finite K] (H : Subgroup G) [Finite H] (y : G)
+    (P : Subgroup H) (hP : ∀ p : H, p ∈ P ↔ y⁻¹ * (p : G) * y ∈ H) (θ : P → H)
+    (hθ : ∀ p : P, ((θ p : H) : G) = y⁻¹ * ((p : H) : G) * y) (hD : HasCompleteMapping P)
+    (bj : J → H) (ck : K → H) (hb : Function.Bijective fun t : J × P => bj t.1 * (t.2 : H))
+    (hc : Function.Bijective fun t : K × P => ck t.1 * θ t.2) :
+    ∃ β γ : J × K × P → H,
+      (∀ b : H, Nat.card {e // β e = b} = Nat.card K) ∧
+      (∀ c : H, Nat.card {e // γ e = c} = Nat.card J) ∧
+      Set.BijOn (fun e => (β e : G) * y * (γ e : G)⁻¹) Set.univ (cell H H y) := by
+  obtain ⟨ψ, -, h1, h2, h3⟩ := exists_base_formula H y P hP θ hθ hD bj ck hb hc
+  exact ⟨_, _, h1, h2, h3⟩
 
 /-- **The full list of `all:halves`.** Let `x y = z`. Let `a i ∈ H` be such that the `a i x H` run once
 through the cosets in `H x H`, and likewise the `a i z H` in `H z H` (a simultaneous transversal; the

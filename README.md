@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: release candidate for version 1.0.0, not yet admitted.** AI readers have checked the proofs ([record](audit/README.md)); no independent human expert has examined them. [Read the paper (PDF)](paper/main.pdf).
+**Status: version 1.0.0 admitted 2026-12-31 (UTC).** Tag [`v1.0.0`](https://github.com/jeff-kline/generalized-hall-paige-all-groups/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25835284](https://doi.org/10.5281/zenodo.25835284), all versions [10.5281/zenodo.25835283](https://doi.org/10.5281/zenodo.25835283). AI readers have checked the proofs; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Review record](audit/README.md) · [Release record](ADMISSION.md)
 
 This is the third in a series of papers that proves the generalized Hall–Paige theorem. The first treated all sufficiently large groups, and the second every group without a sporadic composition factor. Here we treat the 26 sporadic simple groups, up to the Monster, and every group that has one of them as a composition factor. Many of the finite steps are checked by computer.
 
@@ -38,6 +38,10 @@ The programs take the published data as given. They check that lists have the st
 
 Work on a Lean 4 version is in progress on the [`lean` branch](https://github.com/jeff-kline/generalized-hall-paige-all-groups/tree/lean) and is not part of version 1.0.0. So far it covers some of the general lemmas, several of them only in special cases. It does not cover the main theorem or the construction for any sporadic group. The [status table](https://github.com/jeff-kline/generalized-hall-paige-all-groups/blob/lean/lean/STATUS.md) lists what is proved and what is assumed.
 
+## Citation
+
+Jeffery Kline, *A proof of the generalized Hall–Paige conjecture*, version 1.0.0, 2026, [doi:10.5281/zenodo.25835284](https://doi.org/10.5281/zenodo.25835284). All versions: [doi:10.5281/zenodo.25835283](https://doi.org/10.5281/zenodo.25835283). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
+
 ## License
 
-GPL-3.0-only. See [LICENSE](LICENSE).
+GPL-3.0-only; see [LICENSE](LICENSE). The paper itself (the `.tex` files and `main.pdf` in `paper/`) is also available under CC BY 4.0.

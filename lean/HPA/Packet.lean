@@ -16,7 +16,7 @@ designated triangles, and `C = 17 ^ l - 1` the number of copies left on a pair t
 eight points with `l = 1` six further copies are reserved, so `C = 10`). This file proves only the
 arithmetic: the multiplicities of the lemma are natural numbers, every designated pair is a spoke exactly
 once and a base at most once, and every pair receives `18 ^ l` in total. It does not construct any list,
-matching or translation. -/
+matching or translation. The allocation of parts to rows is in `HPA/PacketFill.lean`. -/
 
 @[expose] public section
 

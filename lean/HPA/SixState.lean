@@ -10,8 +10,8 @@ The model is that of `HPA/Rotations.lean`. The cells are a finite set `X` with t
 the second spoke) and `D` (cell on the base). On a finite pair a label is a cell and a trit difference, on a
 pair `(0, p)` a cell and a trit shift at the apex `0`. A triangle with input cell `x` and no apex has
 differences `u`, `v`, `v - u + κ x`; a triangle with apex `0` has apex shifts `a`, `a + c x` and a free base
-difference. The passage from these classes to group elements (common translation of the shifts) is not
-formalized.
+difference. The passage from these classes to group elements (common translation of the shifts) is in
+`HPA/LiftStates.lean` and `HPA/LiftSix.lean`.
 
 The points other than the apex are `0, 1, 2, 3` (`1, 2, 3, 4` in the paper). The six pairs are numbered
 `12, 34, 13, 14, 23, 24`; each is oriented upwards, by the faces and by the star alike. -/

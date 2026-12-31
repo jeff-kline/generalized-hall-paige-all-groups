@@ -11,7 +11,8 @@ public import Mathlib.Data.ZMod.Basic
 Three vertices have shift groups `H₁ H₂ H₃` and subgroups `L₁ L₂ L₃`; a seed `x * y = z` is fixed. The
 `L`-cells in `H_i g H_j` are the diagonal orbits of the seed stabilizer `P` on two coset spaces. If on
 every edge the point stabilizers at each end are constant of a common order `q` and meet trivially, and
-`P ⧸ J J'` (or its product with a cyclic group) on the edge `23` has a complete mapping, then there is a
+`P ⧸ J J'` (or its product with a cyclic group) on one edge has a complete mapping (`biset`: the edge `23`;
+`biset_any_edge`: any edge), then there is a
 list of product triples that meets every `L`-cell of each of the three `H`-orbits exactly once. -/
 
 @[expose] public section
@@ -885,6 +886,117 @@ theorem biset (H1 H2 H3 : Subgroup A) [Finite H1] [Finite H2] [Finite H3] (L1 : 
     edgeBij H1 H3 z L1 L3 (fun _ _ => rfl) (fun _ _ => rfl) ω1 ω3 b13⟩
   rw [← hxyz]
   group
+
+
+/-! ## Any edge -/
+
+/-- The stabilizer of the reversed edge with the inverse seed. -/
+def stabSwap (H H' : Subgroup A) (g : A) : stab H' H g⁻¹ ≃ stab H H' g := by
+  have key : ∀ a b : A, a * g⁻¹ * b⁻¹ = g⁻¹ ↔ b * g * a⁻¹ = g := by
+    intro a b
+    rw [← inv_inj, inv_inv]
+    simp only [mul_inv_rev, inv_inv, mul_assoc]
+  exact
+    { toFun := fun p => ⟨(p.1.2, p.1.1), (key _ _).1 p.2⟩
+      invFun := fun p => ⟨(p.1.2, p.1.1), (key _ _).2 p.2⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+
+theorem EdgeHyp.reverse {H H' : Subgroup A} {g : A} {L : Subgroup H} {L' : Subgroup H'} {q : ℕ}
+    (h : EdgeHyp H H' g L L' q) : EdgeHyp H' H g⁻¹ L' L q := by
+  refine ⟨fun p => h.constSnd (stabSwap H H' g p), fun p => h.constFst (stabSwap H H' g p), ?_, ?_,
+    fun p h1 h2 => ?_⟩
+  · rw [← h.cardSnd]
+    exact Nat.card_congr ((stabSwap H H' g).subtypeEquiv fun _ => Iff.rfl)
+  · rw [← h.cardFst]
+    exact Nat.card_congr ((stabSwap H H' g).subtypeEquiv fun _ => Iff.rfl)
+  · have := h.disj (stabSwap H H' g p) h2 h1
+    have e : stabSwap H H' g p = (stabSwap H H' g) 1 := this
+    exact (stabSwap H H' g).injective e
+
+theorem image_inv_lcell {H H' : Subgroup A} (L : Subgroup H) (L' : Subgroup H') (w : A) :
+    Inv.inv '' lcell L' L w = lcell L L' w⁻¹ := by
+  ext z
+  constructor
+  · rintro ⟨_, ⟨l, hl, l', hl', rfl⟩, rfl⟩
+    exact ⟨l'⁻¹, inv_mem hl', l⁻¹, inv_mem hl, by
+      simp only [mul_inv_rev, InvMemClass.coe_inv, mul_assoc]⟩
+  · rintro ⟨l, hl, l', hl', rfl⟩
+    refine ⟨_, ⟨l'⁻¹, inv_mem hl', l⁻¹, inv_mem hl, rfl⟩, ?_⟩
+    simp only [mul_inv_rev, InvMemClass.coe_inv, inv_inv, mul_assoc]
+
+/-- A list of cells of the reversed edge, inverted, is a list of cells of the edge. -/
+theorem bijOn_lcells_reverse {H H' : Subgroup A} (L : Subgroup H) (L' : Subgroup H') (g : A)
+    {R : Type*} (w : R → A)
+    (h : Set.BijOn (fun r => lcell L' L (w r)) Set.univ (lcells L' L g⁻¹)) :
+    Set.BijOn (fun r => lcell L L' (w r)⁻¹) Set.univ (lcells L L' g) := by
+  have inj : Function.Injective (Set.image (Inv.inv : A → A)) := inv_injective.image_injective
+  have val : ∀ r, lcell L L' (w r)⁻¹ = Inv.inv '' lcell L' L (w r) := fun r =>
+    (image_inv_lcell L L' _).symm
+  have word : ∀ (a : H) (b : H'), ((b : A) * g⁻¹ * (a : A)⁻¹)⁻¹ = (a : A) * g * (b : A)⁻¹ :=
+    fun a b => by group
+  refine ⟨fun r _ => ?_, fun r _ r' _ e => h.injOn trivial trivial (inj ?_), ?_⟩
+  · obtain ⟨b, a, e⟩ := h.mapsTo (Set.mem_univ r)
+    refine ⟨a, b, ?_⟩
+    change lcell L L' (w r)⁻¹ = _
+    change lcell L' L (w r) = _ at e
+    rw [val, e, image_inv_lcell, word]
+  · simpa only [val] using e
+  · rintro C ⟨a, b, rfl⟩
+    obtain ⟨r, -, e⟩ := h.surjOn (show lcell L' L ((b : A) * g⁻¹ * (a : A)⁻¹) ∈ lcells L' L g⁻¹ from
+      ⟨b, a, rfl⟩)
+    refine ⟨r, trivial, ?_⟩
+    change lcell L L' (w r)⁻¹ = _
+    change lcell L' L (w r) = _ at e
+    rw [val, e, image_inv_lcell, word]
+
+/-- **`all:biset` with the complete mapping on any one edge.** As `biset`, with `D` or `D × C_m` of any of
+the three edges. -/
+theorem biset_any_edge (H1 H2 H3 : Subgroup A) [Finite H1] [Finite H2] [Finite H3] (L1 : Subgroup H1)
+    (L2 : Subgroup H2) (L3 : Subgroup H3) (x y z : A) (hxyz : x * y = z) (h l s q m : ℕ)
+    (h1 : Nat.card H1 = h) (h2 : Nat.card H2 = h) (h3 : Nat.card H3 = h) (l1 : Nat.card L1 = l)
+    (l2 : Nat.card L2 = l) (l3 : Nat.card L3 = l) (s12 : Nat.card (stab H1 H2 x) = s)
+    (s13 : Nat.card (stab H1 H3 z) = s) (s23 : Nat.card (stab H2 H3 y) = s)
+    (e12 : EdgeHyp H1 H2 x L1 L2 q) (e13 : EdgeHyp H1 H3 z L1 L3 q) (e23 : EdgeHyp H2 H3 y L2 L3 q)
+    (hm : m * (l * s) = h * q)
+    (hD : (HasCompleteMapping (DGroup H1 H2 x L1 L2) ∨
+        HasCompleteMapping (DGroup H1 H2 x L1 L2 × Multiplicative (ZMod m))) ∨
+      (HasCompleteMapping (DGroup H1 H3 z L1 L3) ∨
+        HasCompleteMapping (DGroup H1 H3 z L1 L3 × Multiplicative (ZMod m))) ∨
+      (HasCompleteMapping (DGroup H2 H3 y L2 L3) ∨
+        HasCompleteMapping (DGroup H2 H3 y L2 L3 × Multiplicative (ZMod m)))) :
+    ∃ (R : Type u) (_ : Finite R) (a : R → H1) (b : R → H2) (c : R → H3),
+      (∀ r, ((a r : A) * x * (b r : A)⁻¹) * ((b r : A) * y * (c r : A)⁻¹) =
+        (a r : A) * z * (c r : A)⁻¹) ∧
+      Set.BijOn (fun r => lcell L1 L2 ((a r : A) * x * (b r : A)⁻¹)) Set.univ (lcells L1 L2 x) ∧
+      Set.BijOn (fun r => lcell L2 L3 ((b r : A) * y * (c r : A)⁻¹)) Set.univ (lcells L2 L3 y) ∧
+      Set.BijOn (fun r => lcell L1 L3 ((a r : A) * z * (c r : A)⁻¹)) Set.univ (lcells L1 L3 z) := by
+  have card : ∀ (H H' : Subgroup A) (g : A), Nat.card (stab H' H g⁻¹) = Nat.card (stab H H' g) :=
+    fun H H' g => Nat.card_congr (stabSwap H H' g)
+  have word : ∀ u g v : A, (u * g⁻¹ * v⁻¹)⁻¹ = v * g * u⁻¹ := fun u g v => by group
+  have prod : ∀ a b c : A, (a * x * b⁻¹) * (b * y * c⁻¹) = a * z * c⁻¹ := fun a b c => by
+    rw [← hxyz]
+    group
+  rcases hD with hD | hD | hD
+  · have seed : z⁻¹ * x = y⁻¹ := by
+      rw [← hxyz]
+      group
+    obtain ⟨R, hR, a, b, c, -, b12, b23, b13⟩ := biset H3 H1 H2 L3 L1 L2 z⁻¹ x y⁻¹ seed h l s q m
+      h3 h1 h2 l3 l1 l2 ((card H1 H3 z).trans s13) ((card H2 H3 y).trans s23) s12 e13.reverse
+      e23.reverse e12 hm hD
+    have b13' := bijOn_lcells_reverse L2 L3 y (fun r => (a r : A) * y⁻¹ * (c r : A)⁻¹) b13
+    have b12' := bijOn_lcells_reverse L1 L3 z (fun r => (a r : A) * z⁻¹ * (b r : A)⁻¹) b12
+    simp only [word] at b13' b12'
+    exact ⟨R, hR, b, c, a, fun r => prod _ _ _, b23, b13', b12'⟩
+  · have seed : x⁻¹ * z = y := by
+      rw [← hxyz, inv_mul_cancel_left]
+    obtain ⟨R, hR, a, b, c, -, b12, b23, b13⟩ := biset H2 H1 H3 L2 L1 L3 x⁻¹ z y seed h l s q m
+      h2 h1 h3 l2 l1 l3 ((card H1 H2 x).trans s12) s23 s13 e12.reverse e23 e13 hm hD
+    have b12' := bijOn_lcells_reverse L1 L2 x (fun r => (a r : A) * x⁻¹ * (b r : A)⁻¹) b12
+    simp only [word] at b12'
+    exact ⟨R, hR, b, a, c, fun r => prod _ _ _, b12', b13, b23⟩
+  · exact biset H1 H2 H3 L1 L2 L3 x y z hxyz h l s q m h1 h2 h3 l1 l2 l3 s12 s13 s23 e12 e13 e23
+      hm hD
 
 end Biset
 

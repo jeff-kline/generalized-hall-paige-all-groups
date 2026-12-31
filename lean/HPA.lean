@@ -17,3 +17,9 @@ public import HPA.Exchange
 public import HPA.Halves
 public import HPA.Arrows
 public import HPA.Affine
+public import HPA.Lift
+public import HPA.LiftStates
+public import HPA.LiftSix
+public import HPA.HalvesFill
+public import HPA.PacketFill
+public import HPA.DivisionHP

@@ -20,12 +20,13 @@ At the time of the download the ATLAS mirror at Queen Mary, University of London
 
 **A fault found on Linux and repaired.** The first run on Linux ([52968953967](https://github.com/jeff-kline/generalized-hall-paige-all-groups/actions/runs/52968953967), Ubuntu 24.04) downloaded all 71 files and passed two cases, then stopped in the check for HN. Four certificates named orbits by their position in a list sorted by size alone, and the C++ libraries of macOS and Linux put orbits of equal size in different orders. The programs now keep equal sizes in a fixed order, and three of the four certificates are renumbered to match; the fourth needed no change. The lists are otherwise the same, and the programs check every row again. The old certificates fail on macOS at the same row once the order is fixed, which confirms the cause.
 
-| Run of the repaired programs on 31 December 2026, macOS | Result |
+| Run of the repaired programs on 31 December 2026 | Result |
 |---|---|
-| Apple clang 21 with its own C++ library | 8 of 8 cases pass |
-| GCC 16 with the GNU C++ library, the one used on Linux | 8 of 8 cases pass |
+| macOS, Apple clang 21 with its own C++ library | 8 of 8 cases pass |
+| macOS, GCC 16 with the GNU C++ library | 8 of 8 cases pass |
+| Linux, Ubuntu 24.04, clang 18 with the GNU C++ library, after downloading the published files ([run 52971498239](https://github.com/jeff-kline/generalized-hall-paige-all-groups/actions/runs/52971498239)) | 8 of 8 cases pass |
 
-In both runs the output contains every line of the recorded output, apart from times. All these runs use the same programs, so they test the package and not the design of the programs.
+In the two runs on macOS the output contains every line of the recorded output, apart from times. All these runs use the same programs, so they test the package and not the design of the programs.
 
 ## Programs that check the sizes
 
@@ -47,4 +48,6 @@ No program checks the arguments that use the lists.
 
 `make paper` replaces `paper/main.pdf` with a rebuilt copy. It runs pdfLaTeX three times and fails if the last log reports an undefined reference, an overfull box or a request to run LaTeX again. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts).
 
-SHA-256 of `paper/main.pdf`: `500b516edbe759b300f0426a6c4ea210d87541abeb66b0b9122c92d30cf36b3f`
+SHA-256 of `paper/main.pdf`: `1e530e68bb844e52e7e1746299ea012f38d25a5d6b8898f0a205d08485c5535a`
+
+This living PDF differs from the tagged one of version 1.0.0 only in its title block, which now shows the DOI, in the first paragraph of the introduction, which was reworded for clarity, and in its section "Release history". The tagged PDF has SHA-256 `500b516edbe759b300f0426a6c4ea210d87541abeb66b0b9122c92d30cf36b3f`, and `make paper` on the Zenodo archive reproduces it.

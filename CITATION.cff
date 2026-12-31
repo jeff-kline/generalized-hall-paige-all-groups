@@ -1,8 +1,17 @@
 cff-version: 1.2.0
-message: "Release candidate; not yet released. Please do not cite."
+message: "Please cite this work using the version information below."
 title: "A proof of the generalized Hall–Paige conjecture"
 type: software
 version: "1.0.0"
+date-released: 2026-12-31
+doi: "10.5281/zenodo.25835284"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25835284"
+    description: "Version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25835283"
+    description: "All versions"
 repository-code: "https://github.com/jeff-kline/generalized-hall-paige-all-groups"
 authors:
   - family-names: Kline

@@ -47,4 +47,4 @@ No program checks the arguments that use the lists.
 
 `make paper` replaces `paper/main.pdf` with a rebuilt copy. It runs pdfLaTeX three times and fails if the last log reports an undefined reference, an overfull box or a request to run LaTeX again. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts).
 
-SHA-256 of `paper/main.pdf`: `1c32a0efbe629627637e6a65539812193ae478e367ff40e7469bc8054f870a99`
+SHA-256 of `paper/main.pdf`: `500b516edbe759b300f0426a6c4ea210d87541abeb66b0b9122c92d30cf36b3f`

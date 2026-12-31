@@ -18,4 +18,4 @@ Reviews by AI systems, filed as they return. They are not independent expert pee
 
 Each of the 26 groups is covered by one of the first nine reviews and again by paper-text.md. No review reran the programs or checked the published group data at its source.
 
-After these reviews two passages in the proof of the six-state lemma were made more explicit, because the work on a Lean version showed that they could be misread, and the abstract was cut to its second paragraph. No statement or argument changed.
+After these reviews two passages in the proof of the six-state lemma and two in the proof of the lemma on two halves were made more explicit, because the work on a Lean version showed that they could be misread, and the abstract was cut to its second paragraph. No statement or argument changed.

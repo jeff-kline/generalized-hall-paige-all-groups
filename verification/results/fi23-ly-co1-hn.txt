@@ -1,0 +1,78 @@
+BEGIN fi23-ly-co1-hn
+Verified 10 external inputs
+Ly / 3.McL.2
+r 15400 s 349920 2-part 32 common 90
+r 534600 s 10080 2-part 32 common 38985
+r 1871100 s 2880 2-part 64 common 366255
+r 7185024 s 750 2-part 2 common 5373398
+Co1 / 2^{1+8}_+.O8^+(2)
+r 270 s 330301440 2-part 1048576 common 1
+r 12600 s 7077888 2-part 262144 common 412
+r 34560 s 2580480 2-part 8192 common 1080
+r 60480 s 1474560 2-part 32768 common 972
+r 491520 s 181440 2-part 64 common 6912
+r 573440 s 155520 2-part 128 common 20272
+r 2419200 s 36864 2-part 4096 common 62488
+r 4838400 s 18432 2-part 2048 common 547200
+r 12386304 s 7200 2-part 32 common 3524288
+r 25804800 s 3456 2-part 128 common 14147536
+Co1 / 3.Suz.2
+r 5346 s 503193600 2-part 8192 common 418
+r 22880 s 117573120 2-part 512 common 280
+r 405405 s 6635520 2-part 16384 common 111600
+r 1111968 s 2419200 2-part 512 common 798520
+Co1 / 3.Suz leq 3.Suz.2
+r 1 s 1345036492800 2-part 8192 common 0
+r 5346 s 251596800 2-part 4096 common 2
+r 5346 s 251596800 2-part 4096 common 416
+r 45760 s 29393280 2-part 128 common 560
+r 405405 s 3317760 2-part 8192 common 75888
+r 405405 s 3317760 2-part 8192 common 35712
+r 2223936 s 604800 2-part 128 common 1597040
+all products on 2,3 supported
+all products on 5,6 supported
+HN / 2.HS.2
+r 1408 s 126000 2-part 16 common 53
+r 2200 s 80640 2-part 256 common 106
+r 5775 s 30720 2-part 2048 common 30
+r 35200 s 5040 2-part 16 common 1856
+r 123200 s 1440 2-part 32 common 9516
+r 277200 s 640 2-part 128 common 48960
+r 354816 s 500 2-part 4 common 81684
+r 739200 s 240 2-part 16 common 354576
+Building fi23.cpp
+order 64561751654400 levels 0.3510 1.2816 2.567 3.120 4.24 5.4
+even auxiliary orbit via order 4
+Fi23 action, H=129123503308800 commuting P=36787322880 D=9196830720 noncommuting P=4585351680
+Commuting triangle, two-element center and elementary order-nine subgroup on 3510 with all nonidentity elements fixed-point-free OK
+Building coco.cpp
+axis trial 5 01
+Co1 axis normality, inversion, commuting orbit and connected paired orbital: 22880
+Noncommuting witness with at least 405407 conjugate axes under H
+Building hncheck.cpp
+HN partitions and orders verified
+m3 2178 seed products OK
+m3 3000 labels in 6 parts, 36 lists verified
+m10 9892 seed products OK
+m10 53100 labels in 2 parts, 4 lists verified
+m12 1099 seed products OK
+m12 7800 labels in 6 parts, 36 lists verified
+in12 200 labels in 2 parts, 4 lists verified
+m60 306 seed products OK
+in60 600 labels in 6 parts, 36 lists verified
+m60b4 1980 labels in 3 parts, 9 lists verified
+m360 21 seed products OK
+m360b4 321 labels in 3 parts, 9 lists verified
+m360b2 18 labels in 3 parts, 9 lists verified
+m2 391849 seed products OK
+m2 22172 labels in 2 parts, 4 lists verified
+index 2626 x 2626
+u1 346632 seed products OK
+u1 2626 labels in 1 parts, 1 lists verified
+u2 57200 seed products OK
+u2 572 labels in 2 parts, 4 lists verified
+u4 8680 seed products OK
+u4 124 labels in 2 parts, 4 lists verified
+res 87059 seed products OK
+res 330805 labels in 1 parts, 1 lists verified
+PASS fi23-ly-co1-hn

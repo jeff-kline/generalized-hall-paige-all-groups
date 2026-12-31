@@ -1,0 +1,6 @@
+BEGIN m
+Verified 1 external inputs
+Monster ranks and ordinary cell arithmetic passed
+Local counts passed. Triangle bound 2048*k^3=27291749673888067548997576818688 > N^3=19999411667524878471000000000000
+Layer products passed with doubling cycles {24=>30, 12=>3, 4=>2, 6=>1, 3=>1}
+PASS m

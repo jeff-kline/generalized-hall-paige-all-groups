@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Manual runs only. "checks" needs nothing outside the repository.
-# "programs" first downloads the 71 published input files and checks their digests.
+# "programs" runs each case by itself, after downloading its published input files and checking their digests.
 name: checks
 on:
   workflow_dispatch:
@@ -20,11 +20,19 @@ jobs:
       - run: make verify
   programs:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        case: [first14, on-fi22-co2, fi23-ly-co1-hn, fi24, j4, th, b, m]
+    defaults:
+      run:
+        working-directory: verification
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - run: clang++ --version && ruby --version
-      - run: make inputs
-      - run: make programs
+      - run: ruby inputs.rb fetch ${{ matrix.case }}
+      - run: sh run.sh ${{ matrix.case }}

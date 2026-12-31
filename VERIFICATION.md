@@ -18,7 +18,14 @@ The proof assumes the classification of finite simple groups, the second paper o
 
 At the time of the download the ATLAS mirror at Queen Mary, University of London did not complete secure connections. The download step tries the primary server first and the mirror second.
 
-The same programs were used in both runs, so the second run tests the package and not the design of the programs.
+**A fault found on Linux and repaired.** The first run on Linux ([52968953967](https://github.com/jeff-kline/generalized-hall-paige-all-groups/actions/runs/52968953967), Ubuntu 24.04) downloaded all 71 files and passed two cases, then stopped in the check for HN. Four certificates named orbits by their position in a list sorted by size alone, and the C++ libraries of macOS and Linux put orbits of equal size in different orders. The programs now keep equal sizes in a fixed order, and three of the four certificates are renumbered to match; the fourth needed no change. The lists are otherwise the same, and the programs check every row again. The old certificates fail on macOS at the same row once the order is fixed, which confirms the cause.
+
+| Run of the repaired programs on 31 December 2026, macOS | Result |
+|---|---|
+| Apple clang 21 with its own C++ library | 8 of 8 cases pass |
+| GCC 16 with the GNU C++ library, the one used on Linux | 8 of 8 cases pass |
+
+In both runs the output contains every line of the recorded output, apart from times. All these runs use the same programs, so they test the package and not the design of the programs.
 
 ## Programs that check the sizes
 

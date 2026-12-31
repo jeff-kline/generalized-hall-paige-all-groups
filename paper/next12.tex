@@ -305,3 +305,111 @@ in \texttt{cfast.h}, give common image dimension within each row,
 projection dimensions at most six and pure dimensions at most
 four. Apply Lemma~\ref{all:aff} with $n=10$.
 \end{proof}
+
+\subsection{The Fischer group of degree 31671}
+
+\begin{lemma}\label{all:biset}
+Fix a product seed. Use vertex groups $H_i$ of order $h$ and
+subgroups $L_i$ of order $l$. For each edge suppose the seed
+stabilizer $P$ in $H_i\times H_j$ has order $s$. Let it act on
+$L_i\backslash H_i$ and $L_j\backslash H_j$ on the right.
+Suppose point stabilizers at each end are constant, say $J_i,J_j$
+of order $q$, with trivial intersection. These groups can depend
+on the edge. Put $m=hq/(ls)$, $D=P/(J_iJ_j)$, $b=s/q^2$.
+If on one edge $D$ or $D\times C_m$ admits a complete mapping,
+there is a full list of free $L$-cells in the three $H$-orbits.
+\end{lemma}
+\begin{proof}
+Cells correspond to diagonal $P$-orbits of the two right sets.
+Their stabilizers in the small groups conjugate into
+$J_i\cap J_j$, so they are free. Each end has $m$ constituents
+isomorphic to $P/J_i$ or $P/J_j$, with effective states in $D$
+after collapsing classes of size $q$. For fixed constituents
+the cells are indexed by the difference $uv^{-1}$ of effective
+states. This invariant takes all $b$ values, the exact orbit
+count by freeness.
+
+Take the specified edge to be 23. Select a simultaneous transversal
+at vertex 1 of the two constituent partitions by bipartite matching.
+For each selected state the cells on 12 and 13 are indexed by the
+effective states, including constituent, at 2 and 3.
+
+Represent the cells on 23 by a list of pairs of effective states
+$(i,u),(j,v)$ regular of degree $m$ on both sides. If $D$ admits
+a complete mapping take $u,v,uv^{-1}$ bijective at each $i,j$.
+Otherwise take both states and $(i-j,uv^{-1})$ bijective and
+translate $i,j$ together in $C_m$ in all ways. In either case
+each $i,j,uv^{-1}$ occurs once. At 2 and 3 lift by simultaneous
+transversals of the two effective partitions of class size $q$.
+This preserves cells on 23 while transferring degrees to the
+effective states for 12 and 13. Split the resulting regular
+bipartite multigraph into $m$ perfect matchings and assign one
+to each transversal state at 1. Lift states to vertex changes.
+\end{proof}
+
+\begin{proposition}\label{all:fi23}
+For $S=Fi_{23}$, $F_4(S),F_6(S)$ and $\mathcal R(S)$ hold.
+\end{proposition}
+\begin{proof}
+Use the degree-31671 action and maximal program 1.
+The program \texttt{fi23} checks transitivity and a central
+involution $a$ in the subgroup with subdegrees $1,3510,28160$.
+The image on 3510 letters reaches $\abs{Fi_{22}}$ by the
+transversal test, so with $a$ the subgroup is the full stabilizer
+$H=2.Fi_{22}$ of order 129123503308800. A near conjugate is
+distinct and commutes with $a$, while a far conjugate has product
+of order three with $a$. Thus $H=C_S(a)$. A commuting triangle
+exists by the fixed point test and a far triangle in $S_3$.
+In this and subsequent actions of point stabilizers, three points
+in the indicated relations give a seed by $g_i^{-1}g_j$ for
+transports $g_i$ from the reference point. Each subdegree $r$
+contributes $r\abs H$ elements.
+
+For far $b$ put $w=ab$ and $P=C_S(a,b)=H\cap wHw^{-1}$ of
+order 4585351680. Choose representatives $h_i$ of $H/P$ with
+$h_{i^*}=h_i a$ since $a$ centralizes $P$ and is outside it.
+The expressions $h_i p w h_j^{-1}$ are unique by the intersection
+formula and $[P,w]=1$. Inputs $(i,j,p),(j,k,q)$ give
+$(i^*,k^*,pq)$ since $w^2=awa$. Latin variation of the indices
+gives full lists for label group $P$. Use the admitted groups
+$H,P$ directly for four and six. Both have orders divisible by
+twelve.
+
+For the inverse-closed near part use Lemma~\ref{all:biset}
+with $L=\langle a\rangle$. Here $s=36787322880$ and the two
+kernels of order two are the distinct central involutions in
+the two-point stabilizer. Both $m=3510$ and $b=s/4$ are even,
+so $D\times C_m$ admits a complete mapping by Hall--Paige.
+Use Lemma~\ref{all:four} with $J=H$.
+In $H/L$ the permutations in \texttt{free9.cert} strip down the
+same chain and generate an elementary abelian group of order nine
+acting freely on the near targets. Its preimage $U$ is a direct
+product of $L$ with a Sylow three-subgroup by centrality.
+Every conjugate meets the near stabilizer exactly in $L$.
+With $U$ in place of $L$ the kernels are unchanged and $m=390$.
+Thus there is a list of free $U$-cells for residual use.
+
+There is no outer grade or central kernel. With any far or inside
+position the order supplies six. Otherwise, for even $K$ use
+multiplicity three on $K$ and take the cell lists along the
+permuted paths. Each fixed pair, quotient and tuple of cells occurs
+three times. Apply Lemma~\ref{all:divide} with ternary dimension
+$2d$ in the vertex's own coordinates, filling unused coordinates
+by Latin squares. For $K=1$ at five use all ten triples similarly.
+
+For $K=1$ at eight use the 24 triples of \texttt{tri.rows} and
+the two tetrahedra. Each cross pair gets three sums. Each internal
+pair gets two on ordinary occurrences and the remaining sum shared
+between its faces, per cell. Choose internal forms first, with
+only two face constraints since each ordinary triple has just
+one internal pair. Cross forms have at most three constraints.
+For bits inside a tetrahedron use identical seeds in increasing
+directions on all faces. Join face rows along equal pair cells.
+Each component has the same count $r$ on each face by the list
+bijections, hence $6r$ edges. Across 12 the first two faces match
+row for row and across 34 the other two match likewise. Thus
+the seed parity constants cancel in pairs. Assign opposite bit
+differences on each edge satisfying the row equations by parity
+correction. Both common bit translates times the independent
+ternary fillings exhaust the assigned halves of the thirds.
+\end{proof}

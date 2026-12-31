@@ -48,6 +48,6 @@ No program checks the arguments that use the lists.
 
 `make paper` replaces `paper/main.pdf` with a rebuilt copy. It runs pdfLaTeX three times and fails if the last log reports an undefined reference, an overfull box or a request to run LaTeX again. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts).
 
-SHA-256 of `paper/main.pdf`: `1e530e68bb844e52e7e1746299ea012f38d25a5d6b8898f0a205d08485c5535a`
+SHA-256 of `paper/main.pdf`: `14c6b1450be4718ab1020d2e3d2d42b8e368e65f601406bc5ede545588fca7f0`
 
-This living PDF differs from the tagged one of version 1.0.0 only in its title block, which now shows the DOI, in the first paragraph of the introduction, which was reworded for clarity, and in its section "Release history". The tagged PDF has SHA-256 `500b516edbe759b300f0426a6c4ea210d87541abeb66b0b9122c92d30cf36b3f`, and `make paper` on the Zenodo archive reproduces it.
+This living PDF differs from the tagged one of version 1.0.0 only in its title block, which now shows the DOI, in the first paragraph of the introduction, which was reworded for clarity, in the bibliography, where links to the Hexagon pages of the two earlier papers were added, and in its section "Release history". The tagged PDF has SHA-256 `500b516edbe759b300f0426a6c4ea210d87541abeb66b0b9122c92d30cf36b3f`, and `make paper` on the Zenodo archive reproduces it.

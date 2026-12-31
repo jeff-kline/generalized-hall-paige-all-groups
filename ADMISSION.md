@@ -20,6 +20,7 @@
 - The Zenodo file `jeff-kline/generalized-hall-paige-all-groups-v1.1.0.zip` (48589716 bytes, MD5 43ed41758d4359f2e61958745d9acb9b, SHA-256 894025e42f1f0bc8a5f55dfcad4bd3c4490d102d9ea4c7c10e6d97e63718bea7) is byte-identical to the GitHub `zipball/v1.1.0`, downloaded after the release.
 - All eight program cases, `make verify` and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one. The published input files were local copies with the recorded digests. The Lean files were not rebuilt from the archive; the GitHub run built the same files.
 - Site entry: [updated for version 1.1.0](https://jeff-kline.github.io/#project-generalized-hall-paige-all-groups) on 31 December 2026 (UTC), site commit 951f801, with the author's approval.
+- Hexagon deposit: [hexagon:2612.13341v2](https://hexagonmath.org/abs/2612.13341), submitted by the author on 31 December 2026 at 21:38 UTC as a new version of the deposit of version 1.0.0, and found listed at 21:53 UTC, CC BY 4.0, with the same subjects and MSC codes. Hexagon compiled it from the five `.tex` files in `paper/` at commit 084af36, unchanged. Hexagon's source download is byte-identical to the upload, and its text is identical to the living PDF apart from Hexagon's identifier stamp.
 
 ## Version 1.0.0
 

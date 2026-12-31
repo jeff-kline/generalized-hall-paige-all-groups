@@ -11,3 +11,5 @@ public import HPA.AddType
 public import HPA.Biset
 public import HPA.Rotations
 public import HPA.Packet
+public import HPA.FourCell
+public import HPA.SixState

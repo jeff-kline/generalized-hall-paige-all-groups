@@ -19,7 +19,9 @@ cell on the base). Labels are classes: on a finite pair a cell and a trit differ
 `(∞, p)` a cell and a trit shift `a` at `∞`. On a finite triangle with input cell `x` the differences are
 `d₁`, `d₂` and `d₂ - d₁ + κ x`; on a triangle through `∞` the second spoke has shift `a + c x` and the base
 difference is free. The passage from these classes to group elements (common translation of the shifts) is
-not formalized. -/
+not formalized.
+
+`eight_points` is the first alternative of the lemma, `eight_points_split` the second (red and blue). -/
 
 @[expose] public section
 
@@ -349,6 +351,108 @@ theorem eight_points {X : Type u} [Finite X] (F D : Equiv.Perm X) (red : X → B
           exact inc _ x (τ x + 1) 0 fun j => by simpa [hc] using base x j
         · rw [e]
           exact inc 2 x (τ x + 2) _ (second x hc)
+
+/-- **Eight points, red and blue.** The cells split into red cells `R` and blue cells `B`. There are full
+lists of types red-red-red (`Fr`, `Dr`), blue-blue-blue (`Fb`, `Db`) and red-blue-red (input `x : R`,
+spokes `x` and `G x`, base `E x`; `c x` is the trit transport between its spokes). Then there are
+* red finite triangles with two difference copies (`d₁ ≠ 0`, `d₂ = -d₁`),
+* blue finite triangles with three (`d₂ = -d₁`),
+* triangles through `∞` from the mixed list, one for each role, translate and input cell, with apex shift
+  equal to the role and base difference `d r x`,
+
+such that the finite pairs receive every (role, translate, cell, difference) exactly once, and the pairs
+`(∞, p)` receive every (point, cell, shift) exactly once.
+
+This is the second alternative of `all:circle` at eight points. That red and blue are inverse-closed is
+not used by this label model. At five points the split case is `SixState.five_points` applied to the cells
+`R ⊕ B`. -/
+theorem eight_points_split {R B : Type u} [Finite R] [Finite B] (Fr Dr : Equiv.Perm R)
+    (Fb Db : Equiv.Perm B) (G : R ≃ B) (E : Equiv.Perm R) (κr : R → ZMod 3) (κb : B → ZMod 3)
+    (c : R → ZMod 3) :
+    ∃ d : Fin 3 → R → ZMod 3,
+      Function.Bijective (Sum.elim
+        (fun t : (ZMod 7 × R × {e : ZMod 3 // e ≠ 0}) × Fin 3 =>
+          (t.2, t.1.1, (Sum.inl (![t.1.2.1, Fr t.1.2.1, Dr t.1.2.1] t.2) : R ⊕ B),
+            ![t.1.2.2.1, -t.1.2.2.1, -t.1.2.2.1 - t.1.2.2.1 + κr t.1.2.1] t.2))
+        (Sum.elim
+          (fun t : (ZMod 7 × B × ZMod 3) × Fin 3 =>
+            (t.2, t.1.1, Sum.inr (![t.1.2.1, Fb t.1.2.1, Db t.1.2.1] t.2),
+              ![t.1.2.2, -t.1.2.2, -t.1.2.2 - t.1.2.2 + κb t.1.2.1] t.2))
+          (fun s : Fin 3 × ZMod 7 × R => (s.1, s.2.1, Sum.inl (E s.2.2), d s.1 s.2.2)))) ∧
+      Function.Bijective (fun t : (Fin 3 × ZMod 7 × R) × Bool =>
+        if t.2 then (head t.1.1 t.1.2.1, (Sum.inr (G t.1.2.2) : R ⊕ B),
+          ZMod.finEquiv 3 t.1.1 + c t.1.2.2)
+        else (tail t.1.1 t.1.2.1, Sum.inl t.1.2.2, ZMod.finEquiv 3 t.1.1)) := by
+  have := Fintype.ofFinite R
+  have := Fintype.ofFinite B
+  -- the difference that the red copies miss
+  let m : Fin 3 → R → ZMod 3 := fun r y => ![0, 0, κr (Dr.symm y)] r
+  refine ⟨fun r x => m r (E x), ?_, ?_⟩
+  · rw [Nat.bijective_iff_surjective_and_card]
+    have neg : ∀ k : ZMod 3, -k - k = k := by decide
+    refine ⟨?_, ?_⟩
+    · rintro ⟨r, j, y | y, t⟩
+      · have inf : t = m r y → ∃ z, Sum.elim
+            (fun t : (ZMod 7 × R × {e : ZMod 3 // e ≠ 0}) × Fin 3 =>
+              (t.2, t.1.1, (Sum.inl (![t.1.2.1, Fr t.1.2.1, Dr t.1.2.1] t.2) : R ⊕ B),
+                ![t.1.2.2.1, -t.1.2.2.1, -t.1.2.2.1 - t.1.2.2.1 + κr t.1.2.1] t.2))
+            (Sum.elim
+              (fun t : (ZMod 7 × B × ZMod 3) × Fin 3 =>
+                (t.2, t.1.1, Sum.inr (![t.1.2.1, Fb t.1.2.1, Db t.1.2.1] t.2),
+                  ![t.1.2.2, -t.1.2.2, -t.1.2.2 - t.1.2.2 + κb t.1.2.1] t.2))
+              (fun s : Fin 3 × ZMod 7 × R => (s.1, s.2.1, Sum.inl (E s.2.2), m s.1 (E s.2.2)))) z =
+              (r, j, Sum.inl y, t) := by
+          rintro rfl
+          refine ⟨Sum.inr (Sum.inr (r, j, E.symm y)), ?_⟩
+          simp only [Sum.elim_inr, E.apply_symm_apply]
+        fin_cases r
+        · by_cases h : t = 0
+          · exact inf h
+          · exact ⟨Sum.inl ((j, y, ⟨t, h⟩), 0), rfl⟩
+        · by_cases h : t = 0
+          · exact inf h
+          · refine ⟨Sum.inl ((j, Fr.symm y, ⟨-t, neg_ne_zero.2 h⟩), 1), ?_⟩
+            exact Prod.ext rfl (Prod.ext rfl (Prod.ext
+              (congrArg Sum.inl (Fr.apply_symm_apply y)) (neg_neg t)))
+        · by_cases h : t = κr (Dr.symm y)
+          · exact inf h
+          · refine ⟨Sum.inl ((j, Dr.symm y, ⟨t - κr (Dr.symm y), sub_ne_zero.2 h⟩), 2), ?_⟩
+            refine Prod.ext rfl (Prod.ext rfl (Prod.ext
+              (congrArg Sum.inl (Dr.apply_symm_apply y)) ?_))
+            change -(t - κr (Dr.symm y)) - (t - κr (Dr.symm y)) + κr (Dr.symm y) = t
+            rw [neg, sub_add_cancel]
+      · fin_cases r
+        · exact ⟨Sum.inr (Sum.inl ((j, y, t), 0)), rfl⟩
+        · refine ⟨Sum.inr (Sum.inl ((j, Fb.symm y, -t), 1)), ?_⟩
+          exact Prod.ext rfl (Prod.ext rfl (Prod.ext
+            (congrArg Sum.inr (Fb.apply_symm_apply y)) (neg_neg t)))
+        · refine ⟨Sum.inr (Sum.inl ((j, Db.symm y, t - κb (Db.symm y)), 2)), ?_⟩
+          refine Prod.ext rfl (Prod.ext rfl (Prod.ext
+            (congrArg Sum.inr (Db.apply_symm_apply y)) ?_))
+          change -(t - κb (Db.symm y)) - (t - κb (Db.symm y)) + κb (Db.symm y) = t
+          rw [neg, sub_add_cancel]
+    · have two : Nat.card {e : ZMod 3 // e ≠ 0} = 2 := by
+        rw [Nat.card_eq_fintype_card]
+        rfl
+      have hRB : Nat.card B = Nat.card R := Nat.card_congr G.symm
+      simp only [Nat.card_sum, Nat.card_prod, Nat.card_fin, Nat.card_zmod, two, hRB]
+      ring
+  · rw [Nat.bijective_iff_surjective_and_card]
+    have cast : ∀ t : ZMod 3, ZMod.finEquiv 3 ((ZMod.finEquiv 3).symm t) = t :=
+      (ZMod.finEquiv 3).apply_symm_apply
+    refine ⟨?_, ?_⟩
+    · rintro ⟨p, y | y, t⟩
+      · obtain ⟨j, hj⟩ := (bijective_ends ((ZMod.finEquiv 3).symm t)).1.2 p
+        exact ⟨(((ZMod.finEquiv 3).symm t, j, y), false), Prod.ext hj (Prod.ext rfl (cast t))⟩
+      · obtain ⟨j, hj⟩ := (bijective_ends ((ZMod.finEquiv 3).symm (t - c (G.symm y)))).2.2 p
+        refine ⟨(((ZMod.finEquiv 3).symm (t - c (G.symm y)), j, G.symm y), true), Prod.ext hj
+          (Prod.ext (congrArg Sum.inr (G.apply_symm_apply y)) ?_)⟩
+        change ZMod.finEquiv 3 ((ZMod.finEquiv 3).symm (t - c (G.symm y))) + c (G.symm y) = t
+        rw [cast, sub_add_cancel]
+    · have two : Nat.card Bool = 2 := by simp
+      have hRB : Nat.card B = Nat.card R := Nat.card_congr G.symm
+      simp only [Nat.card_sum, Nat.card_prod, Nat.card_fin, Nat.card_zmod, two, hRB]
+      ring
 
 end Rotations
 

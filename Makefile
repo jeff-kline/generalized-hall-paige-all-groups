@@ -1,4 +1,4 @@
-.PHONY: paper verify checks
+.PHONY: paper verify checks inputs programs
 PY ?= python3
 PDFLATEX ?= pdflatex
 SHA256 ?= $(if $(shell command -v sha256sum),sha256sum,shasum -a 256)
@@ -15,6 +15,14 @@ paper:
 
 checks:
 	@for f in masses orbits objects; do echo "== $$f"; $(PY) -I verification/check_$$f.py || exit 1; done
+
+# Downloads the published input files that are not already present, and checks every digest.
+inputs:
+	cd verification && sh fetch.sh
+
+# Compiles and runs the C++ and Ruby programs one at a time; about six minutes. Never uses the network.
+programs:
+	cd verification && sh run.sh all
 
 verify: checks MANIFEST.sha256
 	$(SHA256) -c MANIFEST.sha256

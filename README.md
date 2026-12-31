@@ -6,7 +6,7 @@ Jeffery Kline
 
 Label the corners of a triangle with elements of a finite group $G$. Each pair of corners then has a quotient, one label times the inverse of the other. Given $v$ points, can a collection of labelled triangles on them give every pair of points every element of $G$ exactly $t$ times? For three points and $t=1$ this is the problem of Hall and Paige, posed in 1955 and settled by Wilcox, Evans and Bray. For four or more points, Abel, Combe, Price and Palmer conjectured in 2009 that simple counting and parity conditions decide the answer. We prove their conjecture for every finite group. For example, five points with $t=1$ are possible exactly when three divides the order of $G$.
 
-This is the third in a series of papers that proves the generalized Hall--Paige theorem. The first treated all sufficiently large groups, and the second every group without a sporadic composition factor. Here we treat the 26 sporadic simple groups, up to the Monster, and every group that has one of them as a composition factor. Many of the finite steps are checked by computer.
+This is the third in a series of papers that proves the generalized Hall–Paige theorem. The first treated all sufficiently large groups, and the second every group without a sporadic composition factor. Here we treat the 26 sporadic simple groups, up to the Monster, and every group that has one of them as a composition factor. Many of the finite steps are checked by computer.
 
 ## What is new
 
@@ -18,17 +18,21 @@ The conjecture was known for all sufficiently large groups, without an explicit 
 
 The three-point case with $t=1$ is the Hall–Paige theorem of Wilcox, Evans and Bray. It is used here, not reproved. The proof also uses the classification of finite simple groups and published data about the sporadic groups.
 
+We found no earlier or competing proof of the full conjecture in the sources searched up to 31 December 2026. The [search log](audit/P1-SEARCH-LOG.md) lists them, and the two databases we could not search.
+
 ## Checks
 
-`make paper` builds the PDF with pdfLaTeX. `make checks` runs three short Python programs, written from the paper's tables and rules, that need only the standard library:
+`make paper` builds the PDF with pdfLaTeX. There are two sets of programs, described in [VERIFICATION.md](VERIFICATION.md).
 
-- `verification/check_masses.py`: for 18 groups, the listed double cosets add up to the order of the group;
-- `verification/check_orbits.py`: for Fi24′, J4 and Th, the listed orbits add up to the index of the subgroup;
-- `verification/check_objects.py`: the index constructions for the Baby Monster and the Monster, and the orbit totals for these two and for Ly, Fi23, Co1, HN and Fi24′.
+**The lists used in the proof.** `make programs` runs C++ and Ruby programs that check the double cosets, the products and the lists for the sporadic groups. They start from 71 published data files, which are not included here: `make inputs` downloads them and compares each one with its recorded digest. The run takes about six minutes on a laptop. For Ly, the Baby Monster and the Monster the programs check published tables and counts, and compute no element of the group. The [guide](verification/README.md) lists the cases and the terms of the data.
 
-These programs check sizes and index constructions. They do not check the lists of double cosets themselves.
+**The sizes.** `make checks` runs three short Python programs, written from the paper's tables and rules and not from the programs above. They need only the standard library:
 
-The programs that verify the lists of double cosets will be added before the release candidate.
+- `check_masses.py`: for 18 groups, the listed double cosets add up to the order of the group;
+- `check_orbits.py`: for Fi24′, J4 and Th, the listed orbits add up to the index of the subgroup;
+- `check_objects.py`: the index constructions for the Baby Monster and the Monster, and the orbit totals for these two and for Ly, Fi23, Co1, HN and Fi24′.
+
+The programs take the published data as given. They check that lists have the stated properties, not the arguments that use the lists.
 
 ## License
 

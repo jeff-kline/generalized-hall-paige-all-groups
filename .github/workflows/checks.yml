@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Manual runs only. "checks" needs nothing outside the repository.
+# "programs" first downloads the 71 published input files and checks their digests.
+name: checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: make verify
+  programs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: clang++ --version && ruby --version
+      - run: make inputs
+      - run: make programs
